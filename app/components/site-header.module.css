@@ -1,0 +1,423 @@
+.header {
+  --header-height: 5.25rem;
+  --header-edge: var(--gutter, clamp(1.125rem, 3.8vw, 4rem));
+  container: site-header / inline-size;
+  position: relative;
+  z-index: 10;
+  color: var(--ink, #093332);
+  background: #fff;
+  border-block-end: 1px solid var(--line, #d8dfd6);
+}
+
+.header [hidden] {
+  display: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 1.5rem);
+  width: min(calc(100% - 2 * var(--header-edge)), var(--shell, 79rem));
+  min-block-size: var(--header-height);
+  margin-inline: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  width: clamp(10rem, 16vw, 14rem);
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  margin-inline-end: auto;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nav,
+.navItems {
+  display: flex;
+  align-items: center;
+}
+
+.nav {
+  gap: clamp(0.875rem, 2.6vw, 2.5rem);
+}
+
+.navItems {
+  gap: clamp(0.5rem, 2vw, 2rem);
+}
+
+.nav :is(ul, p) {
+  margin: 0;
+}
+
+.nav ul {
+  padding: 0;
+  list-style: none;
+}
+
+.navTrigger,
+.mobileToggle,
+.booking {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navTrigger {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.75rem;
+  padding: 0 0.65rem;
+  border-radius: 0.5rem;
+  color: inherit;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navTrigger:hover,
+.navTrigger[aria-expanded="true"] {
+  background: #edf1e9;
+}
+
+.navTrigger[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.navTrigger[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.navTrigger svg {
+  flex: none;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.55rem);
+  inset-inline: 0;
+  width: min(
+    calc(100% - 2 * var(--header-edge)),
+    var(--panel-max-width, var(--shell, 79rem))
+  );
+  max-block-size: calc(100vh - var(--header-height) - 1.1rem);
+  max-block-size: calc(100dvh - var(--header-height) - 1.1rem);
+  margin-inline: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 0.75rem;
+  border: 1px solid var(--line, #d8dfd6);
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgb(9 51 50 / 4%),
+    0 1.25rem 2.8rem rgb(9 51 50 / 16%);
+}
+
+.panel:is([data-group="about"], [data-group="resources"]) {
+  --panel-max-width: 33rem;
+}
+
+.panelInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 23%);
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+.panelLinks {
+  min-width: 0;
+  padding: clamp(0.55rem, 1.25vw, 1.25rem);
+  border-radius: 0.75rem;
+  background: #f3f5ef;
+}
+
+.panelInner:not(:has(.feature)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.column p {
+  margin: 0 0.55rem 0.45rem;
+  padding-block: 0.35rem 0.65rem;
+  border-block-end: 1px solid #d9e1d6;
+  color: #265b45;
+  font-size: 0.875rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.panel a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.48rem 0.55rem;
+  border-radius: 0.5rem;
+  color: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.panel a:hover,
+.panel a[aria-current="page"] {
+  background: #e5ece1;
+}
+
+.panel a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.panel a.feature {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-block-size: 11rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: var(--ink, #093332);
+  font-weight: 700;
+}
+
+.feature img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.panel:not([data-group="services"]) .feature img {
+  aspect-ratio: 16 / 9;
+}
+
+.panel[data-group="about"] .feature img {
+  object-position: 50% 42%;
+}
+
+.panel[data-group="resources"] .feature img {
+  object-position: 50% 40%;
+}
+
+.feature span {
+  padding: 0.85rem 1rem;
+}
+
+.panel a.feature:hover,
+.panel a.feature:focus-visible {
+  background: #19524d;
+}
+
+@container site-header (60em <= width < 74em) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel[data-group="services"] .feature {
+    align-self: start;
+    grid-template-rows: auto auto;
+  }
+  .panel[data-group="services"] .feature img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([hidden]) {
+    animation: open-panel 160ms ease-out;
+  }
+}
+
+@keyframes open-panel {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3rem);
+  }
+}
+
+.booking {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.625rem clamp(0.8rem, 1.4vw, 1.25rem);
+  border-radius: 100vw;
+  color: #fff;
+  background: var(--ink, #093332);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.booking:hover {
+  background: #19524d;
+}
+
+.mobileToggle {
+  display: none;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line, #d8dfd6);
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+}
+
+.mobileToggle:hover {
+  background: #e9eee4;
+}
+
+.skipLink:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skipLink:focus {
+  position: fixed;
+  z-index: 2;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  color: white;
+  background: var(--ink, #093332);
+}
+
+.header :is(a, button):focus-visible {
+  outline: 2px solid #32714e;
+  outline-offset: 3px;
+}
+
+@container site-header (width < 60em) {
+  .inner {
+    --header-height: 4.5rem;
+    position: relative;
+    gap: 0.45rem;
+  }
+
+  .brand {
+    width: clamp(9rem, 25vw, 12rem);
+  }
+
+  .mobileToggle {
+    display: grid;
+  }
+
+  .nav {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(100% + 0.55rem);
+    inset-inline: 0;
+    display: none;
+    max-block-size: calc(100vh - var(--header-height) - 1.1rem);
+    max-block-size: calc(100dvh - var(--header-height) - 1.1rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 0.65rem;
+    padding: 0.65rem clamp(0.7rem, 3.5vi, 1rem) 1rem;
+    border: 1px solid var(--line, #d8dfd6);
+    border-radius: 0.85rem;
+    background: #fff;
+    box-shadow: 0 1rem 2.25rem rgb(9 51 50 / 12%);
+  }
+
+  .nav[data-open="true"],
+  .navItems {
+    display: block;
+  }
+
+  .navItems > li {
+    border-block-end: 1px solid var(--line, #d8dfd6);
+  }
+
+  .navTrigger {
+    justify-content: space-between;
+    width: 100%;
+    min-block-size: 3rem;
+    padding-inline: 0.45rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .navTrigger[aria-expanded="true"] {
+    background: transparent;
+  }
+
+  .panel {
+    position: static;
+    width: auto;
+    max-block-size: none;
+    margin-block-end: 0.65rem;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .panelInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 0.85rem;
+  }
+
+  .column p {
+    margin-block-end: 0.2rem;
+    padding-block: 0.35rem;
+  }
+
+  .panel a.feature {
+    grid-template: minmax(0, 1fr) / min(32%, 5.5rem) minmax(0, 1fr);
+    min-block-size: min(4.5rem, 26vi);
+  }
+
+  .feature span {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .booking {
+    width: 100%;
+    margin-block-start: 0.85rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@container site-header (width <= 34em) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

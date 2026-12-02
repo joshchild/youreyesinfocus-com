@@ -1,0 +1,578 @@
+{
+  "navigation": {
+    "home": {
+      "label": "In Focus",
+      "href": "/"
+    },
+    "groups": [
+      {
+        "label": "Services",
+        "links": [
+          {
+            "label": "All Services",
+            "href": "https://youreyesinfocus.com/complete-list-of-services/"
+          }
+        ],
+        "sections": [
+          {
+            "label": "Scleral Lenses",
+            "links": [
+              {
+                "label": "Scleral Contact Lenses",
+                "href": "https://youreyesinfocus.com/scleral-contact-lenses/"
+              },
+              {
+                "label": "Scan-Designed Scleral Lenses",
+                "href": "https://youreyesinfocus.com/scan-designed-scleral-lenses/"
+              },
+              {
+                "label": "Impression-Designed Scleral Lenses (EyePrintPro)",
+                "href": "https://youreyesinfocus.com/impression-designed-scleral-lenses-eyeprintpro/"
+              },
+              {
+                "label": "Higher Order Aberration (HOA) Scleral Lenses",
+                "href": "https://youreyesinfocus.com/higher-order-aberration-hoa-scleral-lenses/"
+              }
+            ]
+          },
+          {
+            "label": "Specialty Lenses",
+            "links": [
+              {
+                "label": "Rigid Gas Permeable Lenses",
+                "href": "https://youreyesinfocus.com/rigid-gas-permeable-lenses/"
+              },
+              {
+                "label": "Hybrid Contact Lenses",
+                "href": "https://youreyesinfocus.com/hybrid-contact-lenses/"
+              },
+              {
+                "label": "Aphakic Contact Lenses",
+                "href": "https://youreyesinfocus.com/aphakic-contact-lenses/"
+              }
+            ]
+          },
+          {
+            "label": "Vision Correction",
+            "links": [
+              {
+                "label": "Multifocal Contact Lenses",
+                "href": "https://youreyesinfocus.com/multifocal-contact-lenses/"
+              },
+              {
+                "label": "Myopia Control Contact Lenses",
+                "href": "https://youreyesinfocus.com/myopia-control-contact-lenses/"
+              },
+              {
+                "label": "Monovision",
+                "href": "https://youreyesinfocus.com/monovision/"
+              },
+              {
+                "label": "Enhancing Vision for Sports",
+                "href": "https://youreyesinfocus.com/enhancing-vision-for-sports/"
+              }
+            ]
+          },
+          {
+            "label": "Custom Lenses",
+            "links": [
+              {
+                "label": "Custom Soft Contact Lenses",
+                "href": "https://youreyesinfocus.com/custom-soft-contact-lenses/"
+              },
+              {
+                "label": "Contact Lenses for Double Vision",
+                "href": "https://youreyesinfocus.com/contact-lenses-for-double-vision/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "About",
+        "links": [
+          {
+            "label": "Dr. Caitlin Morrison",
+            "href": "https://youreyesinfocus.com/dr-caitlin-morrison/"
+          },
+          {
+            "label": "Dr. Kaci Kramer Oldroyd",
+            "href": "https://youreyesinfocus.com/dr-kaci-kramer-oldroyd/"
+          },
+          {
+            "label": "Patient Stories",
+            "href": "https://youreyesinfocus.com/patient-stories/"
+          },
+          {
+            "label": "Media & Publications",
+            "href": "https://youreyesinfocus.com/media-publications/"
+          },
+          {
+            "label": "Our Office",
+            "href": "https://youreyesinfocus.com/our-office/"
+          },
+          {
+            "label": "Testimonials",
+            "href": "https://youreyesinfocus.com/testimonials/"
+          }
+        ],
+        "sections": []
+      },
+      {
+        "label": "Resources",
+        "links": [
+          {
+            "label": "Order Supplies",
+            "href": "https://youreyesinfocus.com/order-supplies/"
+          },
+          {
+            "label": "Specialty Lenses – What to Expect",
+            "href": "https://youreyesinfocus.com/specialty-lenses-what-to-expect/"
+          },
+          {
+            "label": "Blog",
+            "href": "https://youreyesinfocus.com/blog/"
+          },
+          {
+            "label": "Out of Town Patients",
+            "href": "https://youreyesinfocus.com/out-of-town-patients/"
+          },
+          {
+            "label": "Financing & Payment Options",
+            "href": "https://youreyesinfocus.com/financing-payment-options/"
+          },
+          {
+            "label": "Share Your Story",
+            "href": "https://youreyesinfocus.com/share-your-story/"
+          }
+        ],
+        "sections": []
+      }
+    ],
+    "contact": {
+      "label": "Contact",
+      "href": "https://youreyesinfocus.com/contact/"
+    },
+    "booking": {
+      "label": "Book a Consultation",
+      "href": "https://wkf.ms/4oKvd98"
+    }
+  },
+  "hero": {
+    "eyebrow": "In Focus",
+    "title": "Scleral & Specialty Contact Lens Solutions",
+    "links": [
+      {
+        "label": "Full Services",
+        "href": "https://youreyesinfocus.com/Complete%20List%20of%20Services/"
+      },
+      {
+        "label": "Order Supplies",
+        "href": "https://youreyesinfocus.com/order-supplies/"
+      }
+    ],
+    "image": {
+      "src": "/images/hero.webp",
+      "alt": "A woman holds a white eye occluder over one eye during an exam."
+    }
+  },
+  "featured": {
+    "title": "Featured Services",
+    "intro": "If you’ve ever struggled with dry eyes, blurry vision with glasses, or felt like your vision is holding you back, specialty contact lenses could be the solution you need!",
+    "introEmphasis": "specialty contact lenses",
+    "items": [
+      {
+        "title": "Scleral Contact Lenses",
+        "description": "Experience unparalleled comfort and clear vision with our custom-fit scleral lenses, designed to provide relief and improved sight for individuals with irregular corneas or severe dry eyes",
+        "link": {
+          "label": "Learn More",
+          "href": "https://youreyesinfocus.com/scleral-contact-lenses/"
+        },
+        "image": {
+          "src": "/images/service-scleral.webp",
+          "alt": ""
+        },
+        "imageKey": "service-scleral"
+      },
+      {
+        "title": "Impression-designed Scleral Lenses (EyePrintPro)",
+        "description": "Discover how impression-designed scleral lenses offer a completely customized fit—crafted from a precise mold of your eye—to provide superior comfort and potentially sharper vision compared to traditional scleral lenses.",
+        "link": {
+          "label": "Learn More",
+          "href": "https://youreyesinfocus.com/impression-designed-scleral-lenses-eyeprintpro/"
+        },
+        "image": {
+          "src": "/images/service-impression.webp",
+          "alt": ""
+        },
+        "imageKey": "service-impression"
+      },
+      {
+        "title": "Higher Order Aberration (HOA) Scleral Lenses",
+        "description": "Experience sharper, high-definition vision without glare, halos, or blurriness. Higher Order Aberration (HOA) Scleral Lenses provide an advanced solution for complex vision issues that standard glasses and contacts can’t correct.",
+        "link": {
+          "label": "Learn More",
+          "href": "https://youreyesinfocus.com/higher-order-aberration-hoa-scleral-lenses/"
+        },
+        "image": {
+          "src": "/images/service-hoa.webp",
+          "alt": ""
+        },
+        "imageKey": "service-hoa"
+      },
+      {
+        "title": "Custom Soft Contact Lenses",
+        "description": "Achieve optimal vision and comfort with our custom soft contact lenses, tailored to fit the unique shape of your eyes for a personalized and precise visual experience.",
+        "link": {
+          "label": "Learn More",
+          "href": "https://youreyesinfocus.com/custom-soft-contact-lenses/"
+        },
+        "image": {
+          "src": "/images/service-custom-soft.webp",
+          "alt": ""
+        },
+        "imageKey": "service-custom-soft"
+      },
+      {
+        "title": "Contact Lenses for Double Vision",
+        "description": "Struggling with double vision? Discover how specialized contact lenses can help restore clear, comfortable sight.",
+        "link": {
+          "label": "Learn More",
+          "href": "https://youreyesinfocus.com/contact-lenses-for-double-vision/"
+        },
+        "image": {
+          "src": "/images/service-double-vision.webp",
+          "alt": ""
+        },
+        "imageKey": "service-double-vision"
+      },
+      {
+        "title": "Multifocal Contact Lenses",
+        "description": "Enjoy seamless vision at any distance with our multifocal contact lenses, providing a convenient solution for those with presbyopia to see up close, at intermediate ranges, and far away.",
+        "link": {
+          "label": "Learn More",
+          "href": "https://youreyesinfocus.com/multifocal-contact-lenses/"
+        },
+        "image": {
+          "src": "/images/service-multifocal.webp",
+          "alt": ""
+        },
+        "imageKey": "service-multifocal"
+      }
+    ]
+  },
+  "approach": {
+    "eyebrow": "Our Approach",
+    "title": "Personal, Compassionate, Wellbeing",
+    "description": "At In Focus, we believe every patient is unique and treat you that way. Keeping our practice small and specialized ensures you receive individualized, high-quality care at every visit. Our concierge-style approach gives our doctors the time to focus on delivering tailored solutions just for you.",
+    "link": {
+      "label": "Contact Us",
+      "href": "https://youreyesinfocus.com/contact/"
+    },
+    "image": {
+      "src": "/images/approach.webp",
+      "alt": "Dr. Morrison performing an exam on a patient"
+    }
+  },
+  "fullServices": {
+    "eyebrow": "Complete List of Services",
+    "title": "Comprehensive Vision Solutions Tailored to Your Needs",
+    "description": "At InFocus, we offer a full range of specialized contact lens solutions for unique vision challenges. Whether you need custom-fit lenses for irregular corneas, advanced options for double vision, or prosthetic lenses for cosmetic and medical needs, our expert team is here to help. Please explore our complete list of services to find the best solution for your vision.",
+    "link": {
+      "label": "Explore More",
+      "href": "https://youreyesinfocus.com/complete-list-of-services/"
+    }
+  },
+  "testimonials": {
+    "title": "What Others Say",
+    "image": {
+      "src": "/images/testimonials.webp",
+      "alt": "A woman getting an exam"
+    },
+    "items": [
+      {
+        "quote": "I am SO happy to express the feeling of gratitude and a HUGE THANK YOU to Dr. Morrison and staff. If you have ANY vision issues, let alone double vision, you only need to make 1 call – In Focus.",
+        "name": "Steve S.",
+        "attribution": "Verified Patient"
+      },
+      {
+        "quote": "What can I say? Dr. Morrison is a true master in all senses of the word. Thanks to her and the amazing advances in technology in treating Keratoconus disease...",
+        "name": "Howard C.",
+        "attribution": "Verified Patient"
+      },
+      {
+        "quote": "I highly recommend entrusting Dr. Morrison with the care of your ojos and suggest following her on Instagram if you are looking to sharpen not only your knowledge but your vision... oh and please don’t forget to wear your safety glasses.",
+        "name": "B. Nco",
+        "attribution": "Verified Patient"
+      },
+      {
+        "quote": "Although I've worn contacts lens for 40 years, I have never experienced the quality and detailed fitting and lens performance that I now have from the lenses from In Focus.",
+        "name": "Russell W.",
+        "attribution": "Verified Patient"
+      },
+      {
+        "quote": "I saw that Dr. Morrison specialized in contact lenses so I gave it a try. My struggle is finally over!",
+        "name": "Camille H.",
+        "attribution": "Verified Patient"
+      }
+    ]
+  },
+  "blog": {
+    "filterLabel": "Filter",
+    "filters": [
+      {
+        "label": "All",
+        "slug": "-1",
+        "href": "https://youreyesinfocus.com/blog/"
+      },
+      {
+        "label": "Adaptive Devices",
+        "slug": "adaptive-devices",
+        "href": "https://youreyesinfocus.com/category/adaptive-devices/"
+      },
+      {
+        "label": "Before and After",
+        "slug": "before-and-after",
+        "href": "https://youreyesinfocus.com/category/before-and-after/"
+      },
+      {
+        "label": "Blog",
+        "slug": "blog",
+        "href": "https://youreyesinfocus.com/category/blog/"
+      },
+      {
+        "label": "Contact Lenses",
+        "slug": "contact-lenses",
+        "href": "https://youreyesinfocus.com/category/contact-lenses/"
+      },
+      {
+        "label": "Corneal Transplants",
+        "slug": "corneal-transplants",
+        "href": "https://youreyesinfocus.com/category/corneal-transplants/"
+      },
+      {
+        "label": "Double Vision",
+        "slug": "double-vision",
+        "href": "https://youreyesinfocus.com/category/double-vision/"
+      },
+      {
+        "label": "Dr. Caitlin Morrison, Caitlin Morri",
+        "slug": "dr-caitlin-morrison-caitlin-morri",
+        "href": "https://youreyesinfocus.com/category/dr-caitlin-morrison-caitlin-morri/"
+      },
+      {
+        "label": "Dry Eye",
+        "slug": "dry-eye",
+        "href": "https://youreyesinfocus.com/category/dry-eye/"
+      },
+      {
+        "label": "Eye & Vision Health",
+        "slug": "eye-vision-health",
+        "href": "https://youreyesinfocus.com/category/eye-vision-health/"
+      },
+      {
+        "label": "EyePrintProsthetics",
+        "slug": "eyeprintprosthetics",
+        "href": "https://youreyesinfocus.com/category/eyeprintprosthetics/"
+      },
+      {
+        "label": "Frequently Asked Questions",
+        "slug": "frequently-asked-questions",
+        "href": "https://youreyesinfocus.com/category/frequently-asked-questions/"
+      },
+      {
+        "label": "Hybrid Contact Lenses",
+        "slug": "hybrid-contact-lenses",
+        "href": "https://youreyesinfocus.com/category/hybrid-contact-lenses/"
+      },
+      {
+        "label": "Keratoconus",
+        "slug": "keratoconus",
+        "href": "https://youreyesinfocus.com/category/keratoconus/"
+      },
+      {
+        "label": "Media & Publications",
+        "slug": "media-publications",
+        "href": "https://youreyesinfocus.com/category/media-publications/"
+      },
+      {
+        "label": "Patient Stories",
+        "slug": "patient-stories",
+        "href": "https://youreyesinfocus.com/category/patient-stories/"
+      },
+      {
+        "label": "Patient Success",
+        "slug": "patient-success",
+        "href": "https://youreyesinfocus.com/category/patient-success/"
+      },
+      {
+        "label": "Prosthetic Lenses",
+        "slug": "prosthetic-lenses",
+        "href": "https://youreyesinfocus.com/category/prosthetic-lenses/"
+      },
+      {
+        "label": "Radial Keratotomy",
+        "slug": "radial-keratotomy",
+        "href": "https://youreyesinfocus.com/category/radial-keratotomy/"
+      },
+      {
+        "label": "RGP Contact Lenses",
+        "slug": "rgp-contact-lenses",
+        "href": "https://youreyesinfocus.com/category/rgp-contact-lenses/"
+      },
+      {
+        "label": "RGP Lenses",
+        "slug": "rgp-lenses",
+        "href": "https://youreyesinfocus.com/category/rgp-lenses/"
+      },
+      {
+        "label": "Scleral Contact Lenses",
+        "slug": "scleral-contact-lenses",
+        "href": "https://youreyesinfocus.com/category/scleral-contact-lenses/"
+      },
+      {
+        "label": "Scleral Lenses",
+        "slug": "scleral-lenses",
+        "href": "https://youreyesinfocus.com/category/scleral-lenses/"
+      },
+      {
+        "label": "Soft Contact Lenses",
+        "slug": "soft-contact-lenses",
+        "href": "https://youreyesinfocus.com/category/soft-contact-lenses/"
+      },
+      {
+        "label": "Specialty Lenses",
+        "slug": "specialty-lenses",
+        "href": "https://youreyesinfocus.com/category/specialty-lenses/"
+      },
+      {
+        "label": "Supplies",
+        "slug": "supplies",
+        "href": "https://youreyesinfocus.com/category/supplies/"
+      },
+      {
+        "label": "Tutorial",
+        "slug": "tutorial",
+        "href": "https://youreyesinfocus.com/category/tutorial/"
+      }
+    ],
+    "archive": {
+      "label": "Blog",
+      "href": "https://youreyesinfocus.com/blog/"
+    }
+  },
+  "booking": {
+    "title": "Schedule a specialty contact lens consultation today!",
+    "link": {
+      "label": "Book Appointment",
+      "href": "https://wkf.ms/4oKvd98"
+    }
+  },
+  "footer": {
+    "location": {
+      "title": "Our Location",
+      "address": {
+        "label": "7301 E. 2nd St., Suite 202 Scottsdale, AZ 85251",
+        "href": "https://www.google.com/maps/place/In+Focus:+Scleral+%26+Specialty+Contact+Lens+Solutions/@33.4910591,-111.9268025,17z/data=!3m2!4b1!5s0x872b0ae1ef849653:0xd6efed90b50f8611!4m6!3m5!1s0x872b0b858a91f043:0xbe79d0d761057089!8m2!3d33.4910591!4d-111.9242222!16s%2Fg%2F11frstpyc_?entry=ttu&g_ep=EgoyMDI2MDkxMy4wIKXMDSoASAFQAw%3D%3D",
+        "lines": [
+          "7301 E. 2nd St., Suite 202",
+          "Scottsdale, AZ 85251"
+        ]
+      },
+      "contacts": [
+        {
+          "label": "Call:",
+          "value": "480-420-4243",
+          "href": "tel:4804204243"
+        },
+        {
+          "label": "Text:",
+          "value": "480-420-4243",
+          "href": null
+        },
+        {
+          "label": "Fax:",
+          "value": "480-454-8746",
+          "href": null
+        }
+      ]
+    },
+    "groups": [
+      {
+        "title": "Learn More",
+        "links": [
+          {
+            "label": "Dr. Caitlin Morrison, OD, FAAO, FSLS",
+            "href": "https://youreyesinfocus.com/dr-caitlin-morrison/"
+          },
+          {
+            "label": "Dr. Kaci Kramer Oldroyd, OD",
+            "href": "https://youreyesinfocus.com/dr-kaci-kramer-oldroyd/"
+          },
+          {
+            "label": "Testimonials",
+            "href": "https://youreyesinfocus.com/testimonials/"
+          },
+          {
+            "label": "Our Office",
+            "href": "https://youreyesinfocus.com/our-office/"
+          },
+          {
+            "label": "Patient Stories",
+            "href": "https://youreyesinfocus.com/patient-stories/"
+          },
+          {
+            "label": "Media and Publications",
+            "href": "https://youreyesinfocus.com/media-publications/"
+          }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          {
+            "label": "Order Supplies",
+            "href": "https://youreyesinfocus.com/order-supplies/"
+          },
+          {
+            "label": "Out Of Town Patients",
+            "href": "https://youreyesinfocus.com/out-of-town-patients/"
+          },
+          {
+            "label": "Blog",
+            "href": "https://youreyesinfocus.com/blog/"
+          }
+        ]
+      }
+    ],
+    "social": [
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@infocusvisionsolutions"
+      },
+      {
+        "label": "TikTok",
+        "href": "https://www.tiktok.com/@eyesplain"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/eyesplain/"
+      }
+    ],
+    "copyrightSocial": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/infocusvisionsolutions"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/channel/UCLmATO4uxz4gpUUTbAPBHkQ"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/eyesplain/"
+      }
+    ],
+    "copyright": "© 2026 In Focus."
+  }
+}

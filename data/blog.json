@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/post/glare-halos-higher-order-aberrations-scleral-lenses/",
+    "image": {
+      "src": "/images/blog-glare-halos.webp",
+      "alt": "Headlights and streetlights cast halos on a road at dusk.",
+      "width": 768,
+      "height": 432,
+      "mediumSrc": "/images/blog-glare-halos-medium.webp",
+      "mediumWidth": 384
+    }
+  },
+  {
+    "path": "/post/corneal-scars-contact-lens-options/",
+    "image": {
+      "src": "/images/blog-corneal-scars.webp",
+      "alt": "A clinician shows a patient a clear scleral lens on a small applicator.",
+      "width": 768,
+      "height": 432,
+      "mediumSrc": "/images/blog-corneal-scars-medium.webp",
+      "mediumWidth": 384
+    }
+  },
+  {
+    "path": "/post/contact-lenses-after-lasik-see-better/",
+    "image": {
+      "src": "/images/blog-after-lasik.webp",
+      "alt": "A woman takes a break from her laptop in a home office.",
+      "width": 768,
+      "height": 432,
+      "mediumSrc": "/images/blog-after-lasik-medium.webp",
+      "mediumWidth": 384
+    }
+  },
+  {
+    "path": "/post/contact-lenses-after-rk-see-better/",
+    "image": {
+      "src": "/images/blog-after-rk.webp",
+      "alt": "An optometrist and an older patient look at corneal imaging together.",
+      "width": 768,
+      "height": 432,
+      "mediumSrc": "/images/blog-after-rk-medium.webp",
+      "mediumWidth": 384
+    }
+  },
+  {
+    "path": "/post/contact-lens-care-replacement-guide/",
+    "image": {
+      "src": "/images/blog-lens-care.webp",
+      "alt": "A transparent contact lens resting on a clean fingertip above an open palm.",
+      "width": 768,
+      "height": 512,
+      "mediumSrc": "/images/blog-lens-care-medium.webp",
+      "mediumWidth": 384
+    }
+  }
+]

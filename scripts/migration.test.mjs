@@ -1,0 +1,136 @@
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const readData = (filename) =>
+  readFile(new URL(`../data/${filename}.json`, import.meta.url), "utf8").then(
+    JSON.parse,
+  );
+const [inventory, posts, pages, aliases] = await Promise.all([
+  readData("source-routes"),
+  readData("posts"),
+  readData("pages"),
+  readData("legacy-aliases"),
+]);
+const root = fileURLToPath(new URL("../", import.meta.url));
+const origin = "https://youreyesinfocus.com";
+const exportedPage = (path) =>
+  readFile(
+    resolve(root, "out", `.${decodeURIComponent(path)}`, "index.html"),
+    "utf8",
+  );
+const canonical = (html) =>
+  html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+const locationUrls = (xml) =>
+  [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+
+test("all source sitemap URLs have a static page with a canonical and exactly one H1", async () => {
+  const source = [
+    ...new Set([
+      ...inventory.page,
+      ...inventory.portfolio,
+      ...inventory.post,
+      ...inventory.category,
+    ]),
+  ];
+  await Promise.all(
+    source.map(async (path) => {
+      const html = await exportedPage(path);
+      assert.equal(canonical(html), `${origin}${path}`, path);
+      assert.equal([...html.matchAll(/<h1\b/g)].length, 1, path);
+      if (process.env.SITE_ALLOW_INDEXING !== "true") {
+        assert.match(html, /name="robots" content="noindex, nofollow"/, path);
+      }
+    }),
+  );
+});
+
+test("all public archives and preservation aliases are usable", async () => {
+  await Promise.all(
+    inventory.archive.map(async (path) => {
+      assert.match(await exportedPage(path), /<h1\b/, path);
+    }),
+  );
+  await Promise.all(
+    Object.entries(aliases).map(async ([alias, target]) => {
+      const html = await exportedPage(alias);
+      assert.equal(canonical(html), `${origin}${target}`, alias);
+      assert.match(html, /<h1\b/, alias);
+    }),
+  );
+  assert.match(await exportedPage("/blog/page/2/"), /class="listing-card"/);
+  assert.match(
+    await exportedPage("/author/eyecandi/page/14/"),
+    /class="listing-card"/,
+  );
+});
+
+test("the exported XML sitemap structure retains its original URLs", async () => {
+  const index = await readFile(resolve(root, "out/sitemap_index.xml"), "utf8");
+  assert.deepEqual(
+    locationUrls(index).sort(),
+    Object.keys(inventory)
+      .filter((key) => key !== "archive")
+      .map((key) => `${origin}/${key}-sitemap.xml`)
+      .sort(),
+  );
+  await Promise.all(
+    ["post", "page", "portfolio", "category"].map(async (kind) => {
+      const sitemap = await readFile(
+        resolve(root, `out/${kind}-sitemap.xml`),
+        "utf8",
+      );
+      const urls = new Set(locationUrls(sitemap));
+      for (const path of inventory[kind])
+        assert.ok(urls.has(`${origin}${path}`), `${kind} ${path}`);
+    }),
+  );
+});
+
+test("the JSON corpus preserves source routes and references available local media", async () => {
+  assert.equal(new Set(posts.map((post) => post.path)).size, posts.length);
+  const byPath = new Map(posts.map((post) => [post.path, post]));
+  for (const path of inventory.post) {
+    const post = byPath.get(path);
+    assert.ok(post, path);
+    assert.equal(post.canonical, `${origin}${path}`);
+    assert.ok(
+      post.title &&
+        post.publishedAt &&
+        (post.bodyHtml || post.externalPublication),
+      path,
+    );
+  }
+
+  const localMedia = new Set();
+  for (const item of [...pages, ...posts]) {
+    const image = item.image ?? item.featuredImage;
+    if (image) localMedia.add(image.src);
+    for (const match of `${item.heroHtml ?? ""}${item.bodyHtml}`.matchAll(
+      /\b(?:src|poster)=["'](\/(?:images|media)\/[^"']+)["']/g,
+    ))
+      localMedia.add(match[1]);
+  }
+  await Promise.all(
+    [...localMedia].map((path) => {
+      assert.match(path, /^\/(images|media)\//);
+      return access(resolve(root, "out", `.${decodeURIComponent(path)}`));
+    }),
+  );
+});
+
+test("the original interior cascades retain both layers in the static export", async () => {
+  const cascades =
+    /<div class="migrated-cascade(?: migrated-cascade-mirrored)?">\s*<img [^>]*class="migrated-cascade-decoration"[^>]*>\s*<img [^>]*class="migrated-cascade-photo"[^>]*>\s*<\/div>/g;
+  let count = 0;
+  for (const { path, bodyHtml } of pages) {
+    const expected = [...bodyHtml.matchAll(cascades)].length;
+    if (!expected) continue;
+    const rendered = await exportedPage(path);
+    assert.equal([...rendered.matchAll(cascades)].length, expected, path);
+    count += expected;
+  }
+  assert.equal(count, 23);
+});

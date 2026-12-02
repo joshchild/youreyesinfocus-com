@@ -1,0 +1,39 @@
+{
+  "Specialty-lenses-1.png": {
+    "heading": "What is the process like?",
+    "intro": "Specialty contact lenses are amazing! Here is some information we like all of our patients to know prior to their appointment!",
+    "sections": [
+      ["Come up with a goal", "Before your appointment think about what things in your life are not going well because of your vision.", "Do you want to drive more comfortably at night? To have less dryness? To read again?", "Bring these up at your apointment!"],
+      ["Timeline of lens fitting", "100% of time with staff and the Doctor is covered in one fee, including the initial consult.", "Ordering revisions to your lenses is also covered under a 3-month warranty!", "We add another month for those with extra HOA correction or prism correction."],
+      ["Your office experience", "You will be in the office approximately 5 times over 3- to 4- months to finalize the fit and vision of your lens. Sometimes longer or shorter depending on complexity of your eyes."],
+      ["Initial consult", "At your initial consult we will take many scans, try on lenses, and recommend what will work best for you."],
+      ["Receiving your lenses", "You will receive your lenses about 3-4 weeks from initial consult. You will learn how to insert, remove, and care for them at this appointment. You can faster if needed (see below for expediting information)."],
+      ["Follow up appointments", "You will return for a follow up about 2 weeks from the dispensing appointment. We typically order some revisions to the lenses after this appointment to optimize vision and comfort."],
+      ["Two-Doctor Team Overseeing Your Fitting", "Lab warranty timelines typically require at least two physicians to collaborate on a patient's care. Patients who prefer to continue with just one primary Dr. can purchase additional warranty coverage, allowing that single provider to manage care while extending the warranty window."],
+      ["Extended warranty options", "Patients who travel frequently and can't be in for follow ups in a 3-month timeline can add on an extension to their warranty."],
+      ["Receiving lenses faster!", "We can receive lenses in a matter of a few days if you choose an “expedited” shipping option."]
+    ]
+  },
+  "Specialty-lenses-2.png": {
+    "heading": "What are your options?",
+    "intro": "Specialty contact lenses are amazing! Here is some information we like all of our patients to know prior to their appointment!",
+    "sections": [
+      ["EyePrintPRO impression designed scleral lens", "Highest level customization available in the world. Uses 80,000 data points to create stability and contours that match your eye.", "Designed after taking an exact mold of your eye!"],
+      ["EyeFitPRO impression designed scleral lens", "The baby sister to the EyePrintPRO.", "High level of customization for a comfortable fit. Takes 40,000 data points of your eye to create the lens."],
+      ["Scan-designed scleral lens", "An upgrade on the conventional scleral lens. For those who have had difficulty getting a good fit with conventional sclerals. Uses scans of the eye from a machine."],
+      ["Conventional scleral lens", "Large-diameter lens filled with saline solution. Comfortable and customized to the eye."],
+      ["Hybrid lens", "A small rigid lens with a soft skirt surrounding. For our patients with mild irregularities or high prescriptions with symmetrical corneas."],
+      ["Rigid Gas Permeable", "Small-diameter rigid lenses. Easy to take in and out but take some getting used to for comfort. Great vision for distance and near options."],
+      ["Custom Soft Contact Lenses", "Custom soft lenses are best for people with high prescriptions who experience “rotation” or discomfort with commercially-available soft contact lenses."]
+    ]
+  },
+  "Specialty-lenses-3.png": {
+    "heading": "Extras to enhance vision",
+    "intro": "How can I make my vision the BEST it can be?",
+    "sections": [
+      ["Extra glare correcting optics", "An add-on feature to the front of your scleral lens that corrects for glare, halos, and distortions (especially at nighttime) that normal lenses cannot.", "Can improve vision and bring patients to 20/20 who could not achieve this clear of vision prior."],
+      ["Over 40 years old and need reading glasses?", "Here are some options:", {"heading": "1.) Contact lenses corrected for distance with reading glasses over:"}, "This provides the sharpest vision for all distances. Patients can wear progressives OR over-the-counter readers over their contacts.", {"heading": "2.) Monovision contacts:"}, "Monovision is an option for those who need reading glasses but want to avoid wearing readers over their lenses. One eye is corrected for distance and the other eye is corrected for near. This provides clear vision but needs adaptation and can take away from depth perception.", ["Some patients purchase an extra contact lens that corrects for distance so you can have both options.", "You can also make a pair of glasses that correct your monovision BACK to seeing distance with both eyes and wear those when you drive at night."], {"heading": "3.) Multifocal contacts:"}, "Distance and reading correction are in both lenses! Can detract from the clearest vision but offers better depth perception by using both eyes."],
+      ["Double Vision? You may need prism in your contacts!", "Double vision can be corrected with prism in your contact lenses.", "It can be combined with your prescription or a multifocal lens if you're over 40 and need reading glasses."]
+    ]
+  }
+}
