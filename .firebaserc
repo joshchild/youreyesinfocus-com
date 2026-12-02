@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "youreyesinfocus-com"
+  },
+  "targets": {
+    "youreyesinfocus-com": {
+      "hosting": {
+        "website": ["youreyesinfocus-com"]
+      }
+    }
+  }
+}

@@ -29,4 +29,4 @@ npm run build
 npm test
 ```
 
-The static files are generated in `out/`. Builds default to `noindex, nofollow` with production canonicals. `SITE_ALLOW_INDEXING=true` is available for an approved release build. The four original sitemap URLs are available under `/sitemap_index.xml`.
+The static files are generated in `out/`. Builds default to `noindex, nofollow` with production canonicals. The four original sitemap URLs are available under `/sitemap_index.xml`. See [AGENTS.md](./AGENTS.md) for Firebase release approval and the indexing changes required at domain cutover.

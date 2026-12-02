@@ -2,6 +2,8 @@
 /.next/
 /out/
 /.local-tools/
+/.firebase/
+/firebase-debug*.log
 /.env*
 /next-env.d.ts
 *.tsbuildinfo

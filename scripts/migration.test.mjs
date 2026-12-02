@@ -16,6 +16,7 @@ const [inventory, posts, pages, aliases] = await Promise.all([
 ]);
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://youreyesinfocus.com";
+const indexingEnabled = process.env.SITE_ALLOW_INDEXING === "true";
 const exportedPage = (path) =>
   readFile(
     resolve(root, "out", `.${decodeURIComponent(path)}`, "index.html"),
@@ -40,9 +41,13 @@ test("all source sitemap URLs have a static page with a canonical and exactly on
       const html = await exportedPage(path);
       assert.equal(canonical(html), `${origin}${path}`, path);
       assert.equal([...html.matchAll(/<h1\b/g)].length, 1, path);
-      if (process.env.SITE_ALLOW_INDEXING !== "true") {
-        assert.match(html, /name="robots" content="noindex, nofollow"/, path);
-      }
+      const expectedRobots = indexingEnabled
+        ? "index, follow"
+        : "noindex, nofollow";
+      assert.ok(
+        html.includes(`name="robots" content="${expectedRobots}"`),
+        path,
+      );
     }),
   );
 });
@@ -68,6 +73,13 @@ test("all public archives and preservation aliases are usable", async () => {
 });
 
 test("the exported XML sitemap structure retains its original URLs", async () => {
+  const robots = await readFile(resolve(root, "out/robots.txt"), "utf8");
+  assert.match(robots, /^Allow:\s*\/$/m);
+  const sitemapDirective = robots.match(/^Sitemap:\s*(\S+)$/m)?.[1];
+  assert.equal(
+    sitemapDirective,
+    indexingEnabled ? `${origin}/sitemap_index.xml` : undefined,
+  );
   const index = await readFile(resolve(root, "out/sitemap_index.xml"), "utf8");
   assert.deepEqual(
     locationUrls(index).sort(),
