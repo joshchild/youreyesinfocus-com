@@ -84,32 +84,34 @@ export default function ServicesView({ page }: { page: PageRecord }) {
         </div>
       </section>
 
-      <section className={`shell ${styles.visit}`} aria-labelledby="services-visit-title">
-        <img
-          className={styles.visitImage}
-          src={approach.image.src}
-          srcSet={`${approach.image.mediumSrc} ${approach.image.mediumWidth}w, ${approach.image.src} ${approach.image.width}w`}
-          sizes="(max-width: 760px) 90vw, (max-width: 1400px) 43vw, 600px"
-          alt={approach.image.alt}
-          width={approach.image.width}
-          height={approach.image.height}
-          loading="lazy"
-          decoding="async"
-        />
-        <div className={styles.visitCopy}>
-          <h2 id="services-visit-title">Planning your visit</h2>
-          <div className={styles.questions}>
-            {visitQuestions.map(({ question, answer, href, label }) => (
-              <details key={href}>
-                <summary>{question}</summary>
-                <div className={styles.answer}>
-                  <p>{answer}</p>
-                  <a href={href}>{label}</a>
-                </div>
-              </details>
-            ))}
+      <section className={styles.visit} aria-labelledby="services-visit-title">
+        <div className={`shell ${styles.visitInner}`}>
+          <img
+            className={styles.visitImage}
+            src={approach.image.src}
+            srcSet={`${approach.image.mediumSrc} ${approach.image.mediumWidth}w, ${approach.image.src} ${approach.image.width}w`}
+            sizes="(max-width: 760px) 90vw, (max-width: 1400px) 43vw, 600px"
+            alt={approach.image.alt}
+            width={approach.image.width}
+            height={approach.image.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className={styles.visitCopy}>
+            <h2 id="services-visit-title">Planning your visit</h2>
+            <div className={styles.questions}>
+              {visitQuestions.map(({ question, answer, href, label }) => (
+                <details key={href}>
+                  <summary>{question}</summary>
+                  <div className={styles.answer}>
+                    <p>{answer}</p>
+                    <a href={href}>{label}</a>
+                  </div>
+                </details>
+              ))}
+            </div>
+            <a className="action action-dark" href="/contact/">Contact Us</a>
           </div>
-          <a className="action action-dark" href="/contact/">Contact Us</a>
         </div>
       </section>
     </article>

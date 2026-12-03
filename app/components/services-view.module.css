@@ -227,11 +227,15 @@
 }
 
 .visit {
+  padding-block: var(--services-space);
+  background: #fff;
+}
+
+.visitInner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: clamp(1.35rem, 5vw, 5rem);
-  padding-block: var(--services-space);
 }
 
 .visitImage {
@@ -332,7 +336,7 @@
     background: linear-gradient(180deg, var(--ink), transparent 45%);
   }
 
-  .visit {
+  .visitInner {
     grid-template-columns: minmax(0, 1fr);
   }
 
