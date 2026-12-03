@@ -141,7 +141,6 @@
 
 .carousel[data-scroll-linked] .carouselStage {
   position: sticky;
-  min-block-size: calc(100dvh - 1rem);
 }
 
 .carouselControls,
