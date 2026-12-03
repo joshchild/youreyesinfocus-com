@@ -640,16 +640,13 @@ h2 {
 .site-footer a:hover {
   color: var(--lilac);
 }
-.site-footer .footer-social {
-  margin-top: 0.75rem;
-}
-.site-footer :is(.footer-social, .footer-secondary-social) {
+.site-footer .footer-secondary-social {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.9rem;
   text-transform: capitalize;
 }
-.site-footer :is(.footer-social, .footer-secondary-social) a {
+.site-footer .footer-secondary-social a {
   gap: 0.45rem;
 }
 .footer-social-icon {

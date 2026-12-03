@@ -502,6 +502,9 @@
 .migrated-group > :last-child {
   margin-bottom: 0;
 }
+.migrated-section > .training-intro {
+  margin-block-end: clamp(1rem, 2vw, 1.75rem);
+}
 .migrated-columns,
 .migrated-cards,
 .migrated-gallery {
