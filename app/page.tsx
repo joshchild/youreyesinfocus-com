@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import homepage from "../data/homepage.json";
-import Booking from "./components/booking";
+import "./home.css";
 import { localHref } from "./routing";
 import Testimonials from "./components/testimonials";
 import Blog from "./components/blog";
@@ -62,154 +62,123 @@ const practice = {
 };
 
 export default function HomePage() {
-  const { hero, featured, approach, fullServices } = homepage;
+  const { hero, featured, approach, fullServices, navigation, booking, visit } = homepage;
+  const servicesHref = localHref(fullServices.link.href);
+  const doctors = [
+    { name: "Dr. Caitlin Morrison", href: "/dr-caitlin-morrison/", photo: "/images/migrated/pages/image-28-7eff20d3b2.webp" },
+    { name: "Dr. Kaci Kramer Oldroyd", href: "/dr-kaci-kramer-oldroyd/", photo: "/images/migrated/pages/yeifartboard-148-8e5d1f97ba.webp" },
+  ];
 
   return (
     <>
-      <main id="main" tabIndex={-1}>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <div className="hero-inner">
-              <p className="eyebrow">{hero.eyebrow}</p>
+      <main className="home" id="main" tabIndex={-1}>
+        <section className="shell home-lead" aria-labelledby="hero-title">
+          <div className="lead-copy">
+            <div>
+              <p className="home-location"><i aria-hidden="true" /> Scottsdale, Arizona</p>
               <h1 id="hero-title">{hero.title}</h1>
-              <div className="hero-actions">
-                {hero.links.map((link, index) => (
-                  <a
-                    className={`action ${index === 0 ? "action-lilac" : "action-invert"}`}
-                    key={link.href}
-                    href={localHref(link.href)}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+            </div>
+            <div className="lead-aside">
+              <p>{hero.intro}</p>
+              <div className="home-actions">
+                <a className="home-button" href={navigation.booking.href}>{navigation.booking.label}</a>
+                <a className="home-link" href={servicesHref}>{hero.links[0].label}</a>
               </div>
             </div>
           </div>
-          <picture className="hero-picture">
-            <source
-              media="(max-width: 680px)"
-              srcSet="/images/hero-mobile-small.webp 480w, /images/hero-mobile.webp 800w"
-              sizes="100vw"
-              width={800}
-              height={600}
-            />
-            <img
-              src={hero.image.src}
-              srcSet="/images/hero-medium.webp 840w, /images/hero.webp 1400w"
-              sizes="54vw"
-              width={1400}
-              height={866}
-              alt={hero.image.alt}
-              fetchPriority="high"
-            />
-          </picture>
+
+          <div className="lead-photos">
+            <a className="photo-tile office-tile" href="/our-office/">
+              <img src={hero.officePhoto.src} alt={hero.officePhoto.alt} width={800} height={800} />
+              <span className="photo-tag"><i aria-hidden="true" /> Our Office</span>
+            </a>
+            <a className="photo-tile portrait-tile" href="/scleral-contact-lenses/">
+              <img src={hero.portrait.src} srcSet="/images/services-background-medium.webp 640w, /images/services-background.webp 1200w"
+                sizes="(max-width: 700px) 59vw, 64vw" alt={hero.portrait.alt} width={1200} height={742} fetchPriority="high" />
+              <span className="portrait-label">Scleral Contact Lenses</span>
+            </a>
+          </div>
+          <nav className="home-shortcuts" aria-label="Patient resources">
+            <span>Patient resources</span>
+            <a href={visit.href}>What to expect</a>
+            <a href="/out-of-town-patients/">Out-of-town patients</a>
+            <a href="/patient-stories/">Patient stories</a>
+            <a href={localHref(hero.links[1].href)}>{hero.links[1].label}</a>
+          </nav>
         </section>
 
-        <section
-          className="featured section-space"
-          aria-labelledby="featured-title"
-        >
-          <div className="shell">
-            <div className="section-intro">
-              <h2 id="featured-title">{featured.title}</h2>
-              <p>{featured.intro}</p>
-            </div>
-            <div className="services-grid">
-              {featured.items.map((service) => (
-                <article className="service" key={service.title}>
-                  <img
-                    src={service.image.src}
-                    alt={service.image.alt}
-                    width={128}
-                    height={128}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <a
-                    className="text-link"
-                    href={localHref(service.link.href)}
-                    aria-label={`${service.link.label} about ${service.title}`}
-                  >
-                    {service.link.label}
-                  </a>
-                </article>
+        <section className="home-approach shell" aria-labelledby="approach-title">
+          <p className="home-label">{approach.eyebrow}</p>
+          <div>
+            <h2 id="approach-title">{approach.title}</h2>
+            <p className="approach-intro">{approach.description}</p>
+            <div className="home-doctors">
+              {doctors.map(doctor => (
+                <a href={doctor.href} key={doctor.href}>
+                  <img src={doctor.photo} alt="" width={48} height={48} loading="lazy" />
+                  {doctor.name}
+                </a>
               ))}
             </div>
           </div>
         </section>
 
-        <div className="care section-space">
-          <div className="shell care-layout">
-            <section
-              className="feature-story approach"
-              aria-labelledby="approach-title"
-            >
-              <div className="story-image">
-                <img
-                  src={approach.image.src}
-                  srcSet="/images/approach-medium.webp 440w, /images/approach.webp 800w"
-                  sizes="(max-width: 680px) 91vw, (max-width: 1395px) 46vw, 632px"
-                  alt={approach.image.alt}
-                  width={800}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="story-copy">
-                <p className="eyebrow">{approach.eyebrow}</p>
-                <h2 id="approach-title">{approach.title}</h2>
-                <p>{approach.description}</p>
-                <a
-                  className="action action-dark"
-                  href={localHref(approach.link.href)}
-                >
-                  {approach.link.label}
-                </a>
-              </div>
-            </section>
-            <section
-              className="feature-story all-services"
-              aria-labelledby="all-services-title"
-            >
-              <div className="story-copy">
-                <p className="eyebrow">{fullServices.eyebrow}</p>
-                <h2 id="all-services-title">{fullServices.title}</h2>
-                <p>{fullServices.description}</p>
-                <a
-                  className="action action-lilac"
-                  href={localHref(fullServices.link.href)}
-                >
-                  {fullServices.link.label}
-                </a>
-              </div>
-              <div className="story-image">
-                <img
-                  src="/images/services-background.webp"
-                  srcSet="/images/services-background-medium.webp 640w, /images/services-background.webp 1200w"
-                  sizes="(max-width: 1395px) 46vw, 632px"
-                  alt=""
-                  width={1200}
-                  height={742}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </section>
-          </div>
-        </div>
-
         <Testimonials testimonials={homepage.testimonials} />
+
+        <section className="home-services shell" aria-labelledby="featured-title">
+          <div className="home-section-intro">
+            <h2 id="featured-title">{featured.title}</h2>
+            <p>{featured.intro}</p>
+          </div>
+          <div className="home-service-grid">
+            {featured.items.map((item, index) => (
+              <article className="home-service-card" key={item.link.href}>
+                {index === 1 && <img className="service-backdrop" src={hero.image.src} alt={hero.image.alt} width={1400} height={866} loading="lazy" />}
+                <img className="lens-icon" src={item.image.src} alt="" width={100} height={100} loading="lazy" />
+                <div className="service-text">
+                  <h3><a href={localHref(item.link.href)}>{item.title}</a></h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <details className="home-directory">
+            <summary>{fullServices.eyebrow}</summary>
+            <p>{fullServices.description}</p>
+            <a href={servicesHref} className="home-link">View all services</a>
+          </details>
+        </section>
+
+        <section className="home-visit" aria-labelledby="visit-title">
+          <div className="shell visit-layout">
+            <div>
+              <h2 id="visit-title">{visit.title}</h2>
+              <a className="home-link" href={visit.href}>Read the patient guide</a>
+            </div>
+            <div className="visit-steps">
+              {visit.steps.map((step, index) => (
+                <details name="visit-steps" key={step.title} open={index === 0}>
+                  <summary>{step.title}</summary><p>{step.copy}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <Blog />
 
-        <Booking />
+        <section className="shell home-booking" aria-labelledby="booking-title">
+          <div>
+            <h2 id="booking-title">{booking.title}</h2>
+            <div className="home-actions">
+              <a href={booking.link.href} className="home-button">{booking.link.label}</a>
+              <a href={localHref(approach.link.href)} className="home-link">{approach.link.label}</a>
+            </div>
+          </div>
+          <img src={approach.image.src} alt={approach.image.alt} width={800} height={800} loading="lazy" />
+        </section>
       </main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(practice) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(practice) }} />
     </>
   );
 }

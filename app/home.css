@@ -1,0 +1,182 @@
+.home {
+  --section-space: clamp(4.5rem, 8vw, 8.5rem);
+  --tile-radius: clamp(.9rem, 1.6vw, 1.45rem);
+  background: var(--paper);
+}
+.home h1, .home h2, .home h3 {
+  font-weight: 550;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  overflow-wrap: normal;
+}
+.home h2 { font-size: clamp(2.6rem, 5vw, 4.8rem); }
+.home-lead { padding-top: clamp(2.7rem, 5.6vw, 5.75rem); }
+.lead-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(16rem, .82fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: end;
+  margin-bottom: clamp(1.65rem, 3.5vw, 3.5rem);
+}
+.home-location, .photo-tag {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  border-radius: 3rem;
+  font-weight: 650;
+}
+.home-location {
+  background: var(--lilac);
+  padding: .35rem .85rem;
+  font-size: .77rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+.home-location i, .photo-tag i {
+  width: .53em;
+  height: .53em;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.home .lead-copy h1 { font-size: clamp(3.65rem, 6.5vw, 6.5rem); line-height: .97; text-wrap: balance; }
+.lead-aside { padding-bottom: .3rem; }
+.lead-aside > p { max-width: 30ch; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.42; }
+.home-actions { display: flex; gap: 1rem 1.4rem; flex-wrap: wrap; align-items: center; margin-top: 1.3rem; }
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: .7rem 1.25rem;
+  border-radius: 3rem;
+  color: var(--paper);
+  background: var(--ink);
+  text-decoration: none;
+  font-size: .94rem;
+  font-weight: 650;
+}
+.home-button:hover { background: var(--green); }
+.home-link { display: inline-block; padding-block: .45rem; font-weight: 650; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+.home-link:hover, .home-shortcuts a:hover { text-decoration-thickness: 2px; }
+.lead-photos { display: grid; grid-template-columns: 1fr 1.93fr; gap: clamp(.55rem, 1.35vw, 1.2rem); }
+.photo-tile { position: relative; display: block; height: clamp(17rem, 35vw, 30rem); overflow: hidden; border-radius: var(--tile-radius); background: var(--pink); }
+.photo-tile img, .home-booking img, .service-backdrop { width: 100%; height: 100%; object-fit: cover; }
+.portrait-tile img { object-position: 65% center; }
+.photo-tag, .portrait-label { position: absolute; left: clamp(.85rem, 2vw, 2rem); bottom: clamp(.85rem, 2vw, 2rem); }
+.photo-tag { background: var(--paper); padding: .45rem .85rem; font-size: .85rem; }
+.portrait-label { z-index: 1; color: white; font-size: clamp(1.05rem, 2.6vw, 2.5rem); letter-spacing: -.04em; }
+.portrait-tile::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(9 51 50 / .63)); }
+.photo-tile:hover img { transform: scale(1.025); }
+@media (prefers-reduced-motion: no-preference) { .photo-tile img { transition: transform .3s ease; } }
+.home-shortcuts { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 1.25rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.home-shortcuts span, .home .home-label {
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.home-shortcuts a { padding-block: .45rem; font-size: .92rem; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .2em; }
+.home-shortcuts a:hover { text-decoration-color: currentColor; }
+.home-approach, .visit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.7fr);
+  gap: var(--layout-gap);
+  padding-block: var(--section-space);
+}
+.home-approach > .home-label { margin-top: .7rem; }
+.home-approach h2 { max-width: 18ch; text-wrap: balance; }
+.approach-intro { font-size: clamp(1.16rem, 1.85vw, 1.7rem); line-height: 1.42; max-width: 55ch; margin-top: 1.3rem; }
+.home-doctors { display: flex; flex-wrap: wrap; gap: 1rem 1.7rem; margin-top: 1.8rem; }
+.home-doctors a { display: inline-flex; align-items: center; gap: .55rem; font-size: .95rem; font-weight: 650; text-underline-offset: .2em; }
+.home-doctors img { width: 2.7rem; height: 2.7rem; object-fit: cover; border-radius: 50%; }
+.home-stories { padding-block: clamp(2.4rem, 5vw, 5rem); background: var(--ink); color: var(--paper); }
+.stories-top { display: flex; justify-content: space-between; align-items: center; color: var(--lilac); gap: 1rem; }
+.home-stories .quote-window { margin: clamp(2.4rem, 4.5vw, 5rem) auto 1rem; text-align: center; max-width: 55rem; }
+.home-stories blockquote::before { color: var(--lilac); height: 2.6rem; font-size: 5rem; }
+.home-stories blockquote p { font-size: clamp(1.65rem, 3.3vw, 3.25rem); line-height: 1.14; font-weight: 480; letter-spacing: -.045em; text-wrap: balance; }
+.home-stories figcaption { color: var(--lilac); }
+.home-stories .testimonial-controls { border-top: 1px solid rgb(251 248 242 / .3); justify-content: center; padding-top: 1.2rem; }
+.home-stories button { border-color: var(--lilac); color: var(--paper); border-radius: 4rem; padding-inline: 1.1rem; }
+.home-stories button:hover { color: var(--ink); background: var(--lilac); }
+.home-services { padding-block: var(--section-space); }
+.home-section-intro { max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3.5rem); text-align: center; }
+.home-section-intro p { margin: 1rem auto 0; max-width: 56ch; font-size: 1.07rem; }
+.home-service-grid { display: grid; grid-template-columns: repeat(6,minmax(0, 1fr)); gap: clamp(.85rem, 1.5vw, 1.35rem); }
+.home-service-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; align-items: start;
+  gap: 2rem; grid-column: span 2; padding: clamp(1.5rem, 2.5vw, 2.5rem);
+  background: var(--pink); border-radius: var(--tile-radius);
+}
+.home-service-card:nth-child(-n+2) { grid-column: span 3; min-height: 23rem; }
+.home-service-card:first-child { background: var(--ink); color: var(--paper); }
+.home-service-card:nth-child(2) { color: #fff; overflow: hidden; justify-content: end; }
+.home-service-card:nth-child(2)::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, var(--ink), rgb(9 51 50 / .86) 34%, transparent 88%); }
+.home-service-card:nth-child(2) .lens-icon { display: none; }
+.service-backdrop { position: absolute; z-index: -2; inset: 0; object-position: center 32%; }
+.home-service-card:nth-child(3) { grid-column: span 4; background: var(--peach); }
+.home-service-card:nth-child(6) { grid-column: span 4; background: var(--lilac); }
+.lens-icon { width: clamp(3.25rem, 5.6vw, 5.25rem); height: auto; }
+.home-service-card:first-child .lens-icon { background: var(--pink); border-radius: 50%; padding: .5rem; }
+.home-service-card h3 { max-width: 23ch; font-size: clamp(1.55rem, 2.8vw, 2.75rem); line-height: 1.05; }
+.home-service-card a { text-decoration: none; }
+.home-service-card a::after { content: ""; position: absolute; inset: 0; border-radius: var(--tile-radius); }
+.home-service-card a:focus-visible::after { outline: 3px solid var(--green); outline-offset: 3px; }
+.home-service-card a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.service-text p { margin-top: .85rem; max-width: 54ch; line-height: 1.47; }
+.home-directory { margin-top: 1.1rem; border-block: 1px solid var(--line); padding: .5rem .25rem; }
+.home-directory p { max-width: 73ch; padding: .35rem 0; }
+.home summary { cursor: pointer; }
+.home-directory summary, .visit-steps summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; list-style: none; font-weight: 650; }
+.home-directory summary::-webkit-details-marker, .visit-steps summary::-webkit-details-marker { display: none; }
+.home-directory summary::after, .visit-steps summary::after { content: "+"; font-size: 1.45rem; line-height: 1; }
+.home-directory[open] summary::after, .visit-steps details[open] summary::after { content: "−"; }
+.home-visit { border-block: 1px solid var(--line); }
+.visit-layout { grid-template-columns: 1fr 1.2fr; gap: clamp(1.75rem, 6vw, 7rem); }
+.visit-layout h2 { max-width: 10ch; }
+.visit-layout .home-link { margin-top: 1rem; }
+.visit-steps { display: grid; gap: .55rem; align-content: start; }
+.visit-steps details { border-radius: .85rem; padding: .5rem 1.35rem; background: var(--pink); }
+.visit-steps details[open] { background: var(--peach); }
+.visit-steps p { padding: .3rem 0 1.25rem; max-width: 49ch; }
+.home .blog { background: var(--paper); }
+.home .post-picture { border-radius: var(--tile-radius); }
+.home .blog-filter summary { border-radius: 2rem; }
+.home-booking { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding: clamp(1.5rem, 4vw, 4rem); border-radius: var(--tile-radius); margin-bottom: var(--section-space); background: var(--ink); color: var(--paper); }
+.home-booking h2 { max-width: 16ch; font-size: clamp(2.3rem, 4.5vw, 4.4rem); }
+.home-booking img { aspect-ratio: 1.3; border-radius: var(--tile-radius); }
+.home-booking .home-button { color: var(--ink); background: var(--lilac); }
+.home-booking .home-button:hover { background: var(--pink); }
+@media (max-width: 760px) {
+  .lead-copy { grid-template-columns: 1fr; gap: 1rem; }
+  .home .lead-copy h1 { max-width: 16ch; font-size: clamp(2.85rem, 8.8vw, 4.65rem); text-wrap: initial; }
+  .lead-aside > p { max-width: 46ch; }
+  .home-actions { margin-top: 1rem; }
+  .photo-tile { height: clamp(11rem, 46vw, 21rem); }
+  .home-shortcuts { justify-content: start; gap: 0 1.1rem; }
+  .home-shortcuts span { flex-basis: 100%; margin-bottom: .4rem; }
+  .home-approach, .visit-layout { grid-template-columns: 1fr; }
+  .home-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-service-grid .home-service-card { grid-column: auto; min-height: auto; }
+  .home-booking { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .lead-photos { grid-template-columns: 1fr 1.55fr; }
+  .photo-tag { font-size: .77rem; padding: .32rem .55rem; }
+  .portrait-label { font-size: 1rem; max-width: 9ch; line-height: 1.07; }
+  .home-service-grid, .home-booking { grid-template-columns: 1fr; }
+  .home-service-card:nth-child(2) { min-height: 22rem; }
+  .home-service-card { gap: 1.1rem; }
+  .home-approach h2, .visit-layout h2 { font-size: 2.65rem; }
+  .home-booking img { max-height: 15rem; }
+}
+body:has(.home) { border-inline: clamp(.2rem, .5vw, .55rem) solid var(--ink); }
+body:has(.home) .site-footer {
+  color: var(--ink);
+  background: var(--paper);
+  border-block-start: 1px solid var(--line);
+}
+body:has(.home) .site-footer h2, body:has(.home) .site-footer a:hover { color: var(--green); }
+body:has(.home) .footer-brand img { filter: brightness(0) saturate(100%); }
+body:has(.home) .footer-bottom { border-color: var(--line); }

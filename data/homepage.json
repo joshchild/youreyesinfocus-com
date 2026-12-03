@@ -174,6 +174,15 @@
     "image": {
       "src": "/images/hero.webp",
       "alt": "A woman holds a white eye occluder over one eye during an exam."
+    },
+    "intro": "Specialty contact lenses are custom-designed to match your unique eye shape and vision needs.",
+    "officePhoto": {
+      "src": "/images/migrated/pages/yeifartboard-105-b4d0e5b4c5.webp",
+      "alt": "The pink phoropter used to test vision in the In Focus office."
+    },
+    "portrait": {
+      "src": "/images/services-background.webp",
+      "alt": "A woman in sunglasses stands in the sun beside a patterned green wall."
     }
   },
   "featured": {
@@ -560,5 +569,23 @@
       }
     ],
     "copyright": "© 2026 In Focus."
+  },
+  "visit": {
+    "title": "What to expect at your visit",
+    "href": "/specialty-lenses-what-to-expect/",
+    "steps": [
+      {
+        "title": "Come up with a goal",
+        "copy": "Do you want to drive more comfortably at night? To have less dryness? To read again?"
+      },
+      {
+        "title": "Initial consult",
+        "copy": "At your initial consult we will take many scans, try on lenses, and recommend what will work best for you."
+      },
+      {
+        "title": "Receiving your lenses",
+        "copy": "You will learn how to insert, remove, and care for them at this appointment."
+      }
+    ]
   }
 }
