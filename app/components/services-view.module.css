@@ -121,12 +121,78 @@
   font-weight: 580;
 }
 
+.carousel {
+  --visible-cards: 4;
+  --card-gap: clamp(0.75rem, 1.4vw, 1.3rem);
+  margin-block-start: clamp(1.25rem, 2.5vw, 2.2rem);
+}
+
+.carouselControls,
+.carouselControls > div {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.carouselControls {
+  justify-content: space-between;
+  margin-block-end: 0.85rem;
+}
+
+.carouselControls p {
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.carouselControls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carouselControls button[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  cursor: default;
+}
+
+.carouselControls button:not([aria-disabled="true"]):hover {
+  background: var(--green);
+}
+
+.carouselTrack {
+  column-gap: var(--card-gap);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #a8bfaa transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carouselTrack {
+    scroll-behavior: smooth;
+  }
+}
+
 .directoryGrid:global(.rich-content) {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.4vw, 1.3rem);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--card-gap)) / var(--visible-cards) - var(--card-gap));
+  gap: var(--card-gap);
   width: 100%;
-  margin-block-start: clamp(1.5rem, 3vw, 2.7rem);
+  padding-block-end: 0.45rem;
 }
 
 /* The imported row wrappers stay in the source. Their service cards share one grid. */
@@ -140,6 +206,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr auto;
+  scroll-snap-align: start;
   gap: 0.65rem;
   min-width: 0;
   padding-top: clamp(1rem, 1.5vw, 1.4rem);
@@ -305,14 +372,14 @@
 }
 
 @media (max-width: 1180px) {
-  .directoryGrid:global(.rich-content) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .carousel {
+    --visible-cards: 3;
   }
 }
 
 @media (max-width: 980px) {
-  .directoryGrid:global(.rich-content) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .carousel {
+    --visible-cards: 2;
   }
 }
 
@@ -346,7 +413,7 @@
 }
 
 @media (max-width: 520px) {
-  .directoryGrid:global(.rich-content) {
-    grid-template-columns: minmax(0, 1fr);
+  .carousel {
+    --visible-cards: 1;
   }
 }

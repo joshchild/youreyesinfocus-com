@@ -1,6 +1,7 @@
 import homepage from "../../data/homepage.json";
 import type { PageRecord } from "../content";
 import RichContent from "./rich-content";
+import ServiceCarousel from "./service-carousel";
 import styles from "./services-view.module.css";
 
 const visitQuestions = [
@@ -76,11 +77,13 @@ export default function ServicesView({ page }: { page: PageRecord }) {
               Explore options for irregular corneas, double vision, and other unique vision needs.
             </p>
           </div>
-          <RichContent
-            html={bodyHtml}
-            canonical={canonical}
-            className={styles.directoryGrid}
-          />
+          <ServiceCarousel>
+            <RichContent
+              html={bodyHtml}
+              canonical={canonical}
+              className={styles.directoryGrid}
+            />
+          </ServiceCarousel>
         </div>
       </section>
 
