@@ -74,23 +74,14 @@
 
 .heroMedia {
   position: absolute;
-  inset: 0 0 0 42%;
+  inset: 0 0 0 45%;
 }
 
 .heroMedia img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 58% center;
-}
-
-.heroMedia::after {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--ink), rgb(9 51 50 / 0.9) 13%, transparent 46%),
-    linear-gradient(0deg, rgb(9 51 50 / 0.8), transparent 48%);
-  content: "";
+  object-fit: contain;
+  object-position: right top;
 }
 
 .directory {
@@ -285,9 +276,14 @@
 }
 
 @media (max-width: 760px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
   .heroInner {
     min-height: 0;
-    padding-block: 3rem 1rem;
+    padding-block: 0.75rem 3.25rem;
   }
 
   .heroCopy {
@@ -295,13 +291,12 @@
   }
 
   .heroMedia {
-    position: relative;
-    inset: auto;
-    height: clamp(15rem, 60vw, 24rem);
+    position: static;
+    order: -1;
   }
 
-  .heroMedia::after {
-    background: linear-gradient(180deg, var(--ink), transparent 45%);
+  .heroMedia img {
+    height: auto;
   }
 
   .visit {

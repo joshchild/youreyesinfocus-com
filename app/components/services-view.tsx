@@ -52,10 +52,12 @@ export default function ServicesView({ page }: { page: PageRecord }) {
         {image && (
           <div className={styles.heroMedia}>
             <img
-              src={image.src}
+              src="/images/services-hero-cutout.webp"
+              srcSet="/images/services-hero-cutout-medium.webp 760w, /images/services-hero-cutout.webp 1400w"
+              sizes="(max-width: 760px) 100vw, 55vw"
               alt={image.alt}
-              width={image.width}
-              height={image.height}
+              width={1400}
+              height={866}
               fetchPriority="high"
               decoding="async"
             />
