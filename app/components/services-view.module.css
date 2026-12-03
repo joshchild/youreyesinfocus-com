@@ -128,6 +128,22 @@
   margin-block-start: clamp(1.25rem, 2.5vw, 2.2rem);
 }
 
+/* The empty tail is the native page scroll distance for the pinned slider. */
+.carousel[data-scroll-linked]::after {
+  display: block;
+  block-size: var(--scroll-run);
+  content: "";
+}
+
+.carouselStage {
+  top: 1rem;
+}
+
+.carousel[data-scroll-linked] .carouselStage {
+  position: sticky;
+  min-block-size: calc(100dvh - 1rem);
+}
+
 .carouselControls,
 .carouselControls > div {
   display: flex;
@@ -195,6 +211,12 @@
   .carouselTrack {
     scroll-behavior: smooth;
   }
+}
+
+/* Page scroll writes the track position directly while the slider is pinned. */
+.carousel[data-scroll-linked] .carouselTrack {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 /* Flatten the imported wrappers so each service card is a direct grid item. */
