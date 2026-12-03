@@ -279,7 +279,11 @@
       "href": "https://youreyesinfocus.com/contact/"
     },
     "image": {
-      "src": "/images/approach.webp",
+      "src": "/images/approach-restored.webp",
+      "mediumSrc": "/images/approach-restored-medium.webp",
+      "mediumWidth": 520,
+      "width": 1120,
+      "height": 1120,
       "alt": "Dr. Morrison performing an exam on a patient"
     }
   },

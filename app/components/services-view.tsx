@@ -88,11 +88,11 @@ export default function ServicesView({ page }: { page: PageRecord }) {
         <img
           className={styles.visitImage}
           src={approach.image.src}
-          srcSet="/images/approach-medium.webp 440w, /images/approach.webp 800w"
-          sizes="(max-width: 760px) 90vw, 44vw"
+          srcSet={`${approach.image.mediumSrc} ${approach.image.mediumWidth}w, ${approach.image.src} ${approach.image.width}w`}
+          sizes="(max-width: 760px) 90vw, (max-width: 1400px) 43vw, 600px"
           alt={approach.image.alt}
-          width={800}
-          height={800}
+          width={approach.image.width}
+          height={approach.image.height}
           loading="lazy"
           decoding="async"
         />

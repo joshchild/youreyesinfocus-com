@@ -175,7 +175,16 @@ export default function HomePage() {
               <a href={localHref(approach.link.href)} className="home-link">{approach.link.label}</a>
             </div>
           </div>
-          <img src={approach.image.src} alt={approach.image.alt} width={800} height={800} loading="lazy" />
+          <img
+            src={approach.image.src}
+            srcSet={`${approach.image.mediumSrc} ${approach.image.mediumWidth}w, ${approach.image.src} ${approach.image.width}w`}
+            sizes="(max-width: 520px) 82vw, (max-width: 1400px) 37vw, 500px"
+            alt={approach.image.alt}
+            width={approach.image.width}
+            height={approach.image.height}
+            loading="lazy"
+            decoding="async"
+          />
         </section>
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(practice) }} />
