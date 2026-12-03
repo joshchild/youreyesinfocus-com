@@ -123,7 +123,7 @@
 
 .directoryGrid:global(.rich-content) {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.75rem, 1.4vw, 1.3rem);
   width: 100%;
   margin-block-start: clamp(1.5rem, 3vw, 2.7rem);
@@ -138,46 +138,61 @@
 
 .directoryGrid :global(.migrated-columns > .migrated-group) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 3.45rem auto 1fr;
-  align-items: start;
-  gap: 0.6rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.65rem;
   min-width: 0;
-  min-height: 13rem;
-  padding: clamp(1.05rem, 2vw, 1.75rem);
-  border: 1px solid var(--line);
+  padding-top: clamp(1rem, 1.5vw, 1.4rem);
   border-radius: var(--services-radius);
-  background: #fff;
-}
-
-.directoryGrid :global(.migrated-columns > .migrated-group:is(:hover, :focus-within)) {
-  border-color: #a8bfaa;
   background: #edf1e9;
 }
 
+.directoryGrid :global(.migrated-columns > .migrated-group:nth-child(even)) {
+  background: var(--pink);
+}
+
+.directoryGrid :global(.migrated-columns > .migrated-group:nth-child(3)) {
+  background: color-mix(in srgb, var(--peach) 56%, var(--paper));
+}
+
+.directoryGrid :global(.migrated-group > :is(img.migrated-icon, h3, p)) {
+  margin-inline: clamp(1rem, 1.5vw, 1.4rem);
+}
+
 .directoryGrid :global(.migrated-group > img.migrated-icon) {
-  width: 2.8rem;
-  height: 2.8rem;
-  padding: 0.5rem;
-  border-color: var(--line);
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0.42rem;
+  border: 0;
 }
 
 .directoryGrid :global(.migrated-group > h3) {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: clamp(1.22rem, 1.7vw, 1.58rem);
+  margin-block: 0;
+  font-size: clamp(1.23rem, 1.7vw, 1.6rem);
 }
 
 .directoryGrid :global(.migrated-group > p) {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 1rem;
+  margin-block: 0 0.55rem;
+  font-size: 0.98rem;
   line-height: 1.5;
 }
 
+.directoryGrid :global(.migrated-group > img.service-card-photo) {
+  grid-area: 4 / 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.18;
+  object-fit: cover;
+  border-radius: var(--services-radius);
+  background: var(--line);
+}
+
 .directoryGrid:global(.rich-content) :global(.migrated-group > h4:last-child) {
-  grid-area: 1 / 2;
-  margin: 0;
+  grid-area: 4 / 1;
+  z-index: 1;
+  align-self: end;
+  justify-self: start;
+  margin: 0.85rem;
   font-size: 0.86rem;
   letter-spacing: normal;
 }
@@ -185,23 +200,30 @@
 .directoryGrid a {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.6rem;
   min-height: 2.75rem;
-  padding-inline: 0.7rem;
-  border: 1px solid var(--line);
+  padding-inline: 0.85rem 0.45rem;
   border-radius: 2rem;
   color: var(--ink);
+  background: #fff;
   text-decoration: none;
 }
 
 .directoryGrid a:hover {
   color: var(--ink);
+  background: var(--paper);
   text-decoration: underline;
 }
 
 .directoryGrid a::after {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--ink);
   content: "↗" / "";
-  color: var(--green);
 }
 
 .visit {
@@ -276,6 +298,12 @@
   min-height: 2.75rem;
   font-weight: 650;
   text-underline-offset: 0.2em;
+}
+
+@media (max-width: 1180px) {
+  .directoryGrid:global(.rich-content) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 980px) {
