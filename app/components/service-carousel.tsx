@@ -40,9 +40,19 @@ function movePageToCard(
   return true;
 }
 
-export default function ServiceCarousel({ children }: { children: ReactNode }) {
+export default function ServiceCarousel({
+  introduction,
+  children,
+  followingSection,
+}: {
+  introduction: ReactNode;
+  children: ReactNode;
+  followingSection: ReactNode;
+}) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pageScroll = useRef<PageScroll>({ distance: 0, inset: 0 });
   const [range, setRange] = useState({ first: 0, last: 0, total: 0 });
@@ -50,8 +60,10 @@ export default function ServiceCarousel({ children }: { children: ReactNode }) {
   useEffect(() => {
     const carousel = carouselRef.current;
     const stage = stageRef.current;
+    const intro = introRef.current;
+    const controls = controlsRef.current;
     const track = trackRef.current;
-    if (!carousel || !stage || !track) return;
+    if (!carousel || !stage || !intro || !controls || !track) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const link = pageScroll.current;
@@ -102,15 +114,18 @@ export default function ServiceCarousel({ children }: { children: ReactNode }) {
       if (!track.clientWidth) return;
 
       const { total, visible } = readTrack(track);
-      const inset = parseFloat(getComputedStyle(stage).top);
-      const contentHeight = track.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
-      const canPin = !motion.matches && contentHeight + 2 * inset <= window.innerHeight;
-      link.inset = inset;
+      const viewportInset = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const controlsTop = controls.getBoundingClientRect().top;
+      const contentHeight = track.getBoundingClientRect().bottom - controlsTop;
+      const canPin = !motion.matches && contentHeight + 2 * viewportInset <= window.innerHeight;
+      // Pin the controls at the top while keeping the introduction and next section in the same stage.
+      link.inset = viewportInset - (controlsTop - stage.getBoundingClientRect().top);
       link.distance = canPin
         ? Math.max(0, total - visible) * Math.min(165, window.innerHeight / 4)
         : 0;
       carousel.toggleAttribute("data-scroll-linked", link.distance > 0);
       carousel.style.setProperty("--scroll-run", `${link.distance}px`);
+      carousel.style.setProperty("--stage-top", `${link.inset}px`);
       if (frame) cancelAnimationFrame(frame);
       lastProgress = -1;
       updateFromPage();
@@ -119,6 +134,7 @@ export default function ServiceCarousel({ children }: { children: ReactNode }) {
 
     const resize = new ResizeObserver(measure);
     resize.observe(track);
+    resize.observe(intro);
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", onPageScroll, { passive: true });
     track.addEventListener("scroll", onTrackScroll, { passive: true });
@@ -135,6 +151,7 @@ export default function ServiceCarousel({ children }: { children: ReactNode }) {
       motion.removeEventListener("change", measure);
       carousel.removeAttribute("data-scroll-linked");
       carousel.style.removeProperty("--scroll-run");
+      carousel.style.removeProperty("--stage-top");
     };
   }, []);
 
@@ -157,42 +174,52 @@ export default function ServiceCarousel({ children }: { children: ReactNode }) {
   return (
     <div className={styles.carousel} ref={carouselRef}>
       <div className={styles.carouselStage} ref={stageRef}>
-        <div className={`shell ${styles.carouselControls}`}>
-          <p role="status">
-            {range.total > 0 &&
-              `${range.first + 1}${range.first + 1 === range.last ? "" : `–${range.last}`} of ${range.total} services`}
-          </p>
-          <div role="group" aria-label="Service slider controls">
-            <button
-              type="button"
-              aria-label="Previous services"
-              aria-controls="service-card-slides"
-              aria-disabled={range.first === 0}
-              onClick={() => move(-1)}
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <button
-              type="button"
-              aria-label="Next services"
-              aria-controls="service-card-slides"
-              aria-disabled={range.last === range.total}
-              onClick={() => move(1)}
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </div>
-        <div
-          className={styles.carouselTrack}
-          id="service-card-slides"
-          role="group"
-          aria-label="Service cards"
-          tabIndex={0}
-          ref={trackRef}
+        <section
+          className={styles.directory}
+          id="page-content"
+          aria-labelledby="services-directory-title"
         >
-          {children}
-        </div>
+          <div className={`shell ${styles.directoryIntro}`} ref={introRef}>
+            {introduction}
+          </div>
+          <div className={`shell ${styles.carouselControls}`} ref={controlsRef}>
+            <p role="status">
+              {range.total > 0 &&
+                `${range.first + 1}${range.first + 1 === range.last ? "" : `–${range.last}`} of ${range.total} services`}
+            </p>
+            <div role="group" aria-label="Service slider controls">
+              <button
+                type="button"
+                aria-label="Previous services"
+                aria-controls="service-card-slides"
+                aria-disabled={range.first === 0}
+                onClick={() => move(-1)}
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Next services"
+                aria-controls="service-card-slides"
+                aria-disabled={range.last === range.total}
+                onClick={() => move(1)}
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+          <div
+            className={styles.carouselTrack}
+            id="service-card-slides"
+            role="group"
+            aria-label="Service cards"
+            tabIndex={0}
+            ref={trackRef}
+          >
+            {children}
+          </div>
+        </section>
+        {followingSection}
       </div>
     </div>
   );
