@@ -649,6 +649,14 @@ h2 {
   gap: 0.35rem 0.9rem;
   text-transform: capitalize;
 }
+.site-footer :is(.footer-social, .footer-secondary-social) a {
+  gap: 0.45rem;
+}
+.footer-social-icon {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
