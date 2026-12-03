@@ -95,7 +95,7 @@
 
 .directory {
   padding-block: var(--services-space);
-  background: var(--paper);
+  background: #fff;
   scroll-margin-block-start: 6rem;
 }
 
@@ -228,7 +228,7 @@
 
 .visit {
   padding-block: var(--services-space);
-  background: #fff;
+  background: var(--paper);
 }
 
 .visitInner {
