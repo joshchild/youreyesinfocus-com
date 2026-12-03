@@ -65,7 +65,9 @@ export default function ServiceCarousel({
     const track = trackRef.current;
     if (!carousel || !stage || !intro || !controls || !track) return;
 
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const manualNavigation = window.matchMedia(
+      "(max-width: 760px), (prefers-reduced-motion: reduce)",
+    );
     const link = pageScroll.current;
     let timer: ReturnType<typeof setTimeout>;
     let frame = 0;
@@ -117,7 +119,7 @@ export default function ServiceCarousel({
       const viewportInset = parseFloat(getComputedStyle(document.documentElement).fontSize);
       const controlsTop = controls.getBoundingClientRect().top;
       const contentHeight = track.getBoundingClientRect().bottom - controlsTop;
-      const canPin = !motion.matches && contentHeight + 2 * viewportInset <= window.innerHeight;
+      const canPin = !manualNavigation.matches && contentHeight + 2 * viewportInset <= window.innerHeight;
       // Pin the controls at the top while keeping the introduction and next section in the same stage.
       link.inset = viewportInset - (controlsTop - stage.getBoundingClientRect().top);
       link.distance = canPin
@@ -138,7 +140,7 @@ export default function ServiceCarousel({
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", onPageScroll, { passive: true });
     track.addEventListener("scroll", onTrackScroll, { passive: true });
-    motion.addEventListener("change", measure);
+    manualNavigation.addEventListener("change", measure);
     measure();
 
     return () => {
@@ -148,7 +150,7 @@ export default function ServiceCarousel({
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", onPageScroll);
       track.removeEventListener("scroll", onTrackScroll);
-      motion.removeEventListener("change", measure);
+      manualNavigation.removeEventListener("change", measure);
       carousel.removeAttribute("data-scroll-linked");
       carousel.style.removeProperty("--scroll-run");
       carousel.style.removeProperty("--stage-top");
