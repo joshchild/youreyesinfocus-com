@@ -8,6 +8,7 @@ import {
 } from "../content";
 import { localHref } from "../routing";
 import RichContent from "./rich-content";
+import ServicesView from "./services-view";
 
 type Content = NonNullable<ReturnType<typeof getContent>>;
 type ArchivePage = Extract<Content, { kind: "archive" }>;
@@ -282,6 +283,10 @@ export default function ContentView({ content }: { content: Content }) {
     case "post":
       return <ArticleView post={content.post} />;
     case "page":
-      return <PageView page={content.page} />;
+      return content.page.path === "/complete-list-of-services/" ? (
+        <ServicesView page={content.page} />
+      ) : (
+        <PageView page={content.page} />
+      );
   }
 }

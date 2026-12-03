@@ -1,0 +1,288 @@
+.services {
+  --services-radius: clamp(0.9rem, 1.5vw, 1.4rem);
+  --services-space: clamp(3.25rem, 6.75vw, 7rem);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  padding-block: clamp(1.5rem, 3vw, 3rem) var(--services-space);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding: clamp(1.4rem, 4.1vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--services-radius);
+}
+
+.heroCopy > p {
+  color: var(--green);
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-size: clamp(2.3rem, 4.7vw, 5rem);
+  font-weight: 580;
+  line-height: 1;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.heroActions > :global(.rich-content) {
+  width: auto;
+  margin: 0;
+}
+
+.services :global(.action),
+.heroActions :global(.migrated-step) {
+  border-radius: 3rem;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  object-fit: cover;
+  border-radius: var(--services-radius);
+}
+
+.directory {
+  padding-block: var(--services-space);
+  background: var(--ink);
+  color: var(--paper);
+  scroll-margin-block-start: 6rem;
+}
+
+.directory h2,
+.visit h2 {
+  max-width: 19ch;
+  font-size: clamp(2rem, 4.3vw, 4.25rem);
+  font-weight: 580;
+  text-wrap: balance;
+}
+
+.directoryGrid:global(.rich-content) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.3rem);
+  width: 100%;
+  margin-block-start: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+/* The imported row wrappers stay in the source. Their service cards share one grid. */
+.directoryGrid > :global(.migrated-section),
+.directoryGrid > :global(.migrated-section) > :global(.migrated-group),
+.directoryGrid :global(.migrated-columns) {
+  display: contents;
+}
+
+.directoryGrid :global(.migrated-columns > .migrated-group) {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: clamp(1.1rem, 2.45vw, 2.1rem);
+  border: 1px solid #527870;
+  border-radius: var(--services-radius);
+  background: #154b46;
+}
+
+.directoryGrid :global(.migrated-section > .migrated-group:nth-child(odd) .migrated-columns > .migrated-group:nth-child(even)),
+.directoryGrid :global(.migrated-section > .migrated-group:nth-child(even) .migrated-columns > .migrated-group:nth-child(odd)) {
+  border-color: transparent;
+  background: var(--lilac);
+  color: var(--ink);
+}
+
+.directoryGrid :global(.migrated-section > .migrated-group:first-child .migrated-columns > .migrated-group:first-child) {
+  grid-row: span 2;
+  justify-content: end;
+  background:
+    linear-gradient(180deg, transparent, rgb(9 51 50 / 0.88) 58%, var(--ink) 87%),
+    var(--ink) url("/images/testimonials-medium.webp") center / cover no-repeat;
+}
+
+.directoryGrid :global(.migrated-section > .migrated-group:last-child .migrated-columns > .migrated-group) {
+  grid-column: span 2;
+}
+
+.directoryGrid :global(.migrated-group > img.migrated-icon) {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.5rem;
+  border: 0;
+}
+
+.directoryGrid :global(.migrated-group > h3) {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.95vw, 1.83rem);
+}
+
+.directoryGrid :global(.migrated-group > p) {
+  margin: 0;
+  max-width: 48ch;
+  font-size: clamp(0.98rem, 1.25vw, 1.075rem);
+  line-height: 1.5;
+}
+
+.directoryGrid :global(.migrated-group > h4) {
+  margin: auto 0 0;
+  font-size: 0.95rem;
+  letter-spacing: normal;
+}
+
+.directoryGrid :global(.migrated-section > .migrated-group:first-child .migrated-columns > .migrated-group:first-child > h4) {
+  margin-top: 0;
+}
+
+.directoryGrid a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  color: inherit;
+}
+
+.directoryGrid a:hover {
+  color: inherit;
+}
+
+.directoryGrid a::after {
+  content: "↗" / "";
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.35rem, 5vw, 5rem);
+  padding-block: var(--services-space);
+}
+
+.visitImage {
+  width: 100%;
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  border-radius: var(--services-radius);
+}
+
+.questions {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1.5rem;
+}
+
+.questions details {
+  background: var(--pink);
+  border-radius: 0.8rem;
+}
+
+.questions details[open] {
+  background: var(--peach);
+}
+
+.questions summary {
+  display: flex;
+  min-height: 3rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 680;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary::after {
+  content: "+" / "";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.questions details[open] summary::after {
+  content: "−" / "";
+}
+
+.answer {
+  padding: 0 1rem 1rem;
+}
+
+.answer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 980px) {
+  .directoryGrid:global(.rich-content) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .directoryGrid :global(.migrated-section > .migrated-group:first-child .migrated-columns > .migrated-group:first-child) {
+    grid-row: auto;
+    grid-column: span 2;
+    min-height: 19rem;
+    background-position: center 42%;
+  }
+
+  .directoryGrid :global(.migrated-section > .migrated-group:last-child .migrated-columns > .migrated-group) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .visit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroImage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.45;
+  }
+
+  .visitImage {
+    max-height: 26rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .directoryGrid:global(.rich-content) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .directoryGrid :global(.migrated-section > .migrated-group:first-child .migrated-columns > .migrated-group:first-child) {
+    grid-column: auto;
+  }
+}
