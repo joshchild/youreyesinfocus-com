@@ -25,7 +25,7 @@ const visitQuestions = [
 ];
 
 export default function ServicesView({ page }: { page: PageRecord }) {
-  const { eyebrow, title, heroHtml, canonical, bodyHtml } = page;
+  const { image, eyebrow, title, heroHtml, canonical, bodyHtml } = page;
   const { approach, booking } = homepage;
 
   return (
@@ -38,7 +38,7 @@ export default function ServicesView({ page }: { page: PageRecord }) {
             <p className={styles.heroIntro}>{homepage.hero.intro}</p>
             <div className={styles.heroActions}>
               <a
-                className="action action-dark"
+                className="action action-lilac"
                 href={booking.link.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -48,17 +48,19 @@ export default function ServicesView({ page }: { page: PageRecord }) {
               {heroHtml && <RichContent html={heroHtml} canonical={canonical} />}
             </div>
           </div>
+        </div>
+        {image && (
           <div className={styles.heroMedia}>
             <img
-              src="/images/migrated/pages/hero-1-4ab6734f3f.webp"
-              alt={homepage.hero.image.alt}
-              width={1440}
-              height={891}
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
               fetchPriority="high"
               decoding="async"
             />
           </div>
-        </div>
+        )}
       </header>
 
       <section
