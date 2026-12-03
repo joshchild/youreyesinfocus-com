@@ -124,6 +124,7 @@
 .carousel {
   --visible-cards: 4;
   --card-gap: clamp(0.75rem, 1.4vw, 1.3rem);
+  --carousel-inset: min(12%, max(var(--gutter), (100% - var(--shell)) / 2));
   margin-block-start: clamp(1.25rem, 2.5vw, 2.2rem);
 }
 
@@ -172,12 +173,22 @@
 }
 
 .carouselTrack {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--card-gap)) / var(--visible-cards) - var(--card-gap));
   column-gap: var(--card-gap);
+  padding-inline: var(--carousel-inset);
+  padding-block-end: 0.45rem;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--carousel-inset);
   scrollbar-width: thin;
   scrollbar-color: #a8bfaa transparent;
+}
+
+.carouselTrack:focus-visible {
+  outline-offset: -3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -186,16 +197,8 @@
   }
 }
 
-.directoryGrid:global(.rich-content) {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% + var(--card-gap)) / var(--visible-cards) - var(--card-gap));
-  gap: var(--card-gap);
-  width: 100%;
-  padding-block-end: 0.45rem;
-}
-
-/* The imported row wrappers stay in the source. Their service cards share one grid. */
+/* Flatten the imported wrappers so each service card is a direct grid item. */
+.directoryGrid:global(.rich-content),
 .directoryGrid > :global(.migrated-section),
 .directoryGrid > :global(.migrated-section) > :global(.migrated-group),
 .directoryGrid :global(.migrated-columns) {

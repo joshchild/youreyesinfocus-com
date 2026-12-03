@@ -7,8 +7,9 @@ function readTrack(track: HTMLDivElement) {
   const style = getComputedStyle(track);
   const visible = Number(style.getPropertyValue("--visible-cards"));
   const gap = parseFloat(style.columnGap);
-  const step = (track.clientWidth + gap) / visible;
-  const total = Math.round((track.scrollWidth + gap) / step);
+  const insets = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+  const step = (track.clientWidth - insets + gap) / visible;
+  const total = Math.round((track.scrollWidth - insets + gap) / step);
   const first = Math.round(track.scrollLeft / step);
   const last = Math.min(first + visible, total);
 
@@ -60,7 +61,7 @@ export default function ServiceCarousel({ children }: { children: ReactNode }) {
 
   return (
     <div className={styles.carousel}>
-      <div className={styles.carouselControls}>
+      <div className={`shell ${styles.carouselControls}`}>
         <p role="status">
           {range.total > 0 &&
             `${range.first + 1}${range.first + 1 === range.last ? "" : `–${range.last}`} of ${range.total} services`}

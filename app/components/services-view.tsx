@@ -69,22 +69,20 @@ export default function ServicesView({ page }: { page: PageRecord }) {
         id="page-content"
         aria-labelledby="services-directory-title"
       >
-        <div className="shell">
-          <div className={styles.directoryIntro}>
-            <p className="eyebrow">Explore your options</p>
-            <h2 id="services-directory-title">Specialty contact lens <span>services</span></h2>
-            <p>
-              Explore options for irregular corneas, double vision, and other unique vision needs.
-            </p>
-          </div>
-          <ServiceCarousel>
-            <RichContent
-              html={bodyHtml}
-              canonical={canonical}
-              className={styles.directoryGrid}
-            />
-          </ServiceCarousel>
+        <div className={`shell ${styles.directoryIntro}`}>
+          <p className="eyebrow">Explore your options</p>
+          <h2 id="services-directory-title">Specialty contact lens <span>services</span></h2>
+          <p>
+            Explore options for irregular corneas, double vision, and other unique vision needs.
+          </p>
         </div>
+        <ServiceCarousel>
+          <RichContent
+            html={bodyHtml}
+            canonical={canonical}
+            className={styles.directoryGrid}
+          />
+        </ServiceCarousel>
       </section>
 
       <section className={styles.visit} aria-labelledby="services-visit-title">
