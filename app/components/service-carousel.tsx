@@ -56,6 +56,7 @@ export default function ServiceCarousel({
   const trackRef = useRef<HTMLDivElement>(null);
   const pageScroll = useRef<PageScroll>({ distance: 0, inset: 0 });
   const [range, setRange] = useState({ first: 0, last: 0, total: 0 });
+  const [sliderEnabled, setSliderEnabled] = useState(false);
 
   useEffect(() => {
     const carousel = carouselRef.current;
@@ -65,9 +66,8 @@ export default function ServiceCarousel({
     const track = trackRef.current;
     if (!carousel || !stage || !intro || !controls || !track) return;
 
-    const manualNavigation = window.matchMedia(
-      "(max-width: 760px), (prefers-reduced-motion: reduce)",
-    );
+    const stacked = window.matchMedia("(max-width: 760px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const link = pageScroll.current;
     let timer: ReturnType<typeof setTimeout>;
     let frame = 0;
@@ -103,6 +103,7 @@ export default function ServiceCarousel({
 
     const onTrackScroll = () => {
       clearTimeout(timer);
+      if (stacked.matches) return;
       timer = setTimeout(() => {
         if (Math.abs(track.scrollLeft - linkedLeft) > 1 && link.distance) {
           const { first, step } = readTrack(track);
@@ -113,13 +114,23 @@ export default function ServiceCarousel({
     };
 
     const measure = () => {
-      if (!track.clientWidth) return;
+      const enabled = !stacked.matches;
+      setSliderEnabled(enabled);
+      if (!enabled) {
+        link.distance = 0;
+        clearTimeout(timer);
+        carousel.removeAttribute("data-scroll-linked");
+        carousel.style.removeProperty("--scroll-run");
+        carousel.style.removeProperty("--stage-top");
+        return;
+      }
 
+      if (!track.clientWidth) return;
       const { total, visible } = readTrack(track);
       const viewportInset = parseFloat(getComputedStyle(document.documentElement).fontSize);
       const controlsTop = controls.getBoundingClientRect().top;
       const contentHeight = track.getBoundingClientRect().bottom - controlsTop;
-      const canPin = !manualNavigation.matches && contentHeight + 2 * viewportInset <= window.innerHeight;
+      const canPin = !reducedMotion.matches && contentHeight + 2 * viewportInset <= window.innerHeight;
       // Pin the controls at the top while keeping the introduction and next section in the same stage.
       link.inset = viewportInset - (controlsTop - stage.getBoundingClientRect().top);
       link.distance = canPin
@@ -140,7 +151,8 @@ export default function ServiceCarousel({
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", onPageScroll, { passive: true });
     track.addEventListener("scroll", onTrackScroll, { passive: true });
-    manualNavigation.addEventListener("change", measure);
+    stacked.addEventListener("change", measure);
+    reducedMotion.addEventListener("change", measure);
     measure();
 
     return () => {
@@ -150,7 +162,8 @@ export default function ServiceCarousel({
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", onPageScroll);
       track.removeEventListener("scroll", onTrackScroll);
-      manualNavigation.removeEventListener("change", measure);
+      stacked.removeEventListener("change", measure);
+      reducedMotion.removeEventListener("change", measure);
       carousel.removeAttribute("data-scroll-linked");
       carousel.style.removeProperty("--scroll-run");
       carousel.style.removeProperty("--stage-top");
@@ -215,7 +228,7 @@ export default function ServiceCarousel({
             id="service-card-slides"
             role="group"
             aria-label="Service cards"
-            tabIndex={0}
+            tabIndex={sliderEnabled ? 0 : undefined}
             ref={trackRef}
           >
             {children}

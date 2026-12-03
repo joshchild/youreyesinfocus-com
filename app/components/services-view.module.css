@@ -404,6 +404,19 @@
 }
 
 @media (max-width: 760px) {
+  .carouselControls {
+    display: none;
+  }
+
+  .carouselTrack {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--card-gap);
+    padding: clamp(1.25rem, 2.5vw, 2.2rem) var(--gutter) 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
   .heroInner {
     min-height: 0;
     padding-block: 3rem 1rem;
@@ -429,11 +442,5 @@
 
   .visitImage {
     max-height: 26rem;
-  }
-}
-
-@media (max-width: 520px) {
-  .carousel {
-    --visible-cards: 1;
   }
 }
