@@ -171,7 +171,6 @@
   .home-approach h2, .visit-layout h2 { font-size: 2.65rem; }
   .home-booking img { max-height: 15rem; }
 }
-body:has(.home) { border-inline: clamp(.2rem, .5vw, .55rem) solid var(--ink); }
 body:has(.home) .site-footer {
   color: var(--ink);
   background: var(--paper);
