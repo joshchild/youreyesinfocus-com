@@ -30,32 +30,36 @@ export default function ServicesView({ page }: { page: PageRecord }) {
 
   return (
     <article className={styles.services}>
-      <header className={`shell ${styles.hero}`}>
-        <div className={styles.heroCopy}>
-          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1>{title}</h1>
-          <div className={styles.heroActions}>
-            <a
-              className="action action-dark"
-              href={booking.link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {booking.link.label}
-            </a>
-            {heroHtml && <RichContent html={heroHtml} canonical={canonical} />}
+      <header className={styles.hero}>
+        <div className={`shell ${styles.heroInner}`}>
+          <div className={styles.heroCopy}>
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+            <h1>{title}</h1>
+            <p className={styles.heroIntro}>{homepage.hero.intro}</p>
+            <div className={styles.heroActions}>
+              <a
+                className="action action-lilac"
+                href={booking.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {booking.link.label}
+              </a>
+              {heroHtml && <RichContent html={heroHtml} canonical={canonical} />}
+            </div>
           </div>
         </div>
         {image && (
-          <img
-            className={styles.heroImage}
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            fetchPriority="high"
-            decoding="async"
-          />
+          <div className={styles.heroMedia}>
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
         )}
       </header>
 
@@ -65,7 +69,13 @@ export default function ServicesView({ page }: { page: PageRecord }) {
         aria-labelledby="services-directory-title"
       >
         <div className="shell">
-          <h2 id="services-directory-title">Specialty contact lens services</h2>
+          <div className={styles.directoryIntro}>
+            <p className="eyebrow">Explore your options</p>
+            <h2 id="services-directory-title">Specialty contact lens <span>services</span></h2>
+            <p>
+              Explore options for irregular corneas, double vision, and other unique vision needs.
+            </p>
+          </div>
           <RichContent
             html={bodyHtml}
             canonical={canonical}
