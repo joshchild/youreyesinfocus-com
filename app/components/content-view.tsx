@@ -34,27 +34,88 @@ function Cover({
   );
 }
 
-function PageView({ page }: { page: PageRecord }) {
+function ProfileHero({
+  page,
+  profile,
+}: {
+  page: PageRecord;
+  profile: NonNullable<PageRecord["profile"]>;
+}) {
   return (
-    <article className="interior">
-      <header
-        className={`interior-hero${page.image ? " interior-hero-with-image" : ""}`}
-      >
-        <div className="shell interior-heading">
-          <div>
-            {page.eyebrow && <p className="eyebrow">{page.eyebrow}</p>}
-            <h1>{page.title}</h1>
-            {page.heroHtml && (
-              <RichContent html={page.heroHtml} canonical={page.canonical} />
+    <header className="profile-hero">
+      <div className="shell">
+        <div className="profile-heading">
+          <div className="profile-name">
+            <p className="eyebrow">About Me</p>
+            <h1>{profile.name}</h1>
+            {profile.credentials && (
+              <p className="profile-credentials">{profile.credentials}</p>
             )}
           </div>
           {page.image && (
-            <div className="interior-cover">
+            <div className="profile-portrait">
               <Cover image={page.image} priority />
             </div>
           )}
+          <div className="profile-intro">
+            <h2>{page.title}</h2>
+            <RichContent html={profile.introHtml} canonical={page.canonical} />
+            <a className="action action-dark profile-link" href="#biography">
+              Continue reading <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
-      </header>
+      </div>
+    </header>
+  );
+}
+
+function PageView({ page }: { page: PageRecord }) {
+  return (
+    <article className="interior">
+      {page.profile ? (
+        <>
+          <ProfileHero page={page} profile={page.profile} />
+          <section
+            className="profile-biography"
+            id="biography"
+            aria-label="Biography"
+            tabIndex={-1}
+          >
+            <div className="shell profile-biography-layout">
+              <RichContent
+                className="profile-biography-lead"
+                html={page.profile.biographyLeadHtml}
+                canonical={page.canonical}
+              />
+              <RichContent
+                className="profile-biography-copy"
+                html={page.profile.biographyHtml}
+                canonical={page.canonical}
+              />
+            </div>
+          </section>
+        </>
+      ) : (
+        <header
+          className={`interior-hero${page.image ? " interior-hero-with-image" : ""}`}
+        >
+          <div className="shell interior-heading">
+            <div>
+              {page.eyebrow && <p className="eyebrow">{page.eyebrow}</p>}
+              <h1>{page.title}</h1>
+              {page.heroHtml && (
+                <RichContent html={page.heroHtml} canonical={page.canonical} />
+              )}
+            </div>
+            {page.image && (
+              <div className="interior-cover">
+                <Cover image={page.image} priority />
+              </div>
+            )}
+          </div>
+        </header>
+      )}
       {page.bodyHtml && (
         <div className="shell interior-body" id="page-content">
           {page.path === "/testimonials/" ? (

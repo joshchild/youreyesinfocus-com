@@ -133,7 +133,7 @@ test("the JSON corpus preserves source routes and references available local med
   );
 });
 
-test("the original interior cascades retain both layers in the static export", async () => {
+test("the remaining interior cascades retain both layers in the static export", async () => {
   const cascades =
     /<div class="migrated-cascade(?: migrated-cascade-mirrored)?">\s*<img [^>]*class="migrated-cascade-decoration"[^>]*>\s*<img [^>]*class="migrated-cascade-photo"[^>]*>\s*<\/div>/g;
   let count = 0;
@@ -144,5 +144,20 @@ test("the original interior cascades retain both layers in the static export", a
     assert.equal([...rendered.matchAll(cascades)].length, expected, path);
     count += expected;
   }
-  assert.equal(count, 23);
+  assert.equal(count, 21);
+});
+
+test("each doctor profile renders its portrait once and links to the full biography", async () => {
+  for (const path of ["/dr-caitlin-morrison/", "/dr-kaci-kramer-oldroyd/"]) {
+    const page = pages.find((entry) => entry.path === path);
+    assert.ok(page?.image && page.profile, path);
+    const html = await exportedPage(path);
+    const portraits = [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].filter(
+      ([, src]) => src === page.image.src,
+    );
+    assert.equal(portraits.length, 1, path);
+    assert.ok(html.includes("<h1>" + page.profile.name + "</h1>"), path);
+    assert.ok(html.includes('href="#biography"'), path);
+    assert.ok(html.includes('id="biography"'), path);
+  }
 });

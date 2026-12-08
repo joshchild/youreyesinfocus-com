@@ -48,6 +48,13 @@ export interface PageRecord {
   bodyHtml: string;
   eyebrow?: string;
   heroHtml?: string;
+  profile?: {
+    name: string;
+    credentials?: string;
+    introHtml: string;
+    biographyLeadHtml: string;
+    biographyHtml: string;
+  };
   noindex?: boolean;
   lastModified?: string;
   isPlaceholder?: boolean;
