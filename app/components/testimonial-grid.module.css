@@ -2,7 +2,8 @@
   margin-block-start: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.section > h2 {
+.section > h2,
+.videoSection > h2 {
   margin-block-end: 1.25rem;
   font-size: clamp(1.8rem, 3vw, 2.65rem);
 }
@@ -132,5 +133,122 @@
 @media (min-width: 1040px) {
   .grid {
     column-count: 3;
+  }
+}
+
+.videoSection {
+  --video-gap: clamp(0.85rem, 1.7vw, 1.45rem);
+}
+
+.videoGrid {
+  display: grid;
+  gap: var(--video-gap);
+  margin-block-end: var(--video-gap);
+}
+
+.videoSection > .videoEmbeds:global(.rich-content):has(iframe) {
+  width: 100%;
+}
+
+.videoEmbeds :global(.migrated-columns) {
+  gap: var(--video-gap);
+  margin: 0;
+}
+
+.videoEmbeds iframe {
+  border-radius: 0.85rem;
+}
+
+.videoCard {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  color: var(--ink);
+  background: #fff;
+  text-align: start;
+  cursor: pointer;
+}
+
+.videoThumbnail {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #edf1e9;
+}
+
+.videoGrid > :nth-child(2) {
+  --thumbnail-focus: 48%;
+}
+
+.videoGrid > :nth-child(3) {
+  --thumbnail-focus: 28%;
+}
+
+.videoThumbnail img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--thumbnail-focus, 58%);
+}
+
+.videoPlay {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem auto;
+  display: grid;
+  place-items: center;
+  width: clamp(2.75rem, 4vw, 3.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.videoPlay::after {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-inline-start: 0.2rem;
+  border-block: 0.45rem solid transparent;
+  border-inline-start: 0.72rem solid #fff;
+}
+
+.videoCard:hover .videoPlay {
+  background: var(--green);
+}
+
+.videoTitle {
+  display: block;
+  padding: 0.65rem 0.95rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.videoDialog {
+  width: min(calc(100% - 2rem), 27rem);
+}
+
+.videoStage {
+  display: grid;
+  min-block-size: 0;
+  place-items: center;
+  overflow: auto;
+  background: var(--ink);
+}
+
+.videoStage video {
+  width: min(100%, 38dvh);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+@media (min-width: 680px) {
+  .videoGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
