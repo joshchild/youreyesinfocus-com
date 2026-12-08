@@ -1,0 +1,136 @@
+.section {
+  margin-block-start: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.section > h2 {
+  margin-block-end: 1.25rem;
+  font-size: clamp(1.8rem, 3vw, 2.65rem);
+}
+
+.grid {
+  --quote-gap: clamp(0.75rem, 1.35vw, 1.25rem);
+  column-gap: var(--quote-gap);
+}
+
+.card {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-block-size: 12rem;
+  margin: 0 0 var(--quote-gap);
+  padding: clamp(1rem, 1.7vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: #fff;
+  break-inside: avoid;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.card:nth-child(3n + 2) {
+  background: #edf1e9;
+}
+
+.card:nth-child(3n + 3) {
+  background: var(--pink);
+}
+
+.card blockquote,
+.card blockquote p {
+  margin: 0;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.85rem;
+}
+
+.cardFooter > span {
+  font-weight: 700;
+}
+
+.readMore,
+.dialogHeader button {
+  min-block-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+.readMore {
+  padding-inline: 0.85rem;
+  font-size: 0.89rem;
+  font-weight: 650;
+}
+
+.readMore:hover,
+.dialogHeader button:hover {
+  background: var(--paper);
+}
+
+.dialog {
+  width: min(calc(100% - 2rem), 43rem);
+  max-block-size: min(85dvh, 45rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  color: var(--ink);
+  background: #fff;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background: rgb(9 51 50 / 0.62);
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-block-end: 1px solid var(--line);
+}
+
+.dialogHeader > h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.dialogHeader button {
+  min-inline-size: 2.75rem;
+  font-size: 1.4rem;
+}
+
+.dialogBody {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialogBody:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1040px) {
+  .grid {
+    column-count: 3;
+  }
+}

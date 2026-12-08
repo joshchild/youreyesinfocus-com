@@ -9,6 +9,7 @@ import {
 import { localHref } from "../routing";
 import RichContent from "./rich-content";
 import ServicesView from "./services-view";
+import TestimonialGrid from "./testimonial-grid";
 
 type Content = NonNullable<ReturnType<typeof getContent>>;
 type ArchivePage = Extract<Content, { kind: "archive" }>;
@@ -56,7 +57,11 @@ function PageView({ page }: { page: PageRecord }) {
       </header>
       {page.bodyHtml && (
         <div className="shell interior-body" id="page-content">
-          <RichContent html={page.bodyHtml} canonical={page.canonical} />
+          {page.path === "/testimonials/" ? (
+            <TestimonialGrid html={page.bodyHtml} canonical={page.canonical} />
+          ) : (
+            <RichContent html={page.bodyHtml} canonical={page.canonical} />
+          )}
         </div>
       )}
     </article>
