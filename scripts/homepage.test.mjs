@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [homepage, highlights, posts] = await Promise.all([
+const [homepage, imageOverrides, posts] = await Promise.all([
   readFile(new URL("../data/homepage.json", import.meta.url), "utf8").then(
     JSON.parse,
   ),
@@ -43,14 +43,17 @@ test("homepage booking and the live supplies destinations are consistent", () =>
 });
 
 const postsByPath = new Map(posts.map((post) => [post.path, post]));
+const recentPosts = posts
+  .toSorted((left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt))
+  .slice(0, 5);
 
-test("homepage post cards reference distinct local posts and photos", async () => {
+test("homepage post image overrides reference distinct local posts and photos", async () => {
   assert.equal(
-    new Set(highlights.map((post) => post.path)).size,
-    highlights.length,
+    new Set(imageOverrides.map((post) => post.path)).size,
+    imageOverrides.length,
   );
   await Promise.all(
-    highlights.map(async ({ path, image }) => {
+    imageOverrides.map(async ({ path, image }) => {
       assert.ok(postsByPath.has(path), path);
       assert.ok(image.alt.length > 0, path);
       await access(new URL(`../public${image.src}`, import.meta.url));
@@ -75,9 +78,20 @@ test("the production export includes the full homepage and search metadata", asy
     homepage.approach.description,
     homepage.fullServices.description,
     ...homepage.testimonials.items.map(({ quote }) => quote),
-    ...highlights.map(({ path }) => postsByPath.get(path).title),
+    ...recentPosts.map(({ title }) => title),
     homepage.booking.title,
   ];
+
+  const cards = [...body.matchAll(/<article class="post">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(
+    cards.map(([, card]) => card.match(/<h3><a href="([^"]+)"/)?.[1]),
+    recentPosts.map(({ path }) => path),
+  );
+  for (const [index, [, card]] of cards.entries()) {
+    const post = recentPosts[index];
+    const image = imageOverrides.find(({ path }) => path === post.path)?.image ?? post.featuredImage;
+    if (image) assert.ok(card.includes(`src="${image.src}"`), post.path);
+  }
 
   assert.equal([...body.matchAll(/<h1\b/g)].length, 1);
   for (const copy of expectedCopy)

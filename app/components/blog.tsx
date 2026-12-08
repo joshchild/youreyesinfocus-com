@@ -1,14 +1,22 @@
 import homepage from "../../data/homepage.json";
-import highlights from "../../data/blog.json";
-import { postsByPath } from "../content";
+import imageOverrides from "../../data/blog.json";
+import { posts } from "../content";
 import { localHref } from "../routing";
+
+const imagesByPath = new Map(imageOverrides.map(({ path, image }) => [path, image]));
+const recentPosts = posts.slice(0, 5).map((post) => {
+  const override = imagesByPath.get(post.path);
+  return {
+    post,
+    image: override ?? post.featuredImage,
+    srcSet: override
+      ? `${override.mediumSrc} ${override.mediumWidth}w, ${override.src} ${override.width}w`
+      : undefined,
+  };
+});
 
 export default function Blog() {
   const { blog } = homepage;
-  const highlightsWithPosts = highlights.flatMap(({ path, image }) => {
-    const post = postsByPath.get(path);
-    return post ? [{ post, image }] : [];
-  });
 
   return (
     <section
@@ -33,23 +41,25 @@ export default function Blog() {
           </details>
         </div>
         <div className="blog-grid">
-          {highlightsWithPosts.map(({ post, image }, index) => (
+          {recentPosts.map(({ post, image, srcSet }, index) => (
             <article className="post" key={post.path}>
               <div className="post-picture">
-                <img
-                  src={image.src}
-                  srcSet={`${image.mediumSrc} ${image.mediumWidth}w, ${image.src} ${image.width}w`}
-                  sizes={
-                    index === 0
-                      ? "(max-width: 840px) 91vw, (max-width: 1395px) 46vw, 632px"
-                      : "(max-width: 440px) 91vw, (max-width: 840px) 45vw, (max-width: 1395px) 22vw, 315px"
-                  }
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {image && (
+                  <img
+                    src={image.src}
+                    srcSet={srcSet}
+                    sizes={
+                      index === 0
+                        ? "(max-width: 840px) 91vw, (max-width: 1395px) 46vw, 632px"
+                        : "(max-width: 440px) 91vw, (max-width: 840px) 45vw, (max-width: 1395px) 22vw, 315px"
+                    }
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
               </div>
               <div className="post-body">
                 {post.categories[0] && (
