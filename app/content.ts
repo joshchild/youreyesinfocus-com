@@ -79,13 +79,17 @@ export const postsByPath = new Map(posts.map((post) => [post.path, post]));
 const pagesByPath = new Map(pages.map((page) => [page.path, page]));
 
 const pageAliases = new Map(Object.entries(legacyAliases));
+const blogFeatured =
+  postsByPath.get(archives.blogFeatured.pinnedPath ?? "") ?? posts[0];
 
 function archivePageSize(path: string) {
   return path === "/blog/" ? 30 : 10;
 }
 
 export function archivePostList(archive: ArchiveRecord) {
-  if (archive.path === "/blog/") return posts;
+  if (archive.path === "/blog/") {
+    return posts.filter((post) => post.path !== blogFeatured?.path);
+  }
   return posts.filter((post) =>
     [post.author, ...post.categories, ...(post.tags ?? [])].some(
       (reference) => reference.path === archive.path,
@@ -148,15 +152,12 @@ export function getArchivePage(path: string) {
 
   const pageSize = archivePageSize(base);
   const archiveList = archivePosts.get(base) ?? [];
-  const featured =
-    base === "/blog/" ? postsByPath.get(archives.blogFeatured.path) : undefined;
   return {
     archive,
     number,
     pageCount: archivePageCount(archive),
     items: archiveList.slice((number - 1) * pageSize, number * pageSize),
-    featured,
-    featuredExcerpt: archives.blogFeatured.excerpt,
+    featured: base === "/blog/" && number === 1 ? blogFeatured : undefined,
     featuredLabel: archives.blogFeatured.label,
   };
 }

@@ -7,6 +7,7 @@ import {
   type PostRecord,
 } from "../content";
 import { localHref } from "../routing";
+import { siteUrl } from "../site";
 import RichContent from "./rich-content";
 import ServicesView from "./services-view";
 import TestimonialGrid from "./testimonial-grid";
@@ -130,8 +131,34 @@ function PageView({ page }: { page: PageRecord }) {
 }
 
 function ArticleView({ post }: { post: PostRecord }) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    mainEntityOfPage: post.canonical,
+    headline: post.title,
+    description: post.description,
+    author: {
+      "@type": "Organization",
+      name: post.author.name,
+      url: new URL(post.author.path, siteUrl).href,
+    },
+    datePublished: post.publishedAt,
+    dateModified: post.modifiedAt,
+    image: post.featuredImage
+      ? new URL(post.featuredImage.src, siteUrl).href
+      : undefined,
+  };
+
   return (
     <article className="interior article-detail">
+      {post.bodyHtml && !post.externalPublication && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c"),
+          }}
+        />
+      )}
       <header className="interior-hero article-heading">
         <div className="shell">
           {post.categories.length > 0 && (
@@ -230,7 +257,6 @@ function ArchiveView({
   pageCount,
   items,
   featured,
-  featuredExcerpt,
   featuredLabel,
 }: ArchivePage) {
   const visible = new Set([
@@ -246,6 +272,9 @@ function ArchiveView({
     .filter((entry) => entry >= 1 && entry <= pageCount)
     .sort((a, b) => a - b);
   const isBlog = archive.path === "/blog/";
+  const featuredHref =
+    featured && localHref(featured.externalPublication?.href || featured.path);
+  const featuredExcerpt = featured && blogExcerpt(featured);
 
   return (
     <>
@@ -257,7 +286,7 @@ function ArchiveView({
           </div>
         </div>
       </header>
-      {featured && (
+      {featured && featuredHref && (
         <section
           className="shell featured-story"
           aria-labelledby="featured-story-title"
@@ -285,10 +314,10 @@ function ArchiveView({
               )}
             </p>
             <h2 id="featured-story-title">
-              <a href={featured.path}>{featured.title}</a>
+              <a href={featuredHref}>{featured.title}</a>
             </h2>
             {featuredExcerpt && <p>{featuredExcerpt}</p>}
-            <a className="action action-lilac" href={featured.path}>
+            <a className="action action-lilac" href={featuredHref}>
               {featuredLabel}
             </a>
           </div>

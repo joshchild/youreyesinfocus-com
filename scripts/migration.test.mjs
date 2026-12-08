@@ -72,6 +72,39 @@ test("all public archives and preservation aliases are usable", async () => {
   );
 });
 
+test("the blog promotes one post without repeating it across the archive", async () => {
+  const { blogFeatured } = await readData("archives");
+  const latest = posts.toSorted(
+    (left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt),
+  )[0];
+  const featured =
+    posts.find((post) => post.path === blogFeatured.pinnedPath) ?? latest;
+  const firstPage = await exportedPage("/blog/");
+  const featuredHref = firstPage.match(
+    /id="featured-story-title"><a href="([^"]+)"/,
+  )?.[1];
+  assert.equal(featuredHref, featured.externalPublication?.href || featured.path);
+
+  const lastPage = Math.max(
+    1,
+    ...[...firstPage.matchAll(/href="\/blog\/page\/(\d+)\/"/g)].map(
+      ([, number]) => Number(number),
+    ),
+  );
+  const listingHrefs = [];
+  for (let number = 1; number <= lastPage; number += 1) {
+    const html =
+      number === 1 ? firstPage : await exportedPage(`/blog/page/${number}/`);
+    if (number !== 1) assert.ok(!html.includes('id="featured-story-title"'));
+    const cards = html.matchAll(
+      /<article class="listing-card">[\s\S]*?<h2><a href="([^"]+)"/g,
+    );
+    listingHrefs.push(...[...cards].map((card) => card[1]));
+  }
+  assert.equal(listingHrefs.length, posts.length - 1);
+  assert.ok(!listingHrefs.includes(featuredHref));
+});
+
 test("the exported XML sitemap structure retains its original URLs", async () => {
   const robots = await readFile(resolve(root, "out/robots.txt"), "utf8");
   assert.match(robots, /^Allow:\s*\/$/m);

@@ -1002,8 +1002,7 @@
     }
   ],
   "blogFeatured": {
-    "path": "/post/what-are-scleral-contact-lenses-and-how-do-they-differ-from-regular-contact-lenses/",
-    "excerpt": "If you’ve ever found yourself squinting at the text on your phone or struggling with dry eyes from your regular…",
+    "pinnedPath": null,
     "label": "Read More"
   },
   "blogExcerpts": {

@@ -39,7 +39,6 @@ class Archive(HTMLParser):
         self.capture_tag = ""
         self.article = None
         self.excerpts = {}
-        self.featured_path = self.featured_excerpt = ""
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -63,15 +62,10 @@ class Archive(HTMLParser):
                     self.total = max(self.total, int(match.group(1)))
             if "entire-meta-link" in classes and self.article is not None:
                 self.article = path
-            if "full-slide-link" in classes and self.base == "/blog/":
-                self.featured_path = path
         if tag == "div" and "excerpt" in classes:
             if self.article:
                 self.excerpts[self.article] = ""
                 self.capture = "excerpt"
-                self.capture_tag = tag
-            elif self.featured_path and not self.featured_excerpt:
-                self.capture = "featured_excerpt"
                 self.capture_tag = tag
 
     def handle_data(self, data):
@@ -136,7 +130,12 @@ def main():
     excerpts = {path: normalize(value) for page in blog for path, value in page.excerpts.items()}
     excerpts = {path: text for path, text in excerpts.items() if path in source["post"]}
     print(f"Read {len(excerpts)} excerpts from visible blog cards")
-    featured = {"path": blog[0].featured_path, "excerpt": normalize(blog[0].featured_excerpt), "label": "Read More"}
+    archive_file = ROOT / "data" / "archives.json"
+    existing = json.loads(archive_file.read_text()) if archive_file.exists() else {}
+    featured = {"pinnedPath": None, "label": "Read More"}
+    previous_featured = existing.get("blogFeatured", {})
+    featured["pinnedPath"] = previous_featured.get("pinnedPath")
+    featured["label"] = previous_featured.get("label", featured["label"])
     source["archive"] = [
         route for archive in archives
         for route in [archive["path"], *[f"{archive['path']}page/{number}/" for number in range(2, archive["pageCount"] + 1)]]
