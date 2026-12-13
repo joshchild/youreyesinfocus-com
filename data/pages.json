@@ -914,7 +914,7 @@
     "bodyHtml": "<section class=\"migrated-section\"><div class=\"migrated-columns\">\n\n<div class=\"migrated-group\">\n\n\n\n\n<p>At <b>In Focus</b>, we’ve had the privilege of witnessing our patients rediscover visual clarity, comfort, and confidence—often after years of struggling with traditional vision solutions. For so many living with keratoconus, severe dry eye, corneal transplants, and other complex eye conditions, <b>scleral and specialty contact lenses</b> have been nothing short of life-changing.</p>\n<p>Now, we’re inviting you to help us share that hope.</p>\n<p>We’re creating a testimonial page to highlight the powerful, real-life impact of specialty contact and scleral lenses—and we’d love for you to be a part of it.</p>\n<h3><b>Why share your story?</b></h3>\n<p>Your experience could be the encouragement someone else needs to take the next step toward better vision. Maybe you’re back to reading, driving, working, or simply enjoying everyday life without constant discomfort. Whatever your story, it matters—and it might just change someone else’s life.</p>\n<h3><b>Here’s how it works:</b></h3>\n<ul>\n<li style=\"font-weight: 400\"><b>Short and simple:</b> Join us at the In Focus office for a quick, pre-appointed 15–20 minute recording session.</li>\n<li style=\"font-weight: 400\"><b>Voice-only is welcome:</b> Prefer not to be on camera? No problem—we can record audio only.</li>\n<li style=\"font-weight: 400\"><b>$50 thank-you credit:</b> As a gesture of our gratitude, you’ll receive a <b>$50 credit</b> toward future services or products.</li>\n<li style=\"font-weight: 400\"><b>Limited-time offer:</b> This opportunity is only available for a short time—don’t miss your chance to participate.</li>\n</ul>\n<h3><b>Ready to share your story?</b></h3>\n<p>Just let us know you’re interested by <b>calling, texting, or emailing us</b>. We’ll follow up with more details and get everything scheduled at your convenience.</p>\n<p>👉 <a href=\"/contact/\">Contact us here</a></p>\n<p><i>The right lens can change a life. Your story could help change another.</i></p>\n<p><br style=\"font-weight: 400\"/><br style=\"font-weight: 400\"/></p>\n\n\n\n\n</div>\n\n</div></section>",
     "embeds": [],
     "meta": {
-      "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+      "robots": "noindex, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "og:title": "Share Your Story - In Focus",
       "og:description": "At In Focus, we’ve had the privilege of witnessing our patients rediscover visual clarity, comfort, and confidence—often after years of struggling with",
       "og:type": "article",
@@ -925,7 +925,7 @@
       "twitter:title": "Share Your Story - In Focus",
       "twitter:description": "At In Focus, we’ve had the privilege of witnessing our patients rediscover visual clarity, comfort, and confidence—often after years of struggling with"
     },
-    "noindex": false,
+    "noindex": true,
     "isPlaceholder": false
   },
   {

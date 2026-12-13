@@ -16,6 +16,7 @@ const [inventory, posts, pages, aliases] = await Promise.all([
 ]);
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://youreyesinfocus.com";
+const unlistedPath = "/share-your-story/";
 const indexingEnabled = process.env.SITE_ALLOW_INDEXING === "true";
 const exportedPage = (path) =>
   readFile(
@@ -39,10 +40,11 @@ test("all source sitemap URLs have a static page with a canonical and exactly on
   await Promise.all(
     source.map(async (path) => {
       const html = await exportedPage(path);
+      assert.doesNotMatch(html, /<a\b[^>]*href="[^"]*\/share-your-story\/?"/, path);
       assert.equal(canonical(html), `${origin}${path}`, path);
       assert.equal([...html.matchAll(/<h1\b/g)].length, 1, path);
       const expectedRobots = indexingEnabled
-        ? "index, follow"
+        ? path === unlistedPath ? "noindex, follow" : "index, follow"
         : "noindex, nofollow";
       assert.ok(
         html.includes(`name="robots" content="${expectedRobots}"`),
@@ -129,7 +131,7 @@ test("the exported XML sitemap structure retains its original URLs", async () =>
       );
       const urls = new Set(locationUrls(sitemap));
       for (const path of inventory[kind])
-        assert.ok(urls.has(`${origin}${path}`), `${kind} ${path}`);
+        assert.equal(urls.has(`${origin}${path}`), path !== unlistedPath, `${kind} ${path}`);
     }),
   );
 });
