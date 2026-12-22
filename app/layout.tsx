@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import homepage from "../data/homepage.json";
+import GoogleAnalytics from "./components/google-analytics.mjs";
 import SiteHeader from "./components/site-header";
 import SiteFooter from "./components/site-footer";
 import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import "./interior.css";
 import { allowIndexing, siteUrl } from "./site";
+
+// Public GA4 web stream for youreyesinfocus.com.
+const measurementId = "G-FSPXZBVE65";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,6 +32,9 @@ export default function RootLayout({
         <SiteHeader navigation={homepage.navigation} />
         {children}
         <SiteFooter />
+        {allowIndexing && (
+          <GoogleAnalytics siteUrl={siteUrl} measurementId={measurementId} />
+        )}
       </body>
     </html>
   );

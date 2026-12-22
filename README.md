@@ -29,7 +29,15 @@ Use [the local success redirect](http://127.0.0.1:3000/thank-you/?submitted=1) t
 
 The intended success destination for both Monday forms is `https://youreyesinfocus.com/thank-you/?submitted=1`. The main booking button (`wkf.ms/4oKvd98`) and the consultation page (`wkf.ms/4msT10c`) use different forms. Deploying the site does not change their redirect settings. Keep the marker off ad landing pages, booking buttons and ordinary links. Never append form responses or patient details.
 
-The site does not send this event to an analytics provider. When connecting reporting, count the event once and avoid counting page views as another conversion. Test paid and organic attribution separately across the external form before relying on channel reports.
+The lead event stays local. Test paid and organic attribution separately across the external form before relying on channel reports.
+
+## Google Analytics
+
+The production build uses the Google-only tag for GA4 property `566585600`, web stream `16608717706` (`G-FSPXZBVE65`). The ID is in `app/layout.tsx`. Keep a single tag. The site uses full-page links, and the tag records page views automatically.
+
+The tag runs only on the production domain. It skips previews, missing pages, privacy opt-outs, `/patient-forms/`, `/referring-physicians/`, `/share-your-story/`, and `/thank-you/`. The site sets the page URL to the canonical path and limits the referrer to its origin. Query parameters, including campaign tags, are omitted from the reported page URL. Enhanced measurement is off.
+
+After a tracking change, open a public page on the live domain and confirm the visit in GA4 Realtime. Keep form responses and patient details out of Analytics.
 
 ## Verify the static export
 
