@@ -1,6 +1,6 @@
 # Your Eyes In Focus
 
-This repository contains the Next.js redesign. GitHub is [`joshchild/youreyesinfocus-com`](https://github.com/joshchild/youreyesinfocus-com) and the shared branch is `main`. The production canonical domain is [youreyesinfocus.com](https://youreyesinfocus.com/).
+This repository contains the live Next.js site. GitHub is [`joshchild/youreyesinfocus-com`](https://github.com/joshchild/youreyesinfocus-com) and the shared branch is `main`. The production canonical domain is [youreyesinfocus.com](https://youreyesinfocus.com/).
 
 ## Local development and review
 
@@ -19,29 +19,29 @@ The static export is generated in `out/`. GitHub Actions may build and test the 
 
 ## Firebase Hosting releases
 
-Use Firebase project ID `youreyesinfocus-com` and Hosting site `youreyesinfocus-com`. The `website` deploy target in `.firebaserc` maps to that site. Verify the project and site with `firebase hosting:sites:list --project youreyesinfocus-com` before deploying.
+Use Firebase project ID `youreyesinfocus-com` and Hosting site `youreyesinfocus-com`. The `website` deploy target in `.firebaserc` maps to that site. Use a Firebase CLI session with access to the project. If the session has expired, sign in again with `firebase login --reauth`. Verify the project and site before deploying.
 
 1. Obtain Josh's explicit approval for the specific version to release. Record the approved Git commit SHA from `main`.
-2. Build from a clean checkout of that exact pushed commit. Run `npm ci`, then the checks above. Confirm the export in `out/` came from that checkout.
-3. Deploy that export using the command below from the release checkout. The message records its commit SHA in Firebase Hosting.
-4. Verify the deployed URL, representative routes, the custom 404 response, assets, expected robots directives, and canonicals. Report the deployed URL and commit SHA.
+2. Build from a clean checkout of that exact pushed commit. The production domain is live and indexable. Set `SITE_ALLOW_INDEXING=true` for both the production build and its tests. The default local build excludes all pages from search.
+3. Confirm the target is `youreyesinfocus-com` and the export in `out/` came from that checkout. Check that the homepage has `index, follow` and a production canonical. Keep `/thank-you/` and `/share-your-story/` excluded from indexing and the XML sitemaps.
+
+```sh
+firebase hosting:sites:list --project youreyesinfocus-com
+npm ci
+npm run typecheck
+SITE_ALLOW_INDEXING=true npm run build
+SITE_ALLOW_INDEXING=true npm test
+```
+
+4. Deploy Hosting from the same checkout. The message records the commit SHA in Firebase.
 
 ```sh
 firebase deploy --only hosting:website --project youreyesinfocus-com \
   --message "Git commit $(git rev-parse HEAD)"
 ```
 
-## Indexing and production cutover
+5. Verify the changed URLs on the production domain and [Firebase Hosting](https://youreyesinfocus-com.web.app/). Check representative routes, the custom 404 response, assets, robots directives, sitemaps, and canonicals. Report the deployed URL and commit SHA.
 
-Use `SITE_ALLOW_INDEXING=false` for the Firebase release build and tests before the approved domain cutover. Verify that rendered pages include `noindex, nofollow` and retain canonicals on `https://youreyesinfocus.com/`. Firebase sends an `X-Robots-Tag` header on the pre-cutover release, including on media. The preview robots file allows crawlers to read the directives and omits a sitemap declaration.
-
-Enable indexing only for a domain cutover that Josh explicitly approves. Include removal of the pre-cutover `X-Robots-Tag` rule from `firebase.json` in the reviewed cutover commit. Build and test that approved commit with the indexing setting below.
-
-```sh
-SITE_ALLOW_INDEXING=true npm run build
-SITE_ALLOW_INDEXING=true npm test
-```
-
-Before release, verify that intended indexable pages use `index, follow`, deliberately excluded pages still use `noindex`, and the production canonicals and sitemap URLs point to `https://youreyesinfocus.com/`. Confirm the same signals on the production domain after cutover.
+For `/thank-you/`, see the [appointment request instructions](./README.md#appointment-requests). Test the marked redirect locally. Use the clean URL for live review to avoid triggering a lead. Treat changes to the external forms and analytics accounts separately.
 
 Get separate explicit authorization before changing DNS, connecting a custom domain, or editing the live WordPress site. Keep passwords, tokens, and service-account keys out of source files, commits, build output, and logs.

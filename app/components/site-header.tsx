@@ -322,14 +322,16 @@ export default function SiteHeader({ navigation }: { navigation: Navigation }) {
               </a>
             </li>
           </ul>
-          <a
-            className={styles.booking}
-            href={localHref(navigation.booking.href)}
-            target="_blank"
-            rel="noopener"
-          >
-            {navigation.booking.label}
-          </a>
+          {currentPath !== "/thank-you" && (
+            <a
+              className={styles.booking}
+              href={localHref(navigation.booking.href)}
+              target="_blank"
+              rel="noopener"
+            >
+              {navigation.booking.label}
+            </a>
+          )}
         </nav>
       </div>
     </header>

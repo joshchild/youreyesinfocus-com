@@ -1,0 +1,190 @@
+.confirmation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 6.5vw, 6.5rem);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.46rem 0.95rem 0.46rem 0.6rem;
+  border-radius: 2rem;
+  background: var(--lilac);
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.message h1 {
+  margin-block: 1.25rem;
+  font-size: clamp(3.8rem, 7.9vw, 7rem);
+  font-weight: 550;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  overflow-wrap: normal;
+}
+
+.next {
+  max-width: 37ch;
+  font-size: clamp(1.1rem, 1.65vw, 1.45rem);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin-top: 1.85rem;
+  font-size: 0.96rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.1rem;
+}
+
+.guide {
+  gap: 1rem;
+  padding: 0.75rem 1.3rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 3rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.guide:hover {
+  background: var(--green);
+}
+
+.contact {
+  border-top: 1px solid var(--line);
+  max-width: 29rem;
+  margin-top: clamp(1.6rem, 3vw, 2.75rem);
+  padding-top: 1.4rem;
+  text-wrap: pretty;
+}
+
+.contact a {
+  color: var(--green);
+  font-weight: 650;
+  white-space: nowrap;
+  padding-block: 0.35rem;
+  text-underline-offset: 0.2em;
+}
+
+.contact a:hover {
+  color: var(--ink);
+}
+
+.office {
+  --inset: clamp(2rem, 4.4vw, 4.25rem);
+  --radius: clamp(1rem, 1.7vw, 1.5rem);
+  position: relative;
+  isolation: isolate;
+  padding: 0 var(--inset) var(--inset) 0;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.office::before {
+  content: "";
+  position: absolute;
+  inset: var(--inset) 0 0 var(--inset);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--peach) url("/images/migrated/pages/p4-c700671126.webp") center / cover;
+}
+
+.office img {
+  width: 100%;
+  border-radius: inherit;
+  aspect-ratio: 1.1;
+  object-fit: cover;
+}
+
+.office span {
+  position: absolute;
+  left: 1.4rem;
+  bottom: calc(var(--inset) + 1.4rem);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1rem;
+  border-radius: 2rem;
+  background: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.office:hover span {
+  background: var(--lilac);
+}
+
+@media (max-width: 860px) {
+  .actions {
+    gap: 0.5rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .guide {
+    gap: 0.65rem;
+    padding-inline: 1rem;
+  }
+
+  .contact {
+    font-size: 0.93rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .confirmation {
+    grid-template-columns: 1fr;
+    max-width: 35rem;
+    padding-block: 2.75rem;
+  }
+
+  .message h1 {
+    font-size: clamp(3.2rem, 16vw, 5.25rem);
+    margin-block: 1rem;
+  }
+
+  .actions {
+    margin-top: 1.4rem;
+  }
+
+  .contact {
+    margin-top: 1.2rem;
+    padding-top: 1.1rem;
+  }
+
+  .office img {
+    aspect-ratio: 1.45;
+  }
+
+  .office span {
+    left: 0.85rem;
+    bottom: calc(var(--inset) + 0.85rem);
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .actions,
+  .contact {
+    font-size: 0.86rem;
+  }
+
+  .guide {
+    gap: 0.45rem;
+    padding-inline: 0.8rem;
+  }
+}
