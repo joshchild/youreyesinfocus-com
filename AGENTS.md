@@ -17,6 +17,15 @@ npm test
 
 The static export is generated in `out/`. GitHub Actions may build and test the site. Keep publishing steps and Firebase deployment credentials out of automatic workflows.
 
+## Blog posts
+
+1. Prepare requested posts as local drafts in `data/posts.json`. Every record is included in the next build. There is no separate draft flag. Check for unapproved posts before any push or release.
+2. Preserve the supplied title and article wording verbatim. Use the title as the single H1 and format the article with headings, paragraphs, and lists. Keep planning notes, keywords, suggested links, and questions outside the article. Flag possible corrections for Josh and edit wording only when requested.
+3. Use the proposed slug in `/post/<slug>/`, a matching production canonical, the supplied SEO title and meta description, and a short excerpt from the supplied copy. Follow the existing InFocus byline and Blog category unless directed otherwise. Use the supplied date or confirm the proposed date at review.
+4. Link relevant words in the copy to verified destinations. Check the phone and appointment links. Include a relevant featured image in `public/images/` with accurate dimensions and descriptive alt text. Use supplied or approved media when available and identify generated images during review.
+5. The homepage shows the five newest posts. The blog features the newest unless a post is pinned. Put the intended lead article first when dates match. Leave the WordPress migration inventory in `data/source-routes.json` unchanged.
+6. Check both screen sizes, the article text against the source, links, images, search metadata, homepage, blog, category and author archives, and post sitemap. Send Josh the local post and listing links. Wait for his approval before pushing or publishing. After release, verify those pages and media on the live domain.
+
 ## Firebase Hosting releases
 
 Use Firebase project ID `youreyesinfocus-com` and Hosting site `youreyesinfocus-com`. The `website` deploy target in `.firebaserc` maps to that site. Use a Firebase CLI session with access to the project. If the session has expired, sign in again with `firebase login --reauth`. Verify the project and site before deploying.

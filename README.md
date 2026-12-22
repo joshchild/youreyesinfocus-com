@@ -16,7 +16,7 @@ Open [the local preview](http://127.0.0.1:3000/).
 ## Update content
 
 - `data/posts.json` is the blog source. Each post has its existing path, canonical, author, dates, categories, article HTML, metadata, and media references. Keep published paths stable. New posts appear in the blog and matching archives automatically.
-- `data/blog.json` selects the homepage highlights and their image sizes. The titles, dates, and authors come from the same post records as the articles.
+- The homepage shows the five newest posts. `data/blog.json` supplies optional image overrides. The blog features the newest post unless `blogFeatured.pinnedPath` in `data/archives.json` selects another. Follow the [blog workflow](./AGENTS.md#blog-posts) for local drafts and review.
 - `data/pages.json` contains the other pages and portfolio. `data/homepage.json` contains the homepage copy and shared navigation, booking, and footer copy.
 - `data/archives.json` contains the source archive labels and featured blog excerpt. `data/source-routes.json` lists the WordPress source URLs used for migration checks.
 - Store article media in `public/` and use a site-relative URL in the JSON. The renderer sanitizes imported markup before it reaches the page.
