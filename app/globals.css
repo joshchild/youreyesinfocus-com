@@ -243,16 +243,6 @@ h2 {
   padding: clamp(1.25rem, 2.75vw, 2.5rem);
   background: var(--paper);
 }
-.service > img,
-.rich-content img.migrated-icon {
-  width: 5rem;
-  height: 5rem;
-  padding: 0.875rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background-color: #fff;
-  object-fit: contain;
-}
 .service > img {
   margin-bottom: clamp(1rem, 1.5vw, 1.35rem);
 }

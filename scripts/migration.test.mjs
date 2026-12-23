@@ -184,6 +184,64 @@ test("the visitor guide exports all destinations, local photos and credits befor
   await access(resolve(root, "out", `.${mobile}`));
 });
 
+test("split photos share a frame and aliases preserve the canonical outline color", async () => {
+  const banners = ["/complete-list-of-services/", "/out-of-town-patients/"];
+  const tones = new Map();
+  for (const { path, image } of pages) {
+    const html = await exportedPage(path);
+    const frames = [...html.matchAll(/<div class="photo-frame[^"]*" data-tone="([^"]+)"/g)];
+    assert.equal(frames.length, image && !banners.includes(path) ? 1 : 0, path);
+    if (frames.length) tones.set(path, frames[0][1]);
+  }
+  assert.deepEqual(new Set(tones.values()), new Set(["sage", "clay", "rose", "blue"]));
+  for (const [alias, target] of Object.entries(aliases)) {
+    if (tones.has(target)) {
+      assert.ok((await exportedPage(alias)).includes(`data-tone="${tones.get(target)}"`), alias);
+    }
+  }
+  for (const path of ["/", "/thank-you/"]) {
+    assert.match(await exportedPage(path), /class="photo-frame\b/, path);
+  }
+});
+
+test("content and homepage card icons use local decorative line art", async () => {
+  const { featured } = await readData("homepage");
+  const counts = new Map([["/", featured.items.length]]);
+  for (const { path, bodyHtml } of pages) {
+    const count = (bodyHtml.match(/\bmigrated-icon\b/g) ?? []).length;
+    if (count) counts.set(path, count);
+  }
+  for (const [path, count] of counts) {
+    const icons = (await exportedPage(path)).match(/<img\b[^>]*\bicon-wash\b[^>]*>/g) ?? [];
+    assert.equal(icons.length, count, path);
+    for (const tag of icons) {
+      assert.match(tag, /alt=""/, path);
+      const src = tag.match(/src="(\/images\/icons\/[a-z-]+\.svg)"/)?.[1];
+      assert.ok(src, path);
+      await access(resolve(root, "out", `.${src}`));
+    }
+  }
+});
+
+test("the financing page exports each plan once and keeps payment details accessible", async () => {
+  const info = await readData("financing");
+  const html = (await exportedPage("/financing-payment-options/")).split("</main>")[0];
+  const content = html.split('id="page-content"')[1];
+  assert.ok(content);
+  for (const id of ["methods", "insurance", "financing", "questions"]) {
+    assert.ok(content.includes(`href="#${id}"`) && content.includes(`id="${id}"`), id);
+  }
+  for (const plan of [info.careCredit, info.cherry]) {
+    assert.equal(content.split(`href="${plan.url}"`).length - 1, 1);
+  }
+  const text = content.replaceAll("&amp;", "&");
+  for (const method of info.methods) assert.ok(text.includes(method.title));
+  for (const faq of info.faqs) assert.ok(text.includes(`<summary>${faq.question}</summary>`));
+  assert.ok(text.includes(info.cherry.terms));
+  assert.ok(text.includes(`href="mailto:${info.email}"`));
+  assert.match(text, /href="tel:\d+"/);
+});
+
 test("the remaining interior cascades retain both layers in the static export", async () => {
   const cascades =
     /<div class="migrated-cascade(?: migrated-cascade-mirrored)?">\s*<img [^>]*class="migrated-cascade-decoration"[^>]*>\s*<img [^>]*class="migrated-cascade-photo"[^>]*>\s*<\/div>/g;

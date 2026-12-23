@@ -242,15 +242,13 @@
   background: color-mix(in srgb, var(--peach) 56%, var(--paper));
 }
 
-.directoryGrid :global(.migrated-group > :is(img.migrated-icon, h3, p)) {
-  margin-inline: clamp(1rem, 1.5vw, 1.4rem);
+.directoryGrid {
+  --first-wash: var(--icon-rose);
+  --third-wash: var(--icon-sage);
 }
 
-.directoryGrid :global(.migrated-group > img.migrated-icon) {
-  width: 2.45rem;
-  height: 2.45rem;
-  padding: 0.42rem;
-  border: 0;
+.directoryGrid :global(.migrated-group > :is(img.migrated-icon, h3, p)) {
+  margin-inline: clamp(1rem, 1.5vw, 1.4rem);
 }
 
 .directoryGrid :global(.migrated-group > h3) {

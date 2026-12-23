@@ -194,7 +194,7 @@
           "href": "https://youreyesinfocus.com/scleral-contact-lenses/"
         },
         "image": {
-          "src": "/images/service-scleral.webp",
+          "src": "/images/icons/lens.svg",
           "alt": ""
         },
         "imageKey": "service-scleral"
@@ -207,7 +207,7 @@
           "href": "https://youreyesinfocus.com/impression-designed-scleral-lenses-eyeprintpro/"
         },
         "image": {
-          "src": "/images/service-impression.webp",
+          "src": "/images/icons/eye-scan.svg",
           "alt": ""
         },
         "imageKey": "service-impression"
@@ -220,7 +220,7 @@
           "href": "https://youreyesinfocus.com/higher-order-aberration-hoa-scleral-lenses/"
         },
         "image": {
-          "src": "/images/service-hoa.webp",
+          "src": "/images/icons/wave.svg",
           "alt": ""
         },
         "imageKey": "service-hoa"
@@ -233,7 +233,7 @@
           "href": "https://youreyesinfocus.com/custom-soft-contact-lenses/"
         },
         "image": {
-          "src": "/images/service-custom-soft.webp",
+          "src": "/images/icons/soft-lens.svg",
           "alt": ""
         },
         "imageKey": "service-custom-soft"
@@ -246,7 +246,7 @@
           "href": "https://youreyesinfocus.com/contact-lenses-for-double-vision/"
         },
         "image": {
-          "src": "/images/service-double-vision.webp",
+          "src": "/images/icons/double-vision.svg",
           "alt": ""
         },
         "imageKey": "service-double-vision"
@@ -259,7 +259,7 @@
           "href": "https://youreyesinfocus.com/multifocal-contact-lenses/"
         },
         "image": {
-          "src": "/images/service-multifocal.webp",
+          "src": "/images/icons/multifocal.svg",
           "alt": ""
         },
         "imageKey": "service-multifocal"

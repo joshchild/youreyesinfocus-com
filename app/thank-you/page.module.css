@@ -86,35 +86,18 @@
 }
 
 .office {
-  --inset: clamp(2rem, 4.4vw, 4.25rem);
-  --radius: clamp(1rem, 1.7vw, 1.5rem);
   position: relative;
-  isolation: isolate;
-  padding: 0 var(--inset) var(--inset) 0;
-  border-radius: var(--radius);
   text-decoration: none;
 }
 
-.office::before {
-  content: "";
-  position: absolute;
-  inset: var(--inset) 0 0 var(--inset);
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--peach) url("/images/migrated/pages/p4-c700671126.webp") center / cover;
-}
-
 .office img {
-  width: 100%;
-  border-radius: inherit;
   aspect-ratio: 1.1;
-  object-fit: cover;
 }
 
 .office span {
   position: absolute;
-  left: 1.4rem;
-  bottom: calc(var(--inset) + 1.4rem);
+  left: clamp(1.5rem, 3.1vw, 3.5rem);
+  bottom: clamp(1.25rem, 2.3vw, 2.5rem);
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -171,8 +154,6 @@
   }
 
   .office span {
-    left: 0.85rem;
-    bottom: calc(var(--inset) + 0.85rem);
     font-size: 0.82rem;
   }
 }

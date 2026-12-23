@@ -3,6 +3,7 @@ import homepage from "../data/homepage.json";
 import "./home.css";
 import { localHref } from "./routing";
 import Testimonials from "./components/testimonials";
+import PhotoFrame from "./components/photo-frame";
 import Blog from "./components/blog";
 import { allowIndexing, siteUrl } from "./site";
 
@@ -141,7 +142,7 @@ export default function HomePage() {
             {featured.items.map((item, index) => (
               <article className="home-service-card" key={item.link.href}>
                 {index === 1 && <img className="service-backdrop" src={hero.image.src} alt={hero.image.alt} width={1400} height={866} loading="lazy" />}
-                <img className="lens-icon" src={item.image.src} alt="" width={100} height={100} loading="lazy" />
+                <img className="lens-icon icon-wash" src={item.image.src} alt="" width={100} height={100} loading="lazy" />
                 <div className="service-text">
                   <h3><a href={localHref(item.link.href)}>{item.title}</a></h3>
                   <p>{item.description}</p>
@@ -189,16 +190,18 @@ export default function HomePage() {
               <a href={localHref(approach.link.href)} className="home-link">{approach.link.label}</a>
             </div>
           </div>
-          <img
-            src={approach.image.src}
-            srcSet={`${approach.image.mediumSrc} ${approach.image.mediumWidth}w, ${approach.image.src} ${approach.image.width}w`}
-            sizes="(max-width: 520px) 82vw, (max-width: 1400px) 37vw, 500px"
-            alt={approach.image.alt}
-            width={approach.image.width}
-            height={approach.image.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <PhotoFrame path="/">
+            <img
+              src={approach.image.src}
+              srcSet={`${approach.image.mediumSrc} ${approach.image.mediumWidth}w, ${approach.image.src} ${approach.image.width}w`}
+              sizes="(max-width: 520px) 82vw, (max-width: 1400px) 37vw, 500px"
+              alt={approach.image.alt}
+              width={approach.image.width}
+              height={approach.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </PhotoFrame>
         </section>
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(practice) }} />

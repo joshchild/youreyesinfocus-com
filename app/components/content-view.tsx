@@ -8,6 +8,8 @@ import {
 } from "../content";
 import { localHref } from "../routing";
 import { siteUrl } from "../site";
+import FinancingView from "./financing-view";
+import PhotoFrame from "./photo-frame";
 import RichContent from "./rich-content";
 import ServicesView from "./services-view";
 import TestimonialGrid from "./testimonial-grid";
@@ -55,9 +57,9 @@ function ProfileHero({
             )}
           </div>
           {page.image && (
-            <div className="profile-portrait">
+            <PhotoFrame path={page.path} className="profile-portrait">
               <Cover image={page.image} priority />
-            </div>
+            </PhotoFrame>
           )}
           <div className="profile-intro">
             <h2>{page.title}</h2>
@@ -111,9 +113,9 @@ function PageView({ page }: { page: PageRecord }) {
               )}
             </div>
             {page.image && (
-              <div className="interior-cover">
+              <PhotoFrame path={page.path} className="interior-cover">
                 <Cover image={page.image} priority />
-              </div>
+              </PhotoFrame>
             )}
           </div>
         </header>
@@ -379,6 +381,9 @@ export default function ContentView({ content }: { content: Content }) {
     case "post":
       return <ArticleView post={content.post} />;
     case "page":
+      if (content.page.path === "/financing-payment-options/") {
+        return <FinancingView page={content.page} />;
+      }
       if (content.page.path === "/out-of-town-patients/") {
         return <TravelGuide page={content.page} />;
       }

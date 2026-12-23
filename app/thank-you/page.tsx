@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import homepage from "../../data/homepage.json";
 import { siteUrl } from "../site";
+import PhotoFrame from "../components/photo-frame";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -52,13 +53,15 @@ export default function ThankYouPage() {
         )}
       </div>
       <a className={styles.office} href="/our-office/">
-        <img
-          src="/images/migrated/pages/yeifartboard-95-fda872b507.webp"
-          alt="The reception desk at In Focus."
-          width="800"
-          height="800"
-          fetchPriority="high"
-        />
+        <PhotoFrame path="/thank-you/">
+          <img
+            src="/images/migrated/pages/yeifartboard-95-fda872b507.webp"
+            alt="The reception desk at In Focus."
+            width="800"
+            height="800"
+            fetchPriority="high"
+          />
+        </PhotoFrame>
         <span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

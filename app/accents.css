@@ -1,0 +1,79 @@
+/* Split-layout photos keep their own aspect ratios and focal points. */
+.photo-frame {
+  --outline: #7d9c82;
+  --offset: 0.8rem;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: 1.125rem clamp(4rem, 8.2vw, 9rem);
+}
+.photo-frame[data-tone="rose"] {
+  --outline: #be7799;
+}
+.photo-frame[data-tone="clay"] {
+  --outline: #c5825e;
+}
+.photo-frame[data-tone="blue"] {
+  --outline: #648f9a;
+}
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--offset)) calc(-1 * var(--offset)) var(--offset) var(--offset);
+  border: 1px solid var(--outline);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.photo-frame > img {
+  width: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+@media (max-width: 47rem) {
+  .photo-frame {
+    --offset: 0.5rem;
+    margin-right: var(--offset);
+  }
+}
+
+/* Shared by the payment, service and information cards. */
+:root {
+  --icon-sage: #e1eee4;
+  --icon-rose: #f4dce9;
+  --icon-blue: #dae9eb;
+}
+.rich-content img.icon-wash,
+.icon-wash {
+  width: 4.25rem;
+  height: 4rem;
+  flex: none;
+  background-color: var(--wash, var(--first-wash, var(--icon-sage)));
+  border-radius: 60% 40% 55% 45% / 58% 46% 54% 42%;
+}
+:nth-child(4n + 2) > .icon-wash {
+  --wash: var(--second-wash, var(--peach));
+}
+:nth-child(4n + 3) > .icon-wash {
+  --wash: var(--third-wash, var(--icon-rose));
+}
+:nth-child(4n) > .icon-wash {
+  --wash: var(--icon-blue);
+}
+/* Continue the palette when a second row starts in a new section. */
+.migrated-section:has(.icon-wash) + .migrated-section {
+  --first-wash: var(--icon-rose);
+  --second-wash: var(--icon-blue);
+  --third-wash: var(--icon-sage);
+}
+/* The SVG viewport includes the inset so the curved edge never clips the strokes. */
+img.icon-wash {
+  object-fit: contain;
+}
+@media (max-width: 76rem) {
+  .rich-content img.icon-wash,
+  .icon-wash {
+    width: 3.4rem;
+    height: 3.25rem;
+  }
+}

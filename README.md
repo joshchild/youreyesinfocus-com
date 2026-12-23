@@ -1,25 +1,46 @@
 # Your Eyes In Focus
 
-The Next.js site is a static export. It preserves the public WordPress paths and uses DM Sans, the practice's brand palette, and locally stored media.
+[youreyesinfocus.com](https://youreyesinfocus.com/) runs on **Next.js and Firebase Hosting**. This repository holds the pages, blog posts, media and site code. WordPress is retired. Existing public URLs were preserved during the migration.
+
+The shared branch is [GitHub main](https://github.com/joshchild/youreyesinfocus-com/tree/main). Next.js generates a static site in `out/`. Publishing requires a separate Firebase Hosting deployment after review.
 
 ## Run locally
 
-Use Node.js 20.9 or later.
+Use Node.js 20.9 or later and npm. Run commands from the directory containing `package.json`. Run `npm ci` on a fresh checkout or after the lockfile changes.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [the local preview](http://127.0.0.1:3000/).
+Open the URL printed by Next.js, usually [http://127.0.0.1:3000/](http://127.0.0.1:3000/). Leave `SITE_ALLOW_INDEXING` unset or false for local work. This keeps search indexing and the Google tag off during review.
 
 ## Update content
 
-- `data/posts.json` is the blog source. Each post has its existing path, canonical, author, dates, categories, article HTML, metadata, and media references. Keep published paths stable. New posts appear in the blog and matching archives automatically.
-- The homepage shows the five newest posts. `data/blog.json` supplies optional image overrides. The blog features the newest post unless `blogFeatured.pinnedPath` in `data/archives.json` selects another. Follow the [blog workflow](./AGENTS.md#blog-posts) for local drafts and review.
-- `data/pages.json` contains the other pages and portfolio. `data/homepage.json` contains the homepage copy and shared navigation, booking, and footer copy.
-- `data/archives.json` contains the source archive labels and featured blog excerpt. `data/source-routes.json` lists the WordPress source URLs used for migration checks.
-- Store article media in `public/` and use a site-relative URL in the JSON. The renderer sanitizes imported markup before it reaches the page.
+| What to change | Where to work |
+| --- | --- |
+| Homepage copy, shared navigation, booking link, office details and footer | [data/homepage.json](./data/homepage.json) |
+| Homepage layout, search metadata and structured data | [app/page.tsx](./app/page.tsx) and [app/home.css](./app/home.css) |
+| Interior pages, portfolio, titles and search metadata | [data/pages.json](./data/pages.json) and [app/components/content-view.tsx](./app/components/content-view.tsx) |
+| [Financing and payment options](https://youreyesinfocus.com/financing-payment-options/) | [data/financing.json](./data/financing.json) for payment methods, plans and FAQs, [financing-view.tsx](./app/components/financing-view.tsx) and [financing-view.module.css](./app/components/financing-view.module.css) for layout, and `data/pages.json` for the title, metadata and photo |
+| Framed photos and card icons | [photo-frame.tsx](./app/components/photo-frame.tsx) selects an outline color by page. [accents.css](./app/accents.css) styles the photos and icon backgrounds. The service and information icons live in [public/images/icons/](./public/images/icons/). |
+| [Scottsdale travel guide](https://youreyesinfocus.com/out-of-town-patients/) | [data/scottsdale-guide.json](./data/scottsdale-guide.json) for destinations and credits, `data/pages.json` for the title, metadata and cover, and [public/images/scottsdale/](./public/images/scottsdale/) for photos |
+| Travel guide layout and filters | [travel-guide.tsx](./app/components/travel-guide.tsx), [guide-places.tsx](./app/components/guide-places.tsx) and [travel-guide.module.css](./app/components/travel-guide.module.css) |
+| Blog articles and featured images | [data/posts.json](./data/posts.json) and [public/images/](./public/images/) |
+| Homepage blog image overrides, archive labels, excerpt overrides and pinned article | [data/blog.json](./data/blog.json) and [data/archives.json](./data/archives.json) |
+| Appointment confirmation and lead signal | [app/thank-you/](./app/thank-you/) |
+
+Keep existing paths and trailing slashes stable. [data/legacy-aliases.json](./data/legacy-aliases.json) maps old paths to current pages. [data/source-routes.json](./data/source-routes.json) records the original migration inventory. Leave it unchanged when adding posts. The site builds [sitemaps](./app/sitemaps.ts) from the content records.
+
+Use site-relative URLs for assets, such as `/images/scottsdale/sugar-bowl.webp` for a file under `public/images/scottsdale/`. Include accurate dimensions and alt text. Preserve photo credits and licenses when replacing guide images. The [rich content renderer](./app/components/rich-content.tsx) sanitizes imported HTML.
+
+## Blog posts
+
+**Every record in `data/posts.json` is published when its build goes live.** Future dates affect ordering, and `noindex` controls search visibility. Neither keeps a draft private. Keep unapproved posts and their media out of the release.
+
+Use the [blog workflow](./AGENTS.md#blog-posts) for local drafts, copy approval, checks and the plain-text email for Dr. Morrison after publication. Each post supplies its path, canonical URL, author, dates, categories, HTML, metadata, excerpt and featured image. The site generates the article and matching archives automatically.
+
+The homepage shows the five newest posts. The blog features the newest unless `blogFeatured.pinnedPath` in `data/archives.json` selects another post. For matching publication dates, put the intended lead article first in `data/posts.json`.
 
 ## Appointment requests
 
@@ -37,13 +58,21 @@ The original GA4 property creates the key event `appointment_scheduled` from a p
 
 ## Google Analytics and Google Ads
 
-The production build uses the original WordPress site's Google tag ID, `G-L0GGETZXJT`, in `app/layout.tsx`. Its Google configuration lists the GA4 stream and Google Ads destination `AW-18093585173`. Load the tag once. Do not add a second Ads loader or a manual page view. The Firebase-linked stream `G-FSPXZBVE65` is separate and this build does not use it. Switching site tags does not unlink Firebase or move historical data.
+The production site uses one Google tag. [app/layout.tsx](./app/layout.tsx) selects the GA4 measurement ID and [google-analytics.mjs](./app/components/google-analytics.mjs) controls when it loads.
 
-The tag runs only on the production domain. It skips previews, missing pages, privacy opt-outs, data entry forms, `/patient-forms/`, `/referring-physicians/` and `/share-your-story/`. The site supplies the canonical page URL without query parameters and only the referrer's origin. It denies advertising storage, advertising user data and ad personalization, and requests Ads data redaction. This limits ad attribution.
+| Identifier | Role |
+| --- | --- |
+| `G-L0GGETZXJT` | Original GA4 measurement ID installed on the site |
+| `AW-18093585173` | Google Ads destination linked to the original tag in Google’s settings |
+| `G-FSPXZBVE65` | Separate Firebase-linked stream, unused by this site |
 
-The original tag configuration has two key events, `ads_conversion_Contact_Us_1` and `ads_conversion_Contact_Us_2`, for page views with paths starting with `/contact`. That includes the double-vision service page and its alias. The site skips these paths until the rules are corrected. Page visits alone do not confirm an appointment request.
+Keep one loader per page. Public pages use an automatic page view. The [confirmation page](#appointment-requests) reports only qualifying redirects. Google manages the Ads link and conversion rules outside this repository. Switching site tags does not unlink Firebase or move historical data.
 
-Before release, review the original tag's automatic detection of contact details and the conversion rules with the account owner. Keep patient details out of Analytics and Ads. Verify the original GA4 stream in Realtime and check Ads diagnostics after deployment. Do not use a simulated submission on the live site.
+The tag requires `SITE_ALLOW_INDEXING=true` at build time and the exact origin `https://youreyesinfocus.com` in the browser. It skips localhost, the Firebase `.web.app` domain, missing pages, privacy opt-outs, data entry forms, `/patient-forms/`, `/referring-physicians/` and `/share-your-story/`. The site supplies the canonical page URL without query parameters and only the referrer's origin. It denies advertising storage, advertising user data and ad personalization, and requests Ads data redaction. This limits ad attribution.
+
+The original Google configuration included two key events, `ads_conversion_Contact_Us_1` and `ads_conversion_Contact_Us_2`, for page views with paths starting with `/contact`. That includes the double-vision service page and its alias. The site skips paths with this prefix until the account owner confirms the rules are corrected. Page visits alone do not confirm an appointment request.
+
+Before changing tracking, review automatic detection of contact details and the conversion rules with the account owner. Keep patient details out of Analytics and Ads. After a tracking release, verify the original GA4 stream in Realtime and check Ads diagnostics. Never simulate a submission on the live site.
 
 ## Verify the static export
 
@@ -53,8 +82,11 @@ npm run build
 npm test
 ```
 
-The static files are generated in `out/`. Local builds default to `noindex, nofollow` with production canonicals. The four original sitemap URLs are available under `/sitemap_index.xml`.
+Tests read the latest build in `out/`. Local builds default to `noindex, nofollow` with production canonicals. The [sitemap index](https://youreyesinfocus.com/sitemap_index.xml) lists the post, page, portfolio and category sitemaps.
 
 ## Release to production
 
-Push the reviewed changes to [GitHub main](https://github.com/joshchild/youreyesinfocus-com/tree/main) and verify the commit SHA. After release approval, build that exact commit in a clean checkout with `SITE_ALLOW_INDEXING=true` for both the build and tests. Follow the [Firebase Hosting release steps](./AGENTS.md#firebase-hosting-releases) to deploy the `website` target in project `youreyesinfocus-com` and verify [youreyesinfocus.com](https://youreyesinfocus.com/).
+1. Show Josh the local preview. After approval, [push the reviewed changes to GitHub](./AGENTS.md#github) and verify the commit SHA on `main`.
+2. With approval to publish, follow the [Firebase Hosting release checklist](./AGENTS.md#firebase-hosting-releases). Build from a clean checkout of the exact pushed commit with `SITE_ALLOW_INDEXING=true` for both the build and tests.
+3. Deploy only Hosting target `website`. [The Firebase project settings](./.firebaserc) map it to project and site `youreyesinfocus-com`. [firebase.json](./firebase.json) serves the static export from `out/`.
+4. Verify the changed pages on [the production domain](https://youreyesinfocus.com/) and [Firebase Hosting](https://youreyesinfocus-com.web.app/). Check assets, search metadata and sitemaps. Report the live URLs and GitHub commit.

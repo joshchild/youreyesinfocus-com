@@ -61,7 +61,7 @@
 .home-link:hover, .home-shortcuts a:hover { text-decoration-thickness: 2px; }
 .lead-photos { display: grid; grid-template-columns: 1fr 1.93fr; gap: clamp(.55rem, 1.35vw, 1.2rem); }
 .photo-tile { position: relative; display: block; height: clamp(17rem, 35vw, 30rem); overflow: hidden; border-radius: var(--tile-radius); background: var(--pink); }
-.photo-tile img, .home-booking img, .service-backdrop { width: 100%; height: 100%; object-fit: cover; }
+.photo-tile img, .service-backdrop { width: 100%; height: 100%; object-fit: cover; }
 .portrait-tile img { object-position: 65% center; }
 .photo-tag, .portrait-label { position: absolute; left: clamp(.85rem, 2vw, 2rem); bottom: clamp(.85rem, 2vw, 2rem); }
 .photo-tag { background: var(--paper); padding: .45rem .85rem; font-size: .85rem; }
@@ -117,8 +117,6 @@
 .service-backdrop { position: absolute; z-index: -2; inset: 0; object-position: center 32%; }
 .home-service-card:nth-child(3) { grid-column: span 4; background: var(--peach); }
 .home-service-card:nth-child(6) { grid-column: span 4; background: var(--lilac); }
-.lens-icon { width: clamp(3.25rem, 5.6vw, 5.25rem); height: auto; }
-.home-service-card:first-child .lens-icon { background: var(--pink); border-radius: 50%; padding: .5rem; }
 .home-service-card h3 { max-width: 23ch; font-size: clamp(1.55rem, 2.8vw, 2.75rem); line-height: 1.05; }
 .home-service-card a { text-decoration: none; }
 .home-service-card a::after { content: ""; position: absolute; inset: 0; border-radius: var(--tile-radius); }
@@ -145,7 +143,8 @@
 .home .blog-filter summary { border-radius: 2rem; }
 .home-booking { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding: clamp(1.5rem, 4vw, 4rem); border-radius: var(--tile-radius); margin-bottom: var(--section-space); background: var(--ink); color: var(--paper); }
 .home-booking h2 { max-width: 16ch; font-size: clamp(2.3rem, 4.5vw, 4.4rem); }
-.home-booking img { aspect-ratio: 1.3; border-radius: var(--tile-radius); }
+.home-booking .photo-frame { --outline: var(--lilac); }
+.home-booking img { aspect-ratio: 1.3; }
 .home-booking .home-button { color: var(--ink); background: var(--lilac); }
 .home-booking .home-button:hover { background: var(--pink); }
 @media (max-width: 760px) {

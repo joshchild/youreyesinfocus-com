@@ -6,6 +6,7 @@ import SiteFooter from "./components/site-footer";
 import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import "./interior.css";
+import "./accents.css";
 import { allowIndexing, siteUrl } from "./site";
 
 // The original Google tag routes to GA4 and its linked Ads destination.

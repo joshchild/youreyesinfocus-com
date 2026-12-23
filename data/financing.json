@@ -1,0 +1,80 @@
+{
+  "intro": "At In Focus: Specialty Contact Lens & Vision Solutions, we believe everyone deserves access to exceptional vision care without surprises, barriers, or stress.",
+  "methodsHeading": "Payment Methods We Accept",
+  "methods": [
+    {
+      "icon": "card",
+      "title": "Credit & Debit Cards",
+      "description": "We accept all major credit and debit cards for exams, fittings, products, and contact lens purchases. Payments can be made in-office or through our secure online system."
+    },
+    {
+      "icon": "cash",
+      "title": "Cash & Cashier’s Checks",
+      "description": "We gladly accept cash and cashier’s checks for any services or lens orders. Please make checks payable to In Focus Vision Solutions."
+    },
+    {
+      "icon": "benefits",
+      "title": "HSA / FSA Cards",
+      "description": "You can use your Health Savings Account (HSA) or Flexible Spending Account (FSA) card toward eligible vision expenses, including specialty contact lenses, exams, and fittings."
+    },
+    {
+      "icon": "bank",
+      "title": "ACH Payments",
+      "description": "For select purchases and recurring services, we offer secure, automatic bank withdrawals (ACH). This method is fast, reliable, and helps make ongoing care easy and stress-free."
+    }
+  ],
+  "tip": "Check your plan’s balance and deadlines to make sure you maximize your available funds before they renew.",
+  "insurance": "We are an out-of-network provider with all insurance companies, which means we do not bill insurance directly.",
+  "insuranceDetails": "This allows us to offer a truly personalized experience and the most advanced technology, longer appointments, and the freedom to recommend what’s best for your eyes, not what’s limited by coverage.",
+  "benefits": "You are always welcome to use your HSA/FSA funds or submit your receipts for potential reimbursement from your insurance provider. And with our range of flexible payment options, you can choose what fits you best.",
+  "careCredit": {
+    "title": "CareCredit",
+    "description": "We accept CareCredit, a healthcare financing card that allows you to pay over time for services not covered by insurance. Many patients use CareCredit for advanced lens designs or upgraded technology such as impression-based, HOA, Prism, or Multifocal lenses.",
+    "url": "https://www.carecredit.com/howcarecreditworks/"
+  },
+  "cherry": {
+    "title": "Cherry 0% APR Interest Payment Plan",
+    "description": "Cherry Payment Plan is the easiest way to manage specialty lens care with options to finance your treatment in 3, 6, 9 or 12 months.",
+    "features": [
+      "0% APR interest if paid off in timeframe selected",
+      "Secure, automatic credit or debit card billing",
+      "Checking eligibility doesn’t impact your credit score",
+      "Perfect for upgraded or custom lens designs",
+      "Works great for patients without vision insurance coverage"
+    ],
+    "url": "https://withcherry.com/consumers",
+    "terms": "0% APR is subject to eligibility and on-time payments."
+  },
+  "faqHeading": "Payment & Financing FAQ",
+  "faqs": [
+    {
+      "question": "Are you in network with insurance?",
+      "answer": "We are out-of-network with all insurance providers. This gives our patients more flexibility and access to the most advanced care and technology available. You may still be able to submit your receipts to your insurance for potential out-of-network reimbursement. We’re happy to provide detailed receipts or documentation upon request."
+    },
+    {
+      "question": "Can I use my HSA or FSA even if you’re out of network?",
+      "answer": "Yes! HSA and FSA funds are ideal for out-of-network services. You can use these cards toward exams, fittings, lenses, contact lens solution, or upgrades like impression-based or multifocal designs."
+    },
+    {
+      "question": "What is Cherry Payment Plan?",
+      "answer": "Cherry is an easy, interest-free payment plan that allows you to split your payment into a timeframe that works for you! It’s especially helpful for patients without insurance or those investing in advanced lens designs.",
+      "cherryTerms": true
+    },
+    {
+      "question": "What is CareCredit, and how does it work?",
+      "answer": "CareCredit is a third-party healthcare financing card that lets you pay for medical and vision expenses over time. Once approved, you can use it for eligible services at our office, then make convenient monthly payments directly through CareCredit."
+    },
+    {
+      "question": "Do you accept multiple payment methods?",
+      "answer": "Yes, you can mix and match payment types. For example, use your FSA for part of your costs, and a credit card or our payment plan for the remainder."
+    },
+    {
+      "question": "Do you charge interest or extra fees?",
+      "answer": "No. Our in-house plan and ACH payments are always interest-free. Standard CareCredit terms may apply if you choose that option."
+    }
+  ],
+  "contactHeading": "Making Vision Care Simple and Transparent",
+  "goal": "Our goal is to make specialty eye care stress-free and accessible, even without insurance.",
+  "help": "Whether you choose our in-house payment plan, use your HSA/FSA, or prefer CareCredit, we’ll help you find the option that fits your needs best.",
+  "email": "office@youreyesinfocus.com"
+}
