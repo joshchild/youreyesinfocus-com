@@ -8,8 +8,8 @@ import "./globals.css";
 import "./interior.css";
 import { allowIndexing, siteUrl } from "./site";
 
-// Public GA4 web stream for youreyesinfocus.com.
-const measurementId = "G-FSPXZBVE65";
+// The original Google tag routes to GA4 and its linked Ads destination.
+const measurementId = "G-L0GGETZXJT";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

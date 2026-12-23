@@ -31,13 +31,15 @@ The intended success destination for both Monday forms is `https://youreyesinfoc
 
 The lead event stays local. Test paid and organic attribution separately across the external form before relying on channel reports.
 
-## Google Analytics
+## Google Analytics and Google Ads
 
-The production build uses the Google-only tag for GA4 property `566585600`, web stream `16608717706` (`G-FSPXZBVE65`). The ID is in `app/layout.tsx`. Keep a single tag. The site uses full-page links, and the tag records page views automatically.
+The production build uses the original WordPress site's Google tag ID, `G-L0GGETZXJT`, in `app/layout.tsx`. Its Google configuration lists the GA4 stream and Google Ads destination `AW-18093585173`. Load the tag once. Do not add a second Ads loader or a manual page view. The Firebase-linked stream `G-FSPXZBVE65` is separate and this build does not use it. Switching site tags does not unlink Firebase or move historical data.
 
-The tag runs only on the production domain. It skips previews, missing pages, privacy opt-outs, `/patient-forms/`, `/referring-physicians/`, `/share-your-story/`, and `/thank-you/`. The site sets the page URL to the canonical path and limits the referrer to its origin. Query parameters, including campaign tags, are omitted from the reported page URL. Enhanced measurement is off.
+The tag runs only on the production domain. It skips previews, missing pages, privacy opt-outs, data entry forms, `/patient-forms/`, `/referring-physicians/`, `/share-your-story/`, and `/thank-you/`. The site supplies the canonical page URL without query parameters and only the referrer's origin. It denies advertising storage, advertising user data and ad personalization, and requests Ads data redaction. This limits ad attribution.
 
-After a tracking change, open a public page on the live domain and confirm the visit in GA4 Realtime. Keep form responses and patient details out of Analytics.
+The original tag configuration has two key events, `ads_conversion_Contact_Us_1` and `ads_conversion_Contact_Us_2`, for page views with paths starting with `/contact`. That includes the double-vision service page and its alias. The site skips these paths until the rules are corrected. Page visits alone do not confirm an appointment request.
+
+Before release, review the original tag's automatic detection of contact details and the conversion rules with the account owner. Keep patient details out of Analytics and Ads. Verify the original GA4 stream in Realtime and check Ads diagnostics after deployment. Do not use a simulated submission on the live site.
 
 ## Verify the static export
 
