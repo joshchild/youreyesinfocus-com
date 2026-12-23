@@ -1,0 +1,163 @@
+{
+  "coverCredit": {
+    "title": "Sonoran Desert at sunset",
+    "author": "Megan Clark",
+    "source": "https://unsplash.com/photos/a-desert-landscape-with-cactus-trees-and-bushes-TXC5UFcqJK4",
+    "license": "Unsplash"
+  },
+  "places": [
+    {
+      "title": "Scottsdale ArtWalk",
+      "category": "Arts & events",
+      "location": "Old Town",
+      "tip": "Thursday evenings",
+      "description": "Start on Main Street and follow Gallery Row toward Marshall Way. Most Thursdays, galleries stay open from 7 to 9 p.m. so you can wander in after dinner.",
+      "link": "See the gallery map",
+      "href": "https://scottsdalegalleries.com/about/map/",
+      "image": "/images/scottsdale/artwalk.webp",
+      "alt": "The round Old Town Scottsdale sign above the storefronts on Main Street.",
+      "credit": {
+        "title": "Old Town (Scottsdale, Arizona)",
+        "author": "Visitor7",
+        "source": "https://commons.wikimedia.org/wiki/File:Old_Town_(Scottsdale,_Arizona).jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "title": "Sugar Bowl",
+      "category": "Eat & drink",
+      "location": "Old Town",
+      "tip": "Lunch & ice cream",
+      "description": "Look for the pink storefront on Scottsdale Road. Grab a sandwich at the soda fountain and save room for a sundae, a Sugar Bowl staple since 1958.",
+      "link": "Browse the menu",
+      "href": "https://sugarbowlscottsdale.com/?page_id=71",
+      "image": "/images/scottsdale/sugar-bowl.webp",
+      "alt": "The pink Sugar Bowl sign above a striped awning.",
+      "credit": {
+        "title": "Sugar Bowl Exterior",
+        "author": "Joel Kramer",
+        "source": "https://commons.wikimedia.org/wiki/File:Sugar_Bowl_Exterior.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "title": "Bajada Nature Trail",
+      "category": "Outdoors",
+      "location": "North Scottsdale",
+      "tip": "Short walk",
+      "description": "For a short desert walk, head to the Gateway Trailhead in the McDowell Sonoran Preserve. The accessible half-mile loop has a shortcut through the middle.",
+      "link": "Find the trailhead",
+      "href": "https://www.scottsdaleaz.gov/preserve",
+      "image": "/images/scottsdale/preserve.webp",
+      "alt": "Saguaros on a sunlit hillside in the McDowell Sonoran Preserve.",
+      "credit": {
+        "title": "McDowell Mountain Preserve",
+        "author": "Daniel Begel",
+        "source": "https://unsplash.com/photos/two-saguaro-cacti-in-a-desert-landscape-at-sunset-4j_W_nyGKik",
+        "license": "Unsplash"
+      }
+    },
+    {
+      "title": "Hotel Valley Ho",
+      "category": "Stay",
+      "location": "Old Town",
+      "tip": "Hotel",
+      "description": "This midcentury hotel has been part of Old Town since 1956. Stay here if you’d like to leave the car behind and walk to dinner or the galleries on Main Street.",
+      "link": "Explore the hotel",
+      "href": "https://hotelvalleyho.com/",
+      "image": "/images/scottsdale/hotel-valley-ho.webp",
+      "alt": "The Hotel Valley Ho sign and rows of patterned balconies in the morning light.",
+      "credit": {
+        "title": "HotelValleyHo-at-dawn",
+        "author": "Binksternet",
+        "source": "https://commons.wikimedia.org/wiki/File:HotelValleyHo-at-dawn.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "title": "Scottsdale Waterfront",
+      "category": "Eat & drink",
+      "location": "Old Town",
+      "tip": "Patio dining",
+      "description": "Pick up coffee and a pastry at Olive & Ivy or settle in for lunch on the patio. If you have time afterward, take a stroll along the Arizona Canal.",
+      "link": "See Olive & Ivy’s menu",
+      "href": "https://www.oliveandivyrestaurant.com/locations/scottsdale-az/",
+      "image": "/images/scottsdale/waterfront.webp",
+      "alt": "A palm-lined walkway along the Arizona Canal at Scottsdale Waterfront.",
+      "credit": {
+        "title": "Scottsdale Waterfront",
+        "author": "D. Patrick Lewis",
+        "source": "https://commons.wikimedia.org/wiki/File:Scottsdale_Waterfront.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "title": "Scottsdale Stadium",
+      "category": "Arts & events",
+      "location": "Old Town",
+      "tip": "Spring training",
+      "description": "Visiting in February or March? Check the San Francisco Giants’ Cactus League schedule for a home game at the corner of Osborn and Drinkwater.",
+      "link": "Plan a spring training visit",
+      "href": "https://www.mlb.com/giants/spring-training/ballpark",
+      "image": "/images/scottsdale/stadium.webp",
+      "alt": "View from behind home plate during a spring training game at Scottsdale Stadium.",
+      "credit": {
+        "title": "Scottsdale Stadium Panorama - Cleveland Indians vs. San Francisco Giants spring training",
+        "author": "Don DeBold",
+        "source": "https://commons.wikimedia.org/wiki/File:Scottsdale_Stadium_Panorama_-_Cleveland_Indians_vs._San_Francisco_Giants_spring_training.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "title": "Desert Botanical Garden",
+      "category": "Outdoors",
+      "location": "Phoenix",
+      "tip": "Garden walk",
+      "description": "See saguaros and agaves up close on the paved Desert Discovery Loop. For a view of the Papago Buttes, head up the Sonoran Desert Nature Loop.",
+      "link": "Check hours and tickets",
+      "href": "https://dbg.org/visit/",
+      "image": "/images/scottsdale/garden.webp",
+      "alt": "A garden path winds between tall cacti toward the red Papago Buttes.",
+      "credit": {
+        "title": "Desert Botanical Garden",
+        "author": "James A. Molnar",
+        "source": "https://unsplash.com/photos/a-path-in-the-desert-with-cactus-trees-and-mountains-in-the-background-S-z1SImcTuI",
+        "license": "Unsplash"
+      }
+    },
+    {
+      "title": "The Phoenician",
+      "category": "Stay",
+      "location": "Camelback Mountain",
+      "tip": "Resort",
+      "description": "For a longer stay, this resort sits at the foot of Camelback Mountain. With pools and several restaurants on the grounds, you can spend a quiet afternoon close to your room.",
+      "link": "Explore the resort",
+      "href": "https://www.thephoenician.com/",
+      "image": "/images/scottsdale/phoenician.webp",
+      "alt": "The Phoenician’s pools and gardens at the base of Camelback Mountain.",
+      "credit": {
+        "title": "The Phoenician resort",
+        "author": "Quintin Soloviev",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Phoenician_resort.jpg",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "title": "Red Rock Scenic Byway",
+      "category": "Outdoors",
+      "location": "Sedona",
+      "tip": "Full day trip",
+      "description": "Have a full day to spare? Take Highway 179 toward Sedona. Stop in the Village of Oak Creek for picnic supplies, then look for Bell Rock and Courthouse Butte along the way.",
+      "link": "See the scenic route",
+      "href": "https://fhwaapps.fhwa.dot.gov/bywaysp/StateMaps/Show/byway/11290",
+      "image": "/images/scottsdale/sedona.webp",
+      "alt": "Red sandstone cliffs against a clear blue sky in Sedona.",
+      "credit": {
+        "title": "Red rock formations in Sedona",
+        "author": "Mark Brule",
+        "source": "https://unsplash.com/photos/red-rock-formations-in-sedona-SGW7JKxLxWs",
+        "license": "Unsplash"
+      }
+    }
+  ]
+}

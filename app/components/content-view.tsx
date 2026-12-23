@@ -11,6 +11,7 @@ import { siteUrl } from "../site";
 import RichContent from "./rich-content";
 import ServicesView from "./services-view";
 import TestimonialGrid from "./testimonial-grid";
+import TravelGuide from "./travel-guide";
 
 type Content = NonNullable<ReturnType<typeof getContent>>;
 type ArchivePage = Extract<Content, { kind: "archive" }>;
@@ -378,6 +379,9 @@ export default function ContentView({ content }: { content: Content }) {
     case "post":
       return <ArticleView post={content.post} />;
     case "page":
+      if (content.page.path === "/out-of-town-patients/") {
+        return <TravelGuide page={content.page} />;
+      }
       return content.page.path === "/complete-list-of-services/" ? (
         <ServicesView page={content.page} />
       ) : (

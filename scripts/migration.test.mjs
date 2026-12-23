@@ -168,6 +168,22 @@ test("the JSON corpus preserves source routes and references available local med
   );
 });
 
+test("the visitor guide exports all destinations, local photos and credits before filtering", async () => {
+  const { places, coverCredit } = await readData("scottsdale-guide");
+  const html = (await exportedPage("/out-of-town-patients/")).split("</main>")[0];
+  assert.ok(html.includes('id="page-content"'));
+  assert.ok(html.includes(`href="${coverCredit.source}"`));
+  for (const { title, image, href, credit } of places) {
+    assert.ok(html.includes(`src="${image}"`), title);
+    assert.ok(html.includes(`href="${href}"`), title);
+    assert.ok(html.includes(`href="${credit.source}"`), title);
+    await access(resolve(root, "out", `.${image}`));
+  }
+  const mobile = html.match(/<source [^>]*srcSet="(\/images\/scottsdale\/[^"]+)"/)?.[1];
+  assert.ok(mobile);
+  await access(resolve(root, "out", `.${mobile}`));
+});
+
 test("the remaining interior cascades retain both layers in the static export", async () => {
   const cascades =
     /<div class="migrated-cascade(?: migrated-cascade-mirrored)?">\s*<img [^>]*class="migrated-cascade-decoration"[^>]*>\s*<img [^>]*class="migrated-cascade-photo"[^>]*>\s*<\/div>/g;
