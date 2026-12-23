@@ -81,7 +81,14 @@ export default function HomePage() {
             <div className="lead-aside">
               <p>{hero.intro}</p>
               <div className="home-actions">
-                <a className="home-button" href={navigation.booking.href}>{navigation.booking.label}</a>
+                <a
+                  className="home-button"
+                  href={navigation.booking.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {navigation.booking.label}
+                </a>
                 <a className="home-link" href={servicesHref}>{hero.links[0].label}</a>
               </div>
             </div>
@@ -171,7 +178,14 @@ export default function HomePage() {
           <div>
             <h2 id="booking-title">{booking.title}</h2>
             <div className="home-actions">
-              <a href={booking.link.href} className="home-button">{booking.link.label}</a>
+              <a
+                className="home-button"
+                href={booking.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {booking.link.label}
+              </a>
               <a href={localHref(approach.link.href)} className="home-link">{approach.link.label}</a>
             </div>
           </div>

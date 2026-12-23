@@ -42,6 +42,22 @@ test("homepage booking and the live supplies destinations are consistent", () =>
   assert.equal(footerSupplies.href, headerSupplies.href);
 });
 
+test("homepage and consultation booking buttons open the same form in a new tab", async () => {
+  for (const file of ["index.html", "consultation/index.html"]) {
+    const html = await readFile(new URL(`../out/${file}`, import.meta.url), "utf8");
+    const links = [...html.matchAll(/<a\b([^>]*)>\s*(Book a Consultation|Book Appointment|Schedule Now)\s*</g)];
+    assert.equal(links.length, 3, file);
+    if (file === "consultation/index.html") {
+      assert.ok(links.some(([, , label]) => label === "Schedule Now"));
+    }
+    for (const [, attributes, label] of links) {
+      assert.ok(attributes.includes(`href="${bookingUrl}"`), `${file} ${label}`);
+      assert.match(attributes, /target="_blank"/, label);
+      assert.match(attributes, /rel="[^"]*\bnoopener\b/, label);
+    }
+  }
+});
+
 const postsByPath = new Map(posts.map((post) => [post.path, post]));
 const recentPosts = posts
   .toSorted((left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt))

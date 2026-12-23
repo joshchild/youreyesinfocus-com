@@ -27,11 +27,13 @@ Preview [the thank-you page](http://127.0.0.1:3000/thank-you/) without recording
 
 Use [the local success redirect](http://127.0.0.1:3000/thank-you/?submitted=1) to test URL cleanup. The page removes the query string and fragment before the tag loads. Local builds send nothing. Only a single `submitted=1` marker qualifies. Anyone with that link can trigger the signal, so it cannot verify a booking.
 
-The intended success destination for both Monday forms is `https://youreyesinfocus.com/thank-you/?submitted=1`. The main booking button (`wkf.ms/4oKvd98`) and the consultation page (`wkf.ms/4msT10c`) use different forms. Deploying the site does not change their redirect settings. Keep the marker off ad landing pages, booking buttons and ordinary links. Never append form responses or patient details.
+The main booking buttons and **Schedule Now** on [the consultation page](https://youreyesinfocus.com/consultation/) open the same [Monday appointment request form](https://wkf.ms/4oKvd98) in a new tab. Keep their links in `data/homepage.json` and `data/pages.json` in sync.
+
+The intended success redirect is `https://youreyesinfocus.com/thank-you/?submitted=1`. Deploying the site does not change the redirect in Monday. Keep the marker off ad landing pages, booking buttons and ordinary links. Never append form responses or patient details.
 
 On production, [the Google tag](./app/components/google-analytics.mjs) loads on the clean confirmation page. It activates reporting only after [consuming the marker](./app/thank-you/lead-event.mjs) and only if the browser supplies no referrer or just an origin. This keeps referrer paths and form data out of the linked Ads request. Direct visits and refreshes do not send a confirmation page view.
 
-The original GA4 property creates the key event `appointment_scheduled` from a page view of the confirmation URL. This represents an appointment request. Avoid adding a second lead event or counting the same request twice in Ads. Verify both Monday redirects, the GA4 event and the Google Ads conversion action separately before relying on attribution.
+The original GA4 property creates the key event `appointment_scheduled` from a page view of the confirmation URL. This represents an appointment request. Avoid adding a second lead event or counting the same request twice in Ads. Verify the Monday redirect, the GA4 event and the Google Ads conversion action separately before relying on attribution.
 
 ## Google Analytics and Google Ads
 
