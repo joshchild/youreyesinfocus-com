@@ -32,9 +32,10 @@ export default function RootLayout({
         <SiteHeader navigation={homepage.navigation} />
         {children}
         <SiteFooter />
-        {allowIndexing && (
-          <GoogleAnalytics siteUrl={siteUrl} measurementId={measurementId} />
-        )}
+        <GoogleAnalytics
+          siteUrl={siteUrl}
+          measurementId={allowIndexing ? measurementId : null}
+        />
       </body>
     </html>
   );

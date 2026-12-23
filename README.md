@@ -25,17 +25,19 @@ Open [the local preview](http://127.0.0.1:3000/).
 
 Preview [the thank-you page](http://127.0.0.1:3000/thank-you/) without recording a lead. It stays out of navigation and the sitemaps and has a permanent `noindex` directive.
 
-Use [the local success redirect](http://127.0.0.1:3000/thank-you/?submitted=1) to simulate a successful submission. The page removes the query string, then queues `{ event: "generate_lead" }` once in `window.dataLayer`. Refreshing the clean URL does not repeat the event. This is a redirect signal. Anyone opening the marked URL can trigger it.
+Use [the local success redirect](http://127.0.0.1:3000/thank-you/?submitted=1) to test URL cleanup. The page removes the query string and fragment before the tag loads. Local builds send nothing. Only a single `submitted=1` marker qualifies. Anyone with that link can trigger the signal, so it cannot verify a booking.
 
 The intended success destination for both Monday forms is `https://youreyesinfocus.com/thank-you/?submitted=1`. The main booking button (`wkf.ms/4oKvd98`) and the consultation page (`wkf.ms/4msT10c`) use different forms. Deploying the site does not change their redirect settings. Keep the marker off ad landing pages, booking buttons and ordinary links. Never append form responses or patient details.
 
-The lead event stays local. Test paid and organic attribution separately across the external form before relying on channel reports.
+On production, [the Google tag](./app/components/google-analytics.mjs) loads on the clean confirmation page. It activates reporting only after [consuming the marker](./app/thank-you/lead-event.mjs) and only if the browser supplies no referrer or just an origin. This keeps referrer paths and form data out of the linked Ads request. Direct visits and refreshes do not send a confirmation page view.
+
+The original GA4 property creates the key event `appointment_scheduled` from a page view of the confirmation URL. This represents an appointment request. Avoid adding a second lead event or counting the same request twice in Ads. Verify both Monday redirects, the GA4 event and the Google Ads conversion action separately before relying on attribution.
 
 ## Google Analytics and Google Ads
 
 The production build uses the original WordPress site's Google tag ID, `G-L0GGETZXJT`, in `app/layout.tsx`. Its Google configuration lists the GA4 stream and Google Ads destination `AW-18093585173`. Load the tag once. Do not add a second Ads loader or a manual page view. The Firebase-linked stream `G-FSPXZBVE65` is separate and this build does not use it. Switching site tags does not unlink Firebase or move historical data.
 
-The tag runs only on the production domain. It skips previews, missing pages, privacy opt-outs, data entry forms, `/patient-forms/`, `/referring-physicians/`, `/share-your-story/`, and `/thank-you/`. The site supplies the canonical page URL without query parameters and only the referrer's origin. It denies advertising storage, advertising user data and ad personalization, and requests Ads data redaction. This limits ad attribution.
+The tag runs only on the production domain. It skips previews, missing pages, privacy opt-outs, data entry forms, `/patient-forms/`, `/referring-physicians/` and `/share-your-story/`. The site supplies the canonical page URL without query parameters and only the referrer's origin. It denies advertising storage, advertising user data and ad personalization, and requests Ads data redaction. This limits ad attribution.
 
 The original tag configuration has two key events, `ads_conversion_Contact_Us_1` and `ads_conversion_Contact_Us_2`, for page views with paths starting with `/contact`. That includes the double-vision service page and its alias. The site skips these paths until the rules are corrected. Page visits alone do not confirm an appointment request.
 

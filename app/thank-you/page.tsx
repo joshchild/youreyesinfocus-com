@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import homepage from "../../data/homepage.json";
 import { siteUrl } from "../site";
-import LeadEvent from "./lead-event.mjs";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -20,7 +19,6 @@ export default function ThankYouPage() {
 
   return (
     <main id="main" tabIndex={-1} className={`shell ${styles.confirmation}`}>
-      <LeadEvent />
       <div className={styles.message}>
         <p className={styles.status}>
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">

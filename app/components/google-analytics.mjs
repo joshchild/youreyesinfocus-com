@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import { consumeSubmission } from "../thank-you/lead-event.mjs";
 
+const confirmationPath = "/thank-you/";
 const excluded = new Set([
   "/patient-forms/",
   "/referring-physicians/",
   "/share-your-story/",
-  "/thank-you/",
 ]);
 
 function skipTracking(path) {
@@ -17,6 +18,9 @@ function skipTracking(path) {
 
 export function installAnalytics(browser, siteUrl, measurementId) {
   const { document, location } = browser;
+  const confirmation = location.pathname === confirmationPath;
+  const submitted = confirmation ? consumeSubmission(browser) : false;
+  if (submitted === null || !measurementId) return;
   if (location.origin !== new URL(siteUrl).origin || browser.gtag) return;
   if (browser.navigator.globalPrivacyControl || browser[`ga-disable-${measurementId}`]) return;
 
@@ -24,6 +28,7 @@ export function installAnalytics(browser, siteUrl, measurementId) {
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
   if (!canonical) return;
   const page = new URL(canonical);
+  if (confirmation !== (page.pathname === confirmationPath)) return;
   if (page.origin !== location.origin || skipTracking(page.pathname) || skipTracking(location.pathname)) return;
   if (document.querySelector('script[src*="googletagmanager.com/"]')) return;
   if (document.querySelector('form:not([method="dialog"]), input, textarea, [contenteditable="true"]')) return;
@@ -46,16 +51,28 @@ export function installAnalytics(browser, siteUrl, measurementId) {
   browser.gtag("set", {
     ads_data_redaction: true,
     page_location: page.origin + page.pathname,
-    page_referrer: referrer,
+    page_referrer: confirmation ? "" : referrer,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
   browser.gtag("js", new Date());
 
+  // GA4 derives appointment_scheduled from this page view. Even a config with
+  // send_page_view:false can start linked Ads and include document.referrer.
+  // Load the library on plain visits, but only activate it for a clean redirect.
+  const safeReferrer = !document.referrer || document.referrer === referrer + "/";
+  if (submitted && safeReferrer) {
+    browser.gtag("config", measurementId, {
+      send_page_view: true,
+      allow_enhanced_conversions: false,
+    });
+  }
+
   const script = document.createElement("script");
   script.async = true;
   script.referrerPolicy = "no-referrer";
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${measurementId}`;
+  const loader = confirmation ? "gtag/js" : "gtm.js";
+  script.src = `https://www.googletagmanager.com/${loader}?id=${measurementId}`;
   document.head.appendChild(script);
 }
 

@@ -1,19 +1,15 @@
-"use client";
-
-import { useEffect } from "react";
-
-// Only the form's success redirect should include ?submitted=1.
-export function queueLead(browser) {
+// Strip the redirect data before Google can read it or observe a history change.
+// A refresh or a second React effect then sees an ordinary, unmarked URL.
+export function consumeSubmission(browser) {
   const { location, history } = browser;
-  if (new URLSearchParams(location.search).get("submitted") !== "1") return;
-
-  // Consume the marker before dispatch so a refresh or second effect is a no-op.
-  history.replaceState(history.state, "", location.pathname);
-  browser.dataLayer ??= [];
-  browser.dataLayer.push({ event: "generate_lead" });
-}
-
-export default function LeadEvent() {
-  useEffect(() => queueLead(window), []);
-  return null;
+  const markers = new URLSearchParams(location.search).getAll("submitted");
+  if (location.search || location.hash) {
+    try {
+      history.replaceState(history.state, "", location.pathname);
+    } catch {
+      return null;
+    }
+    if (location.search || location.hash) return null;
+  }
+  return markers.length === 1 && markers[0] === "1";
 }
