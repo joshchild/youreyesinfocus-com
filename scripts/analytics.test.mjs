@@ -23,7 +23,8 @@ function visit(path) {
     },
     navigator: {},
     document: {
-      referrer: "https://www.google.com/search?q=private",
+      referrer: "https://www.google.com/",
+      getElementById: (id) => id === "main" ? {} : null,
       querySelector(selector) {
         if (selector === 'link[rel="canonical"]') {
           return { href: new URL(location.pathname, site).href };
@@ -139,10 +140,97 @@ test("Contact and contact lens visits keep their canonical URL without matching 
   }
 });
 
+const sampleClick = "EAIaIQobChMI_Example-AdClick42Vx";
+const campaign = "utm_source=google&utm_medium=cpc&utm_campaign=Scottsdale_Search";
+
+test("campaign visits keep only validated marketing fields before either destination loads", () => {
+  for (const key of ["gclid", "gbraid", "wbraid", "dclid"]) {
+    const query = campaign + "&utm_id=ppc42&utm_term=contact+lenses&utm_content=text-ad" +
+      "&utm_source_platform=google&utm_creative_format=video&utm_marketing_tactic=brand" +
+      "&" + key + "=" + sampleClick + "&gclsrc=aw.ds";
+    const { browser, scripts, install } = visit("/contact/?name=private&" + query +
+      "&email=private%40example.org&phone=4805550101&note=private&gad_source=private#main");
+    const expected = site + "contact/?" + query;
+    browser.document.head.appendChild = (script) => {
+      assert.equal(browser.location.href, expected + "#main");
+      scripts.push(script);
+    };
+    install();
+    install();
+    assert.equal(scripts.length, 1);
+    const [consent, settings, , config] = browser.dataLayer;
+    assert.equal(consent[2].ad_storage, "denied");
+    assert.equal(consent[2].ad_user_data, "denied");
+    assert.equal(consent[2].ad_personalization, "denied");
+    assert.equal(settings[1].page_location, expected);
+    assert.equal(settings[1].ads_data_redaction, false);
+    assert.equal(config[2].page_path, "contact/");
+    assert.equal(config[2].allow_enhanced_conversions, false);
+    assert.doesNotMatch(JSON.stringify(browser.dataLayer), /private|4805550101|#main/);
+  }
+});
+
+test("unsafe values, duplicates, unrecognized fields and fragment IDs never reach the tag", () => {
+  for (const unsafe of [
+    "utm_term=Jane+Doe&utm_content=private%40example.org",
+    "utm_term=contact+lenses+Jane&utm_content=480-555-0101",
+    "utm_campaign=2026-01-01&utm_id=1234567890",
+    "utm_campaign=brand&utm_campaign=private",
+    "utm_medium=private%2540example.org&gad_source=private&gclsrc=aw.ds",
+    "gclid=Jane%40example.org&gbraid=PatientAccountNumber12345",
+    "gclid=JaneSmith_480-555-0101&wbraid=JaneSmithDOB01011990",
+    "gbraid=Jane_Doe_01-16-1985_Scottsdale",
+    "gclid=" + sampleClick + "&gclid=private",
+    "wbraid=12345678901234567890&dclid=phone4805550101",
+    "note=private#gbraid=" + sampleClick,
+    "gclid=" + "A".repeat(260) + "a1",
+  ]) {
+    const { browser, install } = visit("/?utm_source=google&" + unsafe);
+    install();
+    assert.equal(browser.location.href, site + "?utm_source=google", unsafe);
+    assert.equal(browser.dataLayer[1][1].page_location, site + "?utm_source=google");
+    assert.equal(browser.dataLayer[1][1].ads_data_redaction, true);
+  }
+});
+
+test("recognized multiword labels survive normalization and aliases keep canonical attribution", () => {
+  const { browser, install } = visit("/contacts-for-double-vision/?utm_campaign=Scottsdale%20%7C%20Non-Brand&utm_medium=Paid%20Search");
+  const query = browser.document.querySelector;
+  browser.document.querySelector = (selector) => selector === 'link[rel="canonical"]'
+    ? { href: site + "contact-lenses-for-double-vision/" } : query(selector);
+  install();
+  const settings = browser.dataLayer[1][1];
+  const reported = new URL(settings.page_location);
+  assert.equal(reported.pathname, "/contact-lenses-for-double-vision/");
+  assert.equal(reported.searchParams.get("utm_campaign"), "Scottsdale | Non-Brand");
+  assert.equal(reported.searchParams.get("utm_medium"), "Paid Search");
+  assert.equal(browser.location.pathname, "/contacts-for-double-vision/");
+  assert.equal(settings.ads_data_redaction, true);
+});
+
+test("campaign cleanup fails closed and respects opt-outs, form protections and full referrers", () => {
+  for (const setup of [
+    (b) => { b.history.replaceState = () => { throw new Error("unavailable"); }; },
+    (b) => { b.history.replaceState = () => {}; },
+    (b) => { b.navigator.globalPrivacyControl = true; },
+    (b) => { b["ga-disable-" + id] = true; },
+    (b) => { b.document.referrer = "https://outside.example/private/path?name=private"; },
+    (b) => { b.document.querySelector = (s) => s.startsWith("script") ? null : { href: site }; },
+  ]) {
+    const { browser, install, scripts } = visit("/?" + campaign + "&gclid=" + sampleClick + "&name=private");
+    setup(browser);
+    install();
+    assert.equal(scripts.length, 0);
+    assert.equal(browser.dataLayer, undefined);
+  }
+});
+
 test("only marked redirects enable the page view behind appointment_scheduled", () => {
   for (const [query, referrer, submitted] of [
     ["", "", false],
     ["?utm_medium=cpc", "", false],
+    ["?" + campaign + "&gclid=" + sampleClick, "", false],
+    ["?submitted=1&" + campaign + "&gclid=" + sampleClick, "https://forms.monday.com/", true],
     ["?submitted=0", "", false],
     ["?submitted=11", "", false],
     ["?submitted=1&submitted=0", "", false],
@@ -169,6 +257,8 @@ test("only marked redirects enable the page view behind appointment_scheduled", 
     assert.equal(commands[0][2].ad_user_data, "denied");
     assert.equal(commands[1][1].page_location, clean);
     assert.equal(commands[1][1].page_referrer, "");
+    assert.equal(commands[1][1].ads_data_redaction, true);
+    assert.doesNotMatch(JSON.stringify(commands), /utm_|gclid|Example-AdClick/);
     if (submitted) {
       assert.deepEqual(commands[3], ["config", id, {
         send_page_view: true,

@@ -68,15 +68,25 @@ The production site uses one Google tag. [app/layout.tsx](./app/layout.tsx) sele
 
 The shared layout loads `gtag/js` once per page. One configuration call sends the automatic page view for each public page, including Contact, Patient Forms, Referring Physicians and Share Your Story. These pages contain no data entry fields. The [confirmation page](#appointment-requests) loads the same library but activates reporting only for qualifying redirects. Google manages the Ads link and event rules outside this repository.
 
-The tag requires `SITE_ALLOW_INDEXING=true` at build time and the exact origin `https://youreyesinfocus.com` in the browser. It skips previews, missing pages, privacy opt-outs, data entry forms and embedded Monday forms. The site supplies the canonical URL without a query or fragment and at most the referrer's origin. It denies advertising storage, advertising user data and ad personalization, and requests Ads data redaction. This limits ad attribution.
+The tag requires `SITE_ALLOW_INDEXING=true` at build time and the exact origin `https://youreyesinfocus.com` in the browser. It skips previews, missing pages, privacy opt-outs, data entry forms and embedded Monday forms. Linked Ads reads the browser URL and referrer independently. The site skips reporting if the referrer contains more than an origin or if URL cleanup fails.
 
-When Back or Forward restores a cached document, Google's history tracking can send another page view with the raw URL. The site stops GA4 reporting for that restored document if it was a qualifying confirmation or the current URL contains a query or fragment. This prevents duplicate appointment events and avoids sending URL details on restore. The original visit is still measured. The next full page load uses the normal rules and the same Analytics cookies.
+When Back or Forward restores a cached document, Google's history tracking can send another page view with the raw URL. The site stops GA4 reporting for that restored document if it was a qualifying confirmation or the original or current URL contains a query or fragment. The original visit is still measured. The next full page load uses the normal rules and the same Analytics cookies.
 
 Two legacy rules in the published tag create `ads_conversion_Contact_Us_1` and `ads_conversion_Contact_Us_2` on page views when `page_path` starts with `/contact`. That also matches the double-vision service page and its alias. For these URLs, the site supplies a relative `page_path` without the leading slash while keeping the full canonical `page_location` for GA4. Remove that override only after both rules have been retired and ordinary visits no longer trigger either event. These rules alone do not establish which events Google Ads uses for bidding.
 
 After building, run `node --test scripts/analytics.test.mjs` with the same indexing setting as the build. It checks every exported HTML page, including aliases and unlisted pages, without sending traffic to Google. If a new form causes the coverage check to fail, review privacy before enabling tracking there.
 
 Before changing tracking, review automatic detection of contact details and the conversion rules with the account owner. Keep patient details out of Analytics and Ads. After a tracking release, verify the original GA4 stream in Realtime and check Ads diagnostics. Never simulate a submission on the live site.
+
+### Campaign links
+
+Use public campaign labels such as `?utm_source=google&utm_medium=cpc&utm_campaign=scottsdale_search&utm_content=text-ad`. Never put names, contact details, patient identifiers, symptoms, form answers or individual search queries in a campaign link. The initial request reaches Hosting before any browser code runs.
+
+The [landing page filter](./app/components/campaign-attribution.mjs) keeps supported UTM labels and Google click IDs. It removes other query fields, repeated keys and unrecognized fragments from the address before loading the tag. Links to existing sections still work. GA4 receives the canonical page address with the filtered campaign query. The site does not copy these parameters to other pages, booking forms or the confirmation.
+
+- Use the public terms in `campaignWords` for UTM values. Unknown words, numeric-only labels and unrestricted text are dropped. Test new naming conventions with synthetic links in [the analytics tests](./scripts/analytics.test.mjs) before launching campaigns.
+- Let Google auto-tag links. The filter checks the format of `gclid`, `gbraid`, `wbraid` and `dclid` and preserves case. It cannot prove who issued a value. Ads data redaction stays on except for a landing page with a validated click ID.
+- Advertising cookies, advertising user data, enhanced conversions and ad personalization remain disabled. This limits attribution across visits. A landing page request alone does not verify that Ads credited a particular conversion.
 
 ## Verify the static export
 

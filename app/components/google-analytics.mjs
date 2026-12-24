@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { consumeSubmission } from "../thank-you/lead-event.mjs";
+import { cleanLandingUrl } from "./campaign-attribution.mjs";
 
 const confirmationPath = "/thank-you/";
 
@@ -24,10 +25,15 @@ export function installAnalytics(browser, siteUrl, measurementId) {
     'form:not([method="dialog"]), input, textarea, [contenteditable="true"], iframe[src*="forms.monday.com/"]',
   )) return;
 
-  // Keep form fields, query strings and referrer paths out of page reports.
+  // Linked Ads can read document.referrer independently of page_referrer.
   const referrer = /^https?:\/\//.test(document.referrer)
     ? new URL(document.referrer).origin
     : "";
+  const safeReferrer = !document.referrer || document.referrer === referrer + "/";
+  if (!confirmation && !safeReferrer) return;
+  const hadDetails = Boolean(location.search || location.hash);
+  const campaign = confirmation ? { search: "", hasClick: false } : cleanLandingUrl(browser);
+  if (!campaign) return;
   browser.dataLayer ??= [];
   browser.gtag = function gtag() {
     browser.dataLayer.push(arguments);
@@ -40,8 +46,8 @@ export function installAnalytics(browser, siteUrl, measurementId) {
   });
   // Set page details before the tag initializes its automatic page view.
   browser.gtag("set", {
-    ads_data_redaction: true,
-    page_location: page.origin + page.pathname,
+    ads_data_redaction: !campaign.hasClick,
+    page_location: page.origin + page.pathname + campaign.search,
     page_referrer: confirmation ? "" : referrer,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
@@ -51,13 +57,12 @@ export function installAnalytics(browser, siteUrl, measurementId) {
   // GA4 derives appointment_scheduled from this page view. Even a config with
   // send_page_view:false can start linked Ads and include document.referrer.
   // Load the library on plain visits, but only activate it for a clean redirect.
-  const safeReferrer = !document.referrer || document.referrer === referrer + "/";
   if (!confirmation || (submitted && safeReferrer)) {
     // On Back/Forward, Google can replay a view with the raw URL. Suppress
     // reporting in that restored document if it could repeat an appointment
     // or expose query/fragment data. A new document gets its own window.
     browser.addEventListener("pageshow", (event) => {
-      if (event.persisted && (confirmation || location.search || location.hash)) {
+      if (event.persisted && (confirmation || hadDetails || location.search || location.hash)) {
         browser[`ga-disable-${measurementId}`] = true;
       }
     }, { capture: true });
