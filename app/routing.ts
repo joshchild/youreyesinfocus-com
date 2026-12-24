@@ -6,6 +6,8 @@ const siteHost = new URL(siteUrl).hostname;
 const localPaths = new Set([
   ...Object.values(source).flat(),
   ...Object.keys(legacyAliases),
+  // New practice pages are outside the original migration inventory.
+  "/keratoconus/",
 ]);
 
 export function routePath(segments: string[]) {

@@ -3,6 +3,7 @@ import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { parseHTML } from "linkedom";
 
 const readData = (filename) =>
   readFile(new URL(`../data/${filename}.json`, import.meta.url), "utf8").then(
@@ -166,6 +167,49 @@ test("the JSON corpus preserves source routes and references available local med
       return access(resolve(root, "out", `.${decodeURIComponent(path)}`));
     }),
   );
+});
+
+test("Scottsdale lens pages have local next steps and consistent search metadata", async () => {
+  const sitemap = locationUrls(await readFile(resolve(root, "out/page-sitemap.xml"), "utf8"));
+  const { booking } = await readData("homepage");
+  const paths = {
+    "/keratoconus/": ["/scleral-contact-lenses/", "/consultation/", "/out-of-town-patients/"],
+    "/scleral-contact-lenses/": ["/keratoconus/", "/consultation/"],
+    "/consultation/": ["/financing-payment-options/#insurance", "/post/prepare-first-contact-lens-consultation/"],
+  };
+  for (const [path, destinations] of Object.entries(paths)) {
+    const { document } = parseHTML(await exportedPage(path));
+    const page = pages.find((entry) => entry.path === path);
+    const article = document.querySelector("main article");
+    assert.equal(article.querySelectorAll("h1").length, 1, path);
+    assert.equal(article.querySelector("h1").textContent, page.title);
+    assert.equal(document.title, page.seoTitle);
+    assert.equal(document.querySelector('meta[name="description"]').content, page.description);
+    assert.equal(document.querySelector('link[rel="canonical"]').href, origin + path);
+    assert.equal(sitemap.filter((url) => url === origin + path).length, 1);
+    const schema = JSON.parse(document.querySelector('main script[type="application/ld+json"]').textContent);
+    assert.equal(schema.url, origin + path);
+    assert.equal(schema.publisher["@id"], origin + "/#practice");
+    for (const dest of destinations) {
+      assert.ok(article.querySelector(`a[href="${dest}"]`), `${path} to ${dest}`);
+    }
+    const button = article.querySelector('a[target="_blank"][href^="https://wkf.ms/"], a[target="_blank"][href^="https://forms.monday.com/"]');
+    assert.ok(button, path);
+    if (path !== "/scleral-contact-lenses/") assert.equal(button.href, booking.link.href);
+  }
+});
+
+test("article links to keratoconus stay local, including in previews", async () => {
+  const linked = posts.filter((post) => post.bodyHtml.includes('href="/keratoconus/"'));
+  assert.ok(linked.length >= 8);
+  for (const post of posts) {
+    assert.doesNotMatch(post.bodyHtml, /href="https?:\/\/(?:www\.)?youreyesinfocus\.com\/keratoconus\/?"/, post.path);
+  }
+  for (const post of linked) {
+    const { document } = parseHTML(await exportedPage(post.path));
+    const links = document.querySelectorAll('article a[href="/keratoconus/"]');
+    assert.equal(links.length, post.bodyHtml.match(/href="\/keratoconus\/"/g).length, post.path);
+  }
 });
 
 test("the visitor guide exports all destinations, local photos and credits before filtering", async () => {

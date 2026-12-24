@@ -93,8 +93,27 @@ export default async function LocalRoute({ params }: RouteProps) {
   const content = getContent(routePath((await params).path));
   if (!content) notFound();
 
+  const page = content.kind === "page" ? content.page : null;
+  const pageSchema = page?.schemaType && {
+    "@context": "https://schema.org",
+    "@type": page.schemaType,
+    "@id": `${page.canonical}#page`,
+    url: page.canonical,
+    name: page.title,
+    description: page.description,
+    publisher: { "@id": `${siteUrl}#practice`, "@type": "MedicalClinic", name: "In Focus" },
+  };
+
   return (
     <main id="main" tabIndex={-1}>
+      {pageSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(pageSchema).replaceAll("<", "\\u003c"),
+          }}
+        />
+      )}
       <ContentView content={content} />
       <Booking />
     </main>

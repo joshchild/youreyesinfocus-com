@@ -9,6 +9,7 @@ import {
 import { localHref } from "../routing";
 import { siteUrl } from "../site";
 import FinancingView from "./financing-view";
+import KeratoconusView from "./keratoconus-view";
 import PhotoFrame from "./photo-frame";
 import RichContent from "./rich-content";
 import ServicesView from "./services-view";
@@ -381,6 +382,9 @@ export default function ContentView({ content }: { content: Content }) {
     case "post":
       return <ArticleView post={content.post} />;
     case "page":
+      if (content.page.path === "/keratoconus/") {
+        return <KeratoconusView page={content.page} />;
+      }
       if (content.page.path === "/financing-payment-options/") {
         return <FinancingView page={content.page} />;
       }

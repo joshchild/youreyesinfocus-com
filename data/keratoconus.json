@@ -1,0 +1,56 @@
+{
+  "optionsHeading": "Which lenses can we compare?",
+  "options": [
+    {
+      "name": "Scleral lenses",
+      "href": "/scleral-contact-lenses/",
+      "icon": "lens",
+      "description": "These lenses rest on the white of your eye and arch over the cornea. A layer of fluid fills the space underneath."
+    },
+    {
+      "name": "Rigid gas permeable lenses",
+      "href": "/rigid-gas-permeable-lenses/",
+      "icon": "eye",
+      "description": "A smaller, firm lens sits on a layer of tears over the cornea. Its smooth surface can help sharpen your vision."
+    },
+    {
+      "name": "Hybrid lenses",
+      "href": "/hybrid-contact-lenses/",
+      "icon": "multifocal",
+      "description": "A firm center helps focus your vision, while a soft outer ring can make the lens more comfortable to wear."
+    },
+    {
+      "name": "Custom soft lenses",
+      "href": "/custom-soft-contact-lenses/",
+      "icon": "soft-lens",
+      "description": "A soft lens made to your measurements may be an option if the changes to your cornea are mild."
+    }
+  ],
+  "progression": {
+    "question": "Can contact lenses slow down keratoconus?",
+    "answer": "No. Contact lenses can help you see more clearly. Ask your eye doctor how to monitor changes in your cornea and when to see a cornea specialist.",
+    "label": "Read about keratoconus on MedlinePlus",
+    "href": "https://medlineplus.gov/ency/article/001013.htm"
+  },
+  "visitHeading": "Your first visit in Scottsdale",
+  "questions": [
+    {
+      "question": "What should I bring?",
+      "answer": "Bring your glasses prescription, recent eye records and any contact lenses you’ve tried. It helps to know what worked for you and what felt uncomfortable.",
+      "href": "/post/prepare-first-contact-lens-consultation/",
+      "label": "First visit checklist"
+    },
+    {
+      "question": "What happens during the consultation?",
+      "answer": "We’ll ask about your vision goals, check your prescription and scan the surface of your eyes. After trying sample lenses, you can discuss the fit and next steps with your doctor.",
+      "href": "/consultation/",
+      "label": "What to expect at your consultation"
+    },
+    {
+      "question": "How many trips will I need?",
+      "answer": "If you order lenses, you’ll return to try them on and check the fit. Follow-up visits depend on the adjustments you need. Call us before making travel plans so we can help you plan your visits.",
+      "href": "/out-of-town-patients/",
+      "label": "Scottsdale travel guide"
+    }
+  ]
+}

@@ -44,6 +44,7 @@ export interface PageRecord {
   seoTitle: string;
   description: string;
   type: "page" | "portfolio";
+  schemaType?: "MedicalWebPage" | "WebPage";
   image: ContentImage | null;
   bodyHtml: string;
   eyebrow?: string;
