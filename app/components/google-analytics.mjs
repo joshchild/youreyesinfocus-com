@@ -53,6 +53,15 @@ export function installAnalytics(browser, siteUrl, measurementId) {
   // Load the library on plain visits, but only activate it for a clean redirect.
   const safeReferrer = !document.referrer || document.referrer === referrer + "/";
   if (!confirmation || (submitted && safeReferrer)) {
+    // On Back/Forward, Google can replay a view with the raw URL. Suppress
+    // reporting in that restored document if it could repeat an appointment
+    // or expose query/fragment data. A new document gets its own window.
+    browser.addEventListener("pageshow", (event) => {
+      if (event.persisted && (confirmation || location.search || location.hash)) {
+        browser[`ga-disable-${measurementId}`] = true;
+      }
+    }, { capture: true });
+
     // Two legacy Contact Us events match page_path starting with "/contact".
     // Use a relative path for that field until both rules are retired. GA4
     // still reports the full canonical URL from page_location above.

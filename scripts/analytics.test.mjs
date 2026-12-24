@@ -9,9 +9,11 @@ const id = "G-L0GGETZXJT";
 
 function visit(path) {
   const scripts = [];
+  const events = new EventTarget();
   const location = new URL(path, site);
   const browser = {
     location,
+    addEventListener: events.addEventListener.bind(events),
     history: {
       state: { page: 1 },
       replaceState(state, title, path) {
@@ -33,7 +35,10 @@ function visit(path) {
       head: { appendChild: (script) => scripts.push(script) },
     },
   };
-  return { browser, scripts, install: () => installAnalytics(browser, site, id) };
+  function show(persisted) {
+    events.dispatchEvent(Object.assign(new Event("pageshow"), { persisted }));
+  }
+  return { browser, scripts, show, install: () => installAnalytics(browser, site, id) };
 }
 
 test("every exported page supports one original tag, including aliases and unlisted pages", async (t) => {
@@ -176,6 +181,46 @@ test("only marked redirects enable the page view behind appointment_scheduled", 
     refresh.install();
     assert.equal(refresh.browser.dataLayer.some(([name]) => name === "config"), false);
   }
+});
+
+test("a cached return cannot replay an appointment or expose the raw URL", () => {
+  const disabled = "ga-disable-" + id;
+  for (const [path, suppress] of [
+    ["/thank-you/?submitted=1", true],
+    ["/contact/?extra=private", true],
+    ["/blog/#details", true],
+    ["/contact/", false],
+    ["/", false],
+  ]) {
+    const { browser, install, show, scripts } = visit(path);
+    browser.document.referrer = "";
+    // Model the tag registering its own restore listener as soon as it loads.
+    const states = [];
+    browser.document.head.appendChild = (script) => {
+      scripts.push(script);
+      browser.addEventListener("pageshow", () => states.push(Boolean(browser[disabled])));
+    };
+    install();
+    show(false);
+    show(true);
+    show(true);
+    assert.deepEqual(states, [false, suppress, suppress], path);
+    assert.equal(scripts.length, 1);
+    assert.equal(browser.dataLayer.filter(([name]) => name === "config").length, 1);
+  }
+  const fresh = visit("/thank-you/?submitted=1");
+  fresh.browser.document.referrer = "";
+  fresh.install();
+  assert.equal(fresh.browser[disabled], undefined);
+  assert.equal(fresh.browser.dataLayer.filter(([name]) => name === "config").length, 1);
+});
+
+test("a fragment added after initial load is protected on restore", () => {
+  const { browser, install, show } = visit("/contact/");
+  install();
+  browser.location.hash = "#details";
+  show(true);
+  assert.equal(browser["ga-disable-" + id], true);
 });
 
 test("confirmation tracking fails closed and respects privacy and preview settings", () => {
