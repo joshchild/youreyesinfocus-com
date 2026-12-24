@@ -4,17 +4,6 @@ import { useEffect } from "react";
 import { consumeSubmission } from "../thank-you/lead-event.mjs";
 
 const confirmationPath = "/thank-you/";
-const excluded = new Set([
-  "/patient-forms/",
-  "/referring-physicians/",
-  "/share-your-story/",
-]);
-
-function skipTracking(path) {
-  // Both original Contact Us rules match page views starting with /contact,
-  // including the double-vision service page. Keep them out until corrected.
-  return excluded.has(path) || path.startsWith("/contact");
-}
 
 export function installAnalytics(browser, siteUrl, measurementId) {
   const { document, location } = browser;
@@ -29,9 +18,11 @@ export function installAnalytics(browser, siteUrl, measurementId) {
   if (!canonical) return;
   const page = new URL(canonical);
   if (confirmation !== (page.pathname === confirmationPath)) return;
-  if (page.origin !== location.origin || skipTracking(page.pathname) || skipTracking(location.pathname)) return;
+  if (page.origin !== location.origin) return;
   if (document.querySelector('script[src*="googletagmanager.com/"]')) return;
-  if (document.querySelector('form:not([method="dialog"]), input, textarea, [contenteditable="true"]')) return;
+  if (document.querySelector(
+    'form:not([method="dialog"]), input, textarea, [contenteditable="true"], iframe[src*="forms.monday.com/"]',
+  )) return;
 
   // Keep form fields, query strings and referrer paths out of page reports.
   const referrer = /^https?:\/\//.test(document.referrer)
@@ -61,18 +52,22 @@ export function installAnalytics(browser, siteUrl, measurementId) {
   // send_page_view:false can start linked Ads and include document.referrer.
   // Load the library on plain visits, but only activate it for a clean redirect.
   const safeReferrer = !document.referrer || document.referrer === referrer + "/";
-  if (submitted && safeReferrer) {
+  if (!confirmation || (submitted && safeReferrer)) {
+    // Two legacy Contact Us events match page_path starting with "/contact".
+    // Use a relative path for that field until both rules are retired. GA4
+    // still reports the full canonical URL from page_location above.
+    const contactPath = page.pathname.startsWith("/contact") || location.pathname.startsWith("/contact");
     browser.gtag("config", measurementId, {
       send_page_view: true,
       allow_enhanced_conversions: false,
+      ...(contactPath ? { page_path: page.pathname.slice(1) } : {}),
     });
   }
 
   const script = document.createElement("script");
   script.async = true;
   script.referrerPolicy = "no-referrer";
-  const loader = confirmation ? "gtag/js" : "gtm.js";
-  script.src = `https://www.googletagmanager.com/${loader}?id=${measurementId}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
   document.head.appendChild(script);
 }
 

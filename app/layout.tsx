@@ -14,6 +14,8 @@ const measurementId = "G-L0GGETZXJT";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // Linked Ads can read document.referrer independently of GA4's page_referrer.
+  referrer: "strict-origin",
   robots: { index: allowIndexing, follow: allowIndexing },
   icons: {
     icon: [

@@ -20,6 +20,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/sanitize-html": "^2.16.2",
+    "linkedom": "^0.18.15",
     "typescript": "^5.9.3"
   },
   "engines": {

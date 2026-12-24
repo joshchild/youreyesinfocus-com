@@ -62,6 +62,6 @@ firebase deploy --only hosting:website --project youreyesinfocus-com \
 
 For `/thank-you/`, see the [appointment request instructions](./README.md#appointment-requests). Test the marked redirect locally. Use the clean URL for live review to avoid triggering a lead.
 
-Use the [existing Google tag and its linked Ads destination](./README.md#google-analytics-and-google-ads). Preserve the tracking exclusions. Keep patient data out of URLs, Analytics and Ads.
+Use the [shared Google tag and its linked Ads destination](./README.md#google-analytics-and-google-ads) for all public pages. Preserve privacy opt-outs, data entry and preview exclusions, and the safeguards against counting ordinary visits as leads. Keep patient data out of URLs, Analytics and Ads. The analytics tests check every exported page after the build.
 
 Get separate explicit authorization before changing DNS, connecting a custom domain, or changing external form or analytics account settings. Keep passwords, tokens, and service-account keys out of source files, commits, build output, and logs.

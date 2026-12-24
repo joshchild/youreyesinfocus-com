@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
+import { parseHTML } from "linkedom";
 import { installAnalytics } from "../app/components/google-analytics.mjs";
 
 const site = "https://youreyesinfocus.com/";
@@ -35,25 +36,58 @@ function visit(path) {
   return { browser, scripts, install: () => installAnalytics(browser, site, id) };
 }
 
-test("only the original Google tag is configured in the production export", async () => {
-  for (const file of ["index.html", "blog/index.html", "our-office/index.html", "thank-you/index.html"]) {
-    const html = await readFile(new URL(`../out/${file}`, import.meta.url), "utf8");
+test("every exported page supports one original tag, including aliases and unlisted pages", async (t) => {
+  const out = new URL("../out/", import.meta.url);
+  const files = await readdir(out, { recursive: true });
+  const production = process.env.SITE_ALLOW_INDEXING === "true";
+  const errors = new Set(["404.html", "404/index.html", "_not-found/index.html"]);
+  const covered = new Set();
+  for (const file of files.filter((name) => name.endsWith(".html"))) {
+    const html = await readFile(new URL(file, out), "utf8");
+    const { document } = parseHTML(html);
+    const path = "/" + file.replace(/index\.html$/, "");
+    const { browser, install } = visit(path);
+    // Exercise production eligibility against the actual markup without
+    // executing third-party scripts or submitting any measurements.
+    browser.document = document;
+    install();
+    install();
+    const tags = document.querySelectorAll('script[src*="googletagmanager.com/"]');
+    if (errors.has(file)) {
+      assert.equal(tags.length, 0, path);
+      continue;
+    }
     const ids = html.match(/\b(?:G-[A-Z0-9]{10}|AW-\d+|GTM-[A-Z0-9]+)\b/g) ?? [];
-    assert.deepEqual(ids, process.env.SITE_ALLOW_INDEXING === "true" ? [id] : []);
+    assert.deepEqual(ids, production ? [id] : [], path);
+    assert.equal(tags.length, 1, path);
+    assert.equal(tags[0].src, "https://www.googletagmanager.com/gtag/js?id=" + id, path);
+    const confirmation = path === "/thank-you/";
+    assert.equal(document.querySelector('meta[name="referrer"]')?.content,
+      confirmation ? "no-referrer" : "strict-origin", path);
+    const configs = browser.dataLayer.filter(([name]) => name === "config");
+    assert.equal(configs.length, confirmation ? 0 : 1, path);
+    const canonical = document.querySelector('link[rel="canonical"]').href;
+    assert.equal(browser.dataLayer.find(([name]) => name === "set")[1].page_location, canonical, path);
+    covered.add(path);
   }
+  for (const path of ["/", "/contact/", "/thank-you/", "/blog/"]) assert.ok(covered.has(path), path);
+  t.diagnostic(`Checked ${covered.size} site URLs including the conditional confirmation page`);
 });
 
 test("public documents initialize one Google tag without manual page views", () => {
-  for (const path of ["/", "/our-office/", "/blog/", "/post/contact-lens-case-hygiene/"]) {
+  for (const path of [
+    "/", "/our-office/", "/blog/", "/post/contact-lens-case-hygiene/",
+    "/patient-forms/", "/referring-physicians/", "/share-your-story/",
+  ]) {
     const { browser, scripts, install } = visit(path + "?extra=private#details");
     const existing = { event: "existing" };
     browser.dataLayer = [existing];
     install();
     install();
     assert.equal(scripts.length, 1);
-    assert.equal(scripts[0].src, "https://www.googletagmanager.com/gtm.js?id=" + id);
+    assert.equal(scripts[0].src, "https://www.googletagmanager.com/gtag/js?id=" + id);
     assert.equal(scripts[0].referrerPolicy, "no-referrer");
-    assert.equal(browser.dataLayer.length, 4);
+    assert.equal(browser.dataLayer.length, 5);
     assert.equal(browser.dataLayer[0], existing);
     assert.deepEqual([...browser.dataLayer[1]], ["consent", "default", {
       ad_storage: "denied",
@@ -68,6 +102,35 @@ test("public documents initialize one Google tag without manual page views", () 
       allow_ad_personalization_signals: false,
     }]);
     assert.equal(browser.dataLayer[3][0], "js");
+    assert.deepEqual([...browser.dataLayer[4]], ["config", id, {
+      send_page_view: true,
+      allow_enhanced_conversions: false,
+    }]);
+  }
+});
+
+test("Contact and contact lens visits keep their canonical URL without matching the two legacy lead rules", () => {
+  for (const [path, canonical] of [
+    ["/contact/", "contact/"],
+    ["/contact-lenses-for-double-vision/", "contact-lenses-for-double-vision/"],
+    ["/contacts-for-double-vision/", "contact-lenses-for-double-vision/"],
+  ]) {
+    const { browser, scripts, install } = visit(path + "?extra=private#details");
+    const query = browser.document.querySelector;
+    browser.document.querySelector = (selector) =>
+      selector === 'link[rel="canonical"]' ? { href: site + canonical } : query(selector);
+    install();
+    install();
+    assert.equal(scripts.length, 1);
+    const commands = browser.dataLayer.map((item) => [...item]);
+    assert.deepEqual(commands.map(([name]) => name), ["consent", "set", "js", "config"]);
+    assert.equal(commands[1][1].page_location, site + canonical);
+    assert.deepEqual(commands[3], ["config", id, {
+      send_page_view: true,
+      allow_enhanced_conversions: false,
+      page_path: canonical,
+    }]);
+    assert.doesNotMatch(JSON.stringify(commands), /private|details|ads_conversion|appointment_scheduled/);
   }
 });
 
@@ -139,17 +202,11 @@ test("confirmation tracking fails closed and respects privacy and preview settin
   }
 });
 
-test("skip previews, patient pages and paths matching both Contact Us conversion rules", () => {
+test("skip localhost and Firebase preview domains", () => {
   for (const url of [
     "http://127.0.0.1:3000/",
     "https://youreyesinfocus-com.web.app/",
     "https://youreyesinfocus-com--preview.web.app/",
-    "/contact/",
-    "/contacts-for-double-vision/",
-    "/contact-lenses-for-double-vision/",
-    "/patient-forms/",
-    "/referring-physicians/",
-    "/share-your-story/",
   ]) {
     const { browser, scripts, install } = visit(url);
     install();
@@ -167,10 +224,22 @@ test("skip data entry pages, protected aliases and existing Google tag scripts",
     const { browser, scripts, install } = visit("/our-office/");
     const query = browser.document.querySelector;
     browser.document.querySelector = (selector) =>
-      block(selector) ? { href: site + "contact/" } : query(selector);
+      block(selector) ? { href: site + "thank-you/" } : query(selector);
     install();
     assert.equal(scripts.length, 0);
     assert.equal(browser.dataLayer, undefined);
+  }
+});
+
+test("adding a form to an informational page disables tracking", () => {
+  for (const field of ['<input>', '<textarea></textarea>', '<form></form>',
+    '<iframe src="https://forms.monday.com/forms/test"></iframe>']) {
+    const { browser, install } = visit("/contact/");
+    const { document } = parseHTML(`<html><head><link rel="canonical" href="${site}contact/"></head><body>${field}</body></html>`);
+    browser.document = document;
+    install();
+    assert.equal(browser.dataLayer, undefined, field);
+    assert.equal(document.querySelector("script"), null, field);
   }
 });
 
