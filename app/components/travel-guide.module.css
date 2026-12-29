@@ -222,7 +222,6 @@
 }
 .visit a:global(.action) {
   width: fit-content;
-  border-radius: 2rem;
 }
 .advice {
   max-width: 60ch;

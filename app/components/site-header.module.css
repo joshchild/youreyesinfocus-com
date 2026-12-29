@@ -62,8 +62,7 @@
 }
 
 .navTrigger,
-.mobileToggle,
-.booking {
+.mobileToggle {
   border: 0;
   font: inherit;
   cursor: pointer;
@@ -253,24 +252,7 @@
 }
 
 .booking {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-block-size: 2.75rem;
-  padding: 0.625rem clamp(0.8rem, 1.4vw, 1.25rem);
-  border-radius: 100vw;
-  color: #fff;
-  background: var(--ink, #093332);
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none;
   white-space: nowrap;
-}
-
-.booking:hover {
-  background: #19524d;
 }
 
 .mobileToggle {

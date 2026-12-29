@@ -1,0 +1,25 @@
+{
+  "title": "What are Scleral Contact Lenses?",
+  "description": "Scleral lenses are not your typical contact lenses. They are larger, covering the entire corneal surface and resting on the white part of the eye, the sclera. This design creates a tear-filled vault over the cornea, making them ideal for a wide range of vision impairments and relieving those with sensitive or irregularly shaped corneas.",
+  "href": "https://forms.monday.com/forms/b64f73076b7df7d7221c2fbc0c1ea9f8?r=use1",
+  "label": "Request a Consultation",
+  "hint": "Select a point to explore the lens",
+  "facts": [
+    {
+      "title": "Where it rests",
+      "text": "The edge rests on the tissue that covers the sclera, the white part of your eye."
+    },
+    {
+      "title": "A layer of fluid",
+      "text": "A thin layer of saline between the lens and your cornea helps keep your eye moist."
+    },
+    {
+      "title": "A wider fit",
+      "text": "The lens extends beyond the colored part of your eye so it can arch over the entire cornea."
+    },
+    {
+      "title": "A smooth surface",
+      "text": "The smooth front of the lens helps focus light even when the cornea underneath is uneven."
+    }
+  ]
+}

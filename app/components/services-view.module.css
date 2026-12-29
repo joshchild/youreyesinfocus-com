@@ -56,7 +56,6 @@
   margin: 0;
 }
 
-.services :global(.action),
 .heroActions :global(.migrated-step) {
   border-radius: 3rem;
 }

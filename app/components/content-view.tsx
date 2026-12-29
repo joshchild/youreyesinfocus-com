@@ -12,6 +12,7 @@ import FinancingView from "./financing-view";
 import KeratoconusView from "./keratoconus-view";
 import PhotoFrame from "./photo-frame";
 import RichContent from "./rich-content";
+import ScleralLens from "./scleral-lens";
 import ServicesView from "./services-view";
 import TestimonialGrid from "./testimonial-grid";
 import TravelGuide from "./travel-guide";
@@ -123,6 +124,7 @@ function PageView({ page }: { page: PageRecord }) {
       )}
       {page.bodyHtml && (
         <div className="shell interior-body" id="page-content">
+          {page.path === "/scleral-contact-lenses/" && <ScleralLens />}
           {page.path === "/testimonials/" ? (
             <TestimonialGrid html={page.bodyHtml} canonical={page.canonical} />
           ) : (

@@ -297,7 +297,24 @@ test("the remaining interior cascades retain both layers in the static export", 
     assert.equal([...rendered.matchAll(cascades)].length, expected, path);
     count += expected;
   }
-  assert.equal(count, 21);
+  assert.equal(count, 20);
+});
+
+test("the scleral lens diagram replaces the old comparison graphic and exposes four facts", async () => {
+  const html = await exportedPage("/scleral-contact-lenses/");
+  const { document } = parseHTML(html);
+  const lens = await readData("scleral-lens");
+  assert.doesNotMatch(html, /yeifartboard-90-b5665a78fe/);
+  const section = document.getElementById("lens-title").closest("section");
+  assert.equal(section.querySelector("a").getAttribute("href"), lens.href);
+  assert.equal(section.querySelector("img").getAttribute("src"), "/images/scleral-lens.webp");
+  const buttons = section.querySelectorAll("button[aria-controls]");
+  assert.equal(buttons.length, 4);
+  buttons.forEach((button, index) => {
+    assert.equal(button.getAttribute("aria-label"), lens.facts[index].title);
+    const fact = document.getElementById(button.getAttribute("aria-controls"));
+    assert.ok(fact.textContent.includes(lens.facts[index].text));
+  });
 });
 
 test("each doctor profile renders its portrait once and links to the full biography", async () => {

@@ -105,7 +105,6 @@
 .profile-link {
   margin-block-start: 1rem;
   gap: 0.65rem;
-  border-radius: 999px;
 }
 
 .profile-biography {
@@ -832,7 +831,6 @@
 .rich-content .migrated-gallery figure {
   margin: 0;
 }
-.rich-content .migrated-cta,
 .rich-content .migrated-step {
   display: inline-flex;
   align-items: center;
@@ -844,15 +842,6 @@
   font-weight: 690;
   line-height: 1.3;
   text-decoration: none;
-}
-.rich-content .migrated-cta {
-  color: #fff;
-  background: var(--ink);
-}
-.rich-content .migrated-cta:hover {
-  background: #154b46;
-}
-.rich-content .migrated-step {
   border: 1px solid #aebeb0;
 }
 .rich-content .migrated-step:hover {

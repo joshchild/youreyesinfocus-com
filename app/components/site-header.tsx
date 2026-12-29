@@ -324,7 +324,7 @@ export default function SiteHeader({ navigation }: { navigation: Navigation }) {
           </ul>
           {currentPath !== "/thank-you" && (
             <a
-              className={styles.booking}
+              className={`action action-dark ${styles.booking}`}
               href={localHref(navigation.booking.href)}
               target="_blank"
               rel="noopener"

@@ -1,0 +1,157 @@
+.intro {
+  --gap: clamp(1.1rem, 2.55vw, 2.15rem);
+  padding-bottom: var(--gap);
+  margin-bottom: var(--gap);
+  border-bottom: 1px solid var(--line);
+}
+
+.diagram {
+  --lens-scale: .84;
+  position: relative;
+  background: #def2ed;
+  border-radius: 1rem 22% 1rem 22%;
+  container-type: inline-size;
+}
+
+.intro .diagram img {
+  transform: scale(var(--lens-scale));
+  mask-image: linear-gradient(to right, transparent, black 3% 97%, transparent),
+              linear-gradient(transparent, black 7% 93%, transparent);
+  mask-composite: intersect;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.hint {
+  position: absolute;
+  bottom: 8%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(.8rem, 3.2cqw, 1rem);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.point:nth-of-type(1) { --x: 12%; --y: 51%; }
+.point:nth-of-type(2) { --x: 42%; --y: 33%; }
+.point:nth-of-type(3) { --x: 86%; --y: 14%; }
+.point:nth-of-type(4) { --x: 62%; --y: 58%; }
+
+.point {
+  position: absolute;
+  /* Scale image coordinates around the center without shrinking the buttons. */
+  left: calc(50% + (var(--x) - 50%) * var(--lens-scale));
+  top: calc(50% + (var(--y) - 50%) * var(--lens-scale));
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+}
+
+.point button {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  padding: 0;
+}
+
+.point button::before, .point button::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.point button::before {
+  width: clamp(24px, 6.2cqw, 34px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid white;
+  box-shadow: 0 0 0 5px #ffffff66, 0 3px 10px #103a4840;
+  transition: transform .16s ease;
+}
+
+.point button::after {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  background: white;
+  clip-path: polygon(0 42%,42% 42%,42% 0,58% 0,58% 42%,100% 42%,100% 58%,58% 58%,58% 100%,42% 100%,42% 58%,0 58%);
+}
+
+.point button:is(:hover,:focus-visible,[aria-expanded=true])::before {
+  transform: scale(1.12);
+  background: #176347;
+}
+
+.point button[aria-expanded=true]::after {
+  transform: rotate(45deg);
+}
+
+.fact {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: min(16rem, 86cqw);
+  transform: translateX(calc(-1 * var(--x)));
+  padding: .9rem 1rem;
+  background: var(--ink);
+  color: white;
+  border-radius: .85rem;
+  box-shadow: 0 8px 24px #123e3930;
+  font-size: .94rem;
+  line-height: 1.4;
+}
+
+.fact strong {
+  display: block;
+  margin-bottom: .2rem;
+  color: #f4c7df;
+  font-size: 1rem;
+}
+
+.fact::after {
+  content: "";
+  position: absolute;
+  left: var(--x);
+  top: 100%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: var(--ink);
+}
+
+@container (max-width: 20rem) {
+  .fact {
+    padding: .6rem .75rem;
+    font-size: .875rem;
+    line-height: 1.32;
+  }
+}
+
+.point:is(:nth-of-type(2), :nth-of-type(3)) .fact {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+.point:is(:nth-of-type(2), :nth-of-type(3)) .fact::after {
+  top: auto;
+  bottom: 100%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+@media (max-width: 679px) {
+  .diagram {
+    order: 1;
+    width: min(100%, 28rem);
+    margin: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point button::before { transition: none; }
+}

@@ -84,7 +84,7 @@ export default function HomePage() {
               <p>{hero.intro}</p>
               <div className="home-actions">
                 <a
-                  className="home-button"
+                  className="action action-dark"
                   href={navigation.booking.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -184,7 +184,7 @@ export default function HomePage() {
             <h2 id="booking-title">{booking.title}</h2>
             <div className="home-actions">
               <a
-                className="home-button"
+                className="action action-lilac"
                 href={booking.link.href}
                 target="_blank"
                 rel="noopener noreferrer"
