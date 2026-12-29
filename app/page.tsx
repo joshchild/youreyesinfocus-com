@@ -109,10 +109,30 @@ export default function HomePage() {
           </div>
           <nav className="home-shortcuts" aria-label="Patient resources">
             <span>Patient resources</span>
-            <a href={visit.href}>What to expect</a>
-            <a href="/out-of-town-patients/">Out-of-town patients</a>
-            <a href="/patient-stories/">Patient stories</a>
-            <a href={localHref(hero.links[1].href)}>{hero.links[1].label}</a>
+            <a href={visit.href}>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4" />
+              </svg>
+              What to expect
+            </a>
+            <a href="/out-of-town-patients/">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+              </svg>
+              Out-of-town patients
+            </a>
+            <a href="/patient-stories/">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5a9 9 0 1 1 16.6-4.5ZM8 10h8m-8 4h5" />
+              </svg>
+              Patient stories
+            </a>
+            <a href={localHref(hero.links[1].href)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 7h14l1.5 12a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2L5 7Zm4 2V6a3 3 0 0 1 6 0v3" />
+              </svg>
+              {hero.links[1].label}
+            </a>
           </nav>
         </section>
 
