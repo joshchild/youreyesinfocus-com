@@ -8,16 +8,23 @@
 .diagram {
   --lens-scale: .84;
   position: relative;
-  background: #def2ed;
+  background: var(--peach);
   border-radius: 1rem 22% 1rem 22%;
   container-type: inline-size;
 }
 
+.diagram::before {
+  content: "";
+  position: absolute;
+  inset: 64% 12% 16%;
+  background: radial-gradient(ellipse, #78463430, transparent 70%);
+  pointer-events: none;
+}
+
 .intro .diagram img {
   transform: scale(var(--lens-scale));
-  mask-image: linear-gradient(to right, transparent, black 3% 97%, transparent),
-              linear-gradient(transparent, black 7% 93%, transparent);
-  mask-composite: intersect;
+  filter: hue-rotate(40deg);
+  mask: url("/images/scleral-lens-mask.svg") center / contain no-repeat;
   display: block;
   width: 100%;
   pointer-events: none;
