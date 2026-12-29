@@ -1,0 +1,292 @@
+{
+  "staff": [
+    {
+      "name": "Steve S.",
+      "quote": "I am SO happy to express the feeling of gratitude and a HUGE THANK YOU to Dr. Morrison and staff. If you have ANY vision issues, let alone double vision, you only need to make 1 call – In Focus."
+    },
+    {
+      "name": "Frank Manson.",
+      "quote": "This is a top-tier medical office, and I encourage you to meet with the staff and doctors who just might be able to restore your sight like they have with mine."
+    },
+    {
+      "name": "Camille H.",
+      "quote": "What I mostly loved about this place was how personable and caring the doctor and staff was."
+    },
+    {
+      "name": "Ryann F",
+      "quote": "I feel like myself again. Dr. Morrison and the entire team at In Focus made all of that possible."
+    },
+    {
+      "name": "Jamie",
+      "quote": "Excellent practice. Very professional, friendly and clearly knowledgeable."
+    },
+    {
+      "name": "Billy M",
+      "quote": "The team at InFocus is amazing! They truly go to great lengths to ensure every question and or concern is addressed and are all great examples of medical professionals who actually truly care about their patients!"
+    },
+    {
+      "name": "Dawn S",
+      "quote": "Dr Morrison and her team are EXCEPTIONAL!!"
+    },
+    {
+      "name": "Jeff T",
+      "quote": "Setting the bar high for customer service in eyecare! Doctors are extremely knowledgeable, kind, and even fun to talk to."
+    },
+    {
+      "name": "Michael K",
+      "quote": "As caring a place as you could imagine. You are not a “customer” but a human being. Truly cares about you."
+    },
+    {
+      "name": "Donna L",
+      "quote": "Dr. Morrison and team make the entire process smooth and reassuring."
+    },
+    {
+      "name": "Michael V",
+      "quote": "The staff at In Focus are friendly and helpful."
+    },
+    {
+      "name": "Kathryn M",
+      "quote": "Dr. Morrison and her staff are wonderful. They are always willing to help you with any contact issues, and are professionally knowledgeable and kind."
+    },
+    {
+      "name": "Russell W",
+      "quote": "Dr Morrison and staff provide cutting edge technology with old school service for the best patient experience possible. If you need contact lenses you NEED to go to In Focus."
+    },
+    {
+      "name": "Keith N",
+      "quote": "I love the team here! They brought me back to sight after not being able to see well for the past 20 years! They were very easy to work with and everyone there is very nice and thoughtful!"
+    },
+    {
+      "name": "Jennifer C.",
+      "quote": "We love this place! My son got contacts for the first time and they were very helpful getting him to feel comfortable putting them in and getting them out. Would definitely recommend!"
+    },
+    {
+      "name": "Corey B.",
+      "quote": "Very friendly and helpful office staff and Dr. Morrison was great to work with."
+    },
+    {
+      "name": "Carrie T.",
+      "quote": "I love In Focus! They assisted me with new and improved contacts that improved my vision and dry eye. Their service is superb!"
+    },
+    {
+      "name": "Sandy B.",
+      "quote": "The office staff was great, very nice and personable, and actually got her in later that same day."
+    },
+    {
+      "name": "Makenzie L.",
+      "quote": "I can’t thank Dr. Morrison and her staff enough for giving me my quality of life back."
+    },
+    {
+      "name": "Joe M.",
+      "quote": "They were very knowledgeable and professional taking the time to fit me with soft contact lens which I did not think I could wear. Would recommend them highly."
+    },
+    {
+      "name": "Miguel V.",
+      "quote": "The staff was very friendly and professional. Dr. Morrison did an amazing job getting my vision a lot clearer."
+    },
+    {
+      "name": "Courtney H.",
+      "quote": "Her staff (Christy) was so personable and they both made my daughter feel comfortable the entire visit."
+    }
+  ],
+  "kramerOldroyd": [
+    {
+      "name": "Lisa M",
+      "quote": "Dr. Kaci Kramer Oldroyd is outstanding. She is very thorough, personable, and I can not recommend her more highly. She recently moved to In Focus from another practice and I followed her there."
+    },
+    {
+      "name": "Roger E",
+      "quote": "Followed Dr Kramer from her previous practice for a reason. Shes the best and makes eye testing / eye work smooth, and painless"
+    },
+    {
+      "name": "Beth S",
+      "quote": "Dr. Kramer is talented, caring, and experienced!"
+    },
+    {
+      "name": "Rachel S",
+      "quote": "Dr Kramer is AMAZING. She is an expert with fitting my RGPs. She is extremely thorough with exams and explanations re the health of your eyes."
+    },
+    {
+      "name": "Mike H",
+      "quote": "I am 62 yrs old and have been seeing ophthalmologist and eye Dr.’s my entire life in 3 different states. Dr Kramer is by far the best. She truly is passionate about helping her patients see better."
+    },
+    {
+      "name": "Paul K",
+      "quote": "Dr. Kaci is a very good optometrist. She listens to your needs and is very thorough and very pleasant to work with."
+    },
+    {
+      "name": "Adam S",
+      "quote": "Dr. Kramer Oldroyd took the time to truly understand my eyes and my history, and she never treated my condition like a dead end."
+    },
+    {
+      "name": "Michael S",
+      "quote": "Dr. Kramer gave me such an extensive examination explaining everything very throughly and answering questions very well along the way. Great service for sure!"
+    },
+    {
+      "name": "Hallgurd D",
+      "quote": "My wife has never found the level of success with Scleral lenses. But we took a chance on In Focus and Dr Kaci Kramer. Best decision my wife and I made."
+    },
+    {
+      "name": "Rebecca S",
+      "quote": "Most importantly, Dr. Kramer’s attention to detail and professional expertise resulted in significant improvement to my vision — never thought I’d achieve 20/20 again and she got me there!"
+    }
+  ],
+  "morrison": [
+    {
+      "name": "Jack J.",
+      "quote": "Dr. Morrison is a true professional in every sense of the word. She is Extremely Knowledgeable, Articulate, Well Spoken, and Funny."
+    },
+    {
+      "name": "Kat S.",
+      "quote": "Dr. Morrison is a true professional and I would recommend her services to anyone looking for personalized eye care."
+    },
+    {
+      "name": "Roberto M.",
+      "quote": "I almost teared up the first time I put on the lenses because I saw the hairs on my arm so clearly! Dr. Morrison goes above and beyond."
+    },
+    {
+      "name": "B. Nco",
+      "quote": "Any doctor who educates you is worth their weight in gold, and I learned a lot from Dr. Morrison about scleral lenses, their use, maintenance and idiosyncrasies and even about the health of my own eyes, injury aside."
+    },
+    {
+      "name": "Edgar S",
+      "quote": "Dr. Morrison is a treasure. Her expertise is as unparalleled as her attentiveness, kindness, helpfulness, and cheerfulness. Truly her eye care improved my vision from 20/800 (corneal scarring) to 20/20."
+    },
+    {
+      "name": "Martin P",
+      "quote": "If I could give Dr. Morrison more stars I would! She listens and truly cares about her patients. She finds solutions to vision problems. I can't say thank you enough. Thanks to Dr. Morrison I can see clearly again."
+    },
+    {
+      "name": "Keith H",
+      "quote": "I specifically went to Dr. Morrison after finding her on Instagram and watching some of the cutting edge content she is putting online daily."
+    },
+    {
+      "name": "Tahnee H",
+      "quote": "Doctor Morrison has been nothing short of fantastic and extremely knowledgable. She FINALLY fit contacts for me that I can see beautifully out of! I am blown away! It also only took her 3 visits."
+    },
+    {
+      "name": "Louise G",
+      "quote": "Looking for an alternative solution, I was so fortunate to find Dr. Morrison on the National Keratoconus Foundation website."
+    },
+    {
+      "name": "Jerry K",
+      "quote": "Dr Morrison is the best I've seen. She's taken an incredibly long time with appointments, explaining details and features of the special lenses with which she's fitting me."
+    },
+    {
+      "name": "Jade K",
+      "quote": "Dr. Morrison is so amazing. She is very professional in her field of work and can go extra mile to help me find the best remedy for my eye."
+    },
+    {
+      "name": "Howard C.",
+      "quote": "What can I say? Dr. Morrison is a true master in all senses of the word."
+    },
+    {
+      "name": "Setu P.",
+      "quote": "Dr. Morrison was awesome! Never wore contacts before their office was professional and fast at getting me an appointment. She went over all of my options and ordered the perfect lenses."
+    },
+    {
+      "name": "S. McInelly",
+      "quote": "Dr Morrison is amazing! Was referred to Dr Morrison from another eye doctor who felt she would be able to help me see better and she was right!"
+    },
+    {
+      "name": "Cat",
+      "quote": "Dr. Morrison is the best! She took time to examine my eyes and explain to me what I need to do to reduce my dry eye symptoms."
+    },
+    {
+      "name": "Kimberli E.",
+      "quote": "Dr. Morrison helped me in a way that truly changed my life."
+    },
+    {
+      "name": "Michaela H.",
+      "quote": "Kind and compassionate office. Dr. Morrison is so knowledgable and helpful. I am so grateful to have been referred to this office."
+    },
+    {
+      "name": "Steven S.",
+      "quote": "I had an incredible appointment with Dr. Morrison today and I am so grateful for the time she spent with me to help me understand my issues and come to a resolution."
+    },
+    {
+      "name": "Vicki A.",
+      "quote": "Dr. Morrison seriously cares about each patient and works only with you in your examination and actual fitting of the contacts."
+    },
+    {
+      "name": "Brandi O.",
+      "quote": "Dr. Morrison is the absolute gold standard for any type of medical professional! My daughter sees her and we talked about how she is the best, nicest, and most knowledgeable doctor out of all that she sees."
+    },
+    {
+      "name": "Oumou B.",
+      "quote": "I love Dr. Morrison! I tell everyone I know about her because everyone deserves a great optometrist!! She is extremely thorough during visits and always answers my questions."
+    },
+    {
+      "name": "Kelly H.",
+      "quote": "Dr. Morrison is THE BEST. I LOVEEEE learning, and she spent the time teaching me what she was looking at and really educating me on great ways to ensure I'm taking care of my eyes."
+    },
+    {
+      "name": "Christopher S.",
+      "quote": "Dr. Morrison is a terrific optometrist who specializes in contact lenses."
+    },
+    {
+      "name": "Michelle K.",
+      "quote": "Dr. Morrison is the best! From the moment you call and make your appointment to the moment you walk into her office you receive the best customer service and caring attitude."
+    },
+    {
+      "name": "Jeffrey R.",
+      "quote": "Dr. Morrison has thoughtfully, patiently worked through multiple fittings to ensure a perfect outcome."
+    },
+    {
+      "name": "Alberto A.",
+      "quote": "I have been so pleased with the entire experience with Dr. Morrison!"
+    },
+    {
+      "name": "L T.",
+      "quote": "I love Dr. Morrison! She is so knowledgeable and kind. My prescription has has been overcorrected and she lessened my script so that my eyes can relax. My headaches are gone with this new prescription!"
+    },
+    {
+      "name": "Jennifer J.",
+      "quote": "Dr Morrison fit my 11 year old daughter with her first pair of contacts. She was so patient in each visit to teacher her how to get them in and out."
+    },
+    {
+      "name": "Ramon S.",
+      "quote": "Dr. Morrison is very knowledgeable about her craft. The office is clean and up to date."
+    },
+    {
+      "name": "Margrit D.",
+      "quote": "Dr. Caitlin Morrison was more than friendly and professional. She welcomed me very warmly to her medical office. I would highly recommend her to anyone."
+    },
+    {
+      "name": "Stephanie S.",
+      "quote": "Dr. Morrison was extremely thorough and knowledgeable. She really takes the time to listen to what you're experiencing and walk you through your options."
+    },
+    {
+      "name": "Timothy O.",
+      "quote": "Dr. Morrison went over every single issue, thought creatively about the problems, and even spent time addressing other non-surgery-related issues like dry-eyes and what to do about future cataract issues I will most likely experience."
+    },
+    {
+      "name": "Cindy B.",
+      "quote": "Dr. Morrison does an excellent job of accessing a patient's visual health and then recommending solutions that best fit with a patient's lifestyle."
+    },
+    {
+      "name": "Mark H.",
+      "quote": "Working with Dr. Morrison was a very pleasant experience. From the initial consultation to the receipt of the contact lenses, she was extremely helpful in explaining the process."
+    },
+    {
+      "name": "Carl. C",
+      "quote": "I was referred to Dr. Caitlin Morrison who after a meticulous examination, explained the advantages of a scleral lens to deal with the uneven surface of my 22-year-old cornea."
+    },
+    {
+      "name": "M. J.",
+      "quote": "I was very pleased with Dr. Caitlin. She was very patient and helpful in teaching me how to use my new contacts, which I love!"
+    },
+    {
+      "name": "Madison P.",
+      "quote": "I sought out Dr. Morrison for her expertise in contact fitting, specifically scleral lenses. I have bounced around a few eye doctors here in the Valley, but my search is now over."
+    },
+    {
+      "name": "Peter K.",
+      "quote": "Found Dr Morrison and scleral lenses. My eyes are not dry and I have 20/25 vs 20/50. Very happy and extremely pleased."
+    },
+    {
+      "name": "Meg M.",
+      "quote": "Dr. Morrison is incredible!"
+    }
+  ]
+}

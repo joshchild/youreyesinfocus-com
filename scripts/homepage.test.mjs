@@ -13,6 +13,19 @@ const [homepage, imageOverrides, posts] = await Promise.all([
     JSON.parse,
   ),
 ]);
+const pool = JSON.parse(await readFile(new URL("../data/homepage-testimonials.json", import.meta.url), "utf8"));
+
+test("homepage testimonials have three distinct pools with at least two stories each", () => {
+  assert.deepEqual(Object.keys(pool).sort(), ["kramerOldroyd", "morrison", "staff"]);
+  const stories = Object.values(pool).flat();
+  for (const group of Object.values(pool)) assert.ok(group.length >= 2);
+  for (const field of ["name", "quote"]) {
+    const values = stories.map(story => story[field].trim());
+    assert.ok(values.every(Boolean));
+    assert.equal(new Set(values).size, stories.length);
+  }
+});
+
 const bookingUrl = "https://wkf.ms/4oKvd98";
 const canonicalUrl = "https://youreyesinfocus.com/";
 
@@ -93,7 +106,7 @@ test("the production export includes the full homepage and search metadata", asy
     ]),
     homepage.approach.description,
     homepage.fullServices.description,
-    ...homepage.testimonials.items.map(({ quote }) => quote),
+    ...Object.values(pool).flatMap(group => group.slice(0, 2).map(({ quote }) => quote)),
     ...recentPosts.map(({ title }) => title),
     homepage.booking.title,
   ];

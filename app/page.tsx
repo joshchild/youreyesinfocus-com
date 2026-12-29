@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import homepage from "../data/homepage.json";
+import pool from "../data/homepage-testimonials.json";
 import "./home.css";
 import { localHref } from "./routing";
 import Testimonials from "./components/testimonials";
@@ -131,7 +132,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <Testimonials testimonials={homepage.testimonials} />
+        <Testimonials
+          title={homepage.testimonials.title}
+          initialItems={Object.values(pool).flatMap(group => group.slice(0, 2))}
+        />
 
         <section className="home-services shell" aria-labelledby="featured-title">
           <div className="home-section-intro">

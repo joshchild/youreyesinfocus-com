@@ -293,38 +293,7 @@
     }
   },
   "testimonials": {
-    "title": "What Others Say",
-    "image": {
-      "src": "/images/testimonials.webp",
-      "alt": "A woman getting an exam"
-    },
-    "items": [
-      {
-        "quote": "I am SO happy to express the feeling of gratitude and a HUGE THANK YOU to Dr. Morrison and staff. If you have ANY vision issues, let alone double vision, you only need to make 1 call – In Focus.",
-        "name": "Steve S.",
-        "attribution": "Verified Patient"
-      },
-      {
-        "quote": "What can I say? Dr. Morrison is a true master in all senses of the word. Thanks to her and the amazing advances in technology in treating Keratoconus disease...",
-        "name": "Howard C.",
-        "attribution": "Verified Patient"
-      },
-      {
-        "quote": "I highly recommend entrusting Dr. Morrison with the care of your ojos and suggest following her on Instagram if you are looking to sharpen not only your knowledge but your vision... oh and please don’t forget to wear your safety glasses.",
-        "name": "B. Nco",
-        "attribution": "Verified Patient"
-      },
-      {
-        "quote": "Although I've worn contacts lens for 40 years, I have never experienced the quality and detailed fitting and lens performance that I now have from the lenses from In Focus.",
-        "name": "Russell W.",
-        "attribution": "Verified Patient"
-      },
-      {
-        "quote": "I saw that Dr. Morrison specialized in contact lenses so I gave it a try. My struggle is finally over!",
-        "name": "Camille H.",
-        "attribution": "Verified Patient"
-      }
-    ]
+    "title": "What Others Say"
   },
   "blog": {
     "filterLabel": "Filter",
